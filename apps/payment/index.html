@@ -297,6 +297,7 @@ function fit() {
     k = W / 1536; sh = Math.max(864, H / k);
   }
   dev.style.width = W + "px"; dev.style.height = H + "px";
+  $("#panel").style.height = mob ? "" : H + "px"; // text starts at the frame's top edge, like Karyar's panel
   dev.style.marginTop = mob ? Math.max(0, (innerHeight - H) / 2) + "px" : "";
   sz.style.width = W + "px"; sz.style.height = sh * k + "px";
   stage.style.height = sh + "px";
