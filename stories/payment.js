@@ -7,6 +7,7 @@ window.STORIES["payment"] = {
   summary: "Redesigning the checkout of Dana, an online-course startup, so paying for a course is clearer and simpler.",
   role: "UI/UX Designer",
   tools: "Figma",
+  live: "apps/payment/index.html",
   story: [
     { type: "stats", items: [
       { value: "1 week", label: "Project duration" },

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Page — Prototype</title>
+<link rel="icon" href="../../images/avatar.png">
+<style>
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Light.ttf) format("truetype");font-weight:300;font-display:swap}
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Bakh;src:url(../../Font/YekanBakhFaNum-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+/* Built on the Figma "Desktop - 19" frame (1536×864), position for position.
+   The design's IRANSans is swapped for IRANYekanX, the font already used across the portfolio. */
+:root{
+  --g:#158A37;--g2:#4BC38B;--g9:#245D42;--tint:rgba(21,138,55,.1);
+  --ink:#000;--t2:#2A2A2A;--t6:#6A6A6A;--t7:#787878;--tb:#B7B7B7;--red:#FF3D00;
+  --ln:#DADADA;--ln2:#D0D0D0;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:#17181B;display:flex;align-items:center;justify-content:center;gap:48px;padding:20px}
+button,input{font:inherit;color:inherit;line-height:inherit}
+button{background:none;border:0;cursor:pointer}
+img{display:block;flex:none}
+
+/* ---------- live page (same shell as the other prototypes) ---------- */
+.panel{direction:ltr;font-family:"Segoe UI",system-ui,sans-serif;color:#EDEDED;width:270px;flex:none;max-height:calc(100vh - 40px);overflow:auto}
+.panel a.back{color:#9a9a9a;text-decoration:none;font-size:13px}
+.panel a.back:hover{color:#fff}
+.panel h1{font-size:21px;font-weight:700;margin:12px 0 6px;line-height:1.25}
+.panel p{font-size:12.5px;color:#9a9a9a;line-height:1.55;margin-bottom:6px}
+.panel p b{color:#ddd;font-weight:600}
+.device{position:relative;flex:none;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px #2a2a2e}
+.pan-hint{display:none}
+@media (max-width:900px){
+  body{padding:0;display:block;background:#fff;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+  .panel{display:none}
+  .device{border-radius:0;box-shadow:none;margin-left:auto;margin-right:auto}
+  .pan-hint{display:block;position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;padding:7px 14px;border-radius:16px;background:rgba(0,0,0,.6);color:#fff;font:600 12px "Segoe UI",system-ui,sans-serif;white-space:nowrap;backdrop-filter:blur(6px);pointer-events:none;transition:opacity .4s}
+  .pan-hint.off{opacity:0}
+  .pan-hint[hidden]{display:none}
+}
+
+/* ---------- stage ---------- */
+#stage{position:absolute;left:0;top:0;width:1536px;height:864px;transform-origin:0 0;direction:rtl;background:#fff;overflow:hidden;font-family:Yekan,Tahoma,sans-serif;color:var(--ink);white-space:nowrap}
+.A{position:absolute}
+.num{font-family:Bakh,Yekan,sans-serif}
+.hl{height:0;border-top:.8px solid var(--ln)}
+.vl{width:0;border-left:.8px solid var(--ln2)}
+
+/* frame chrome */
+.bgtint{left:0;top:0;width:1272px;height:864px;background:rgba(21,138,55,.04);box-shadow:0 0 8px rgba(79,79,79,.1)}
+.topbar{left:0;top:0;width:1272px;height:57.6px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.1)}
+.menu{left:1199.6px;top:15.6px;width:35.4px;height:25.7px;display:grid;place-items:center;border-radius:6px;transition:background .2s}
+.menu:hover{background:#F1F1F1}
+
+/* sidebar */
+.side{left:1272px;top:0;width:264px;height:864px;background:linear-gradient(#4BC38B,#245D42)}
+.shead{left:1291.96px;top:44.8px;width:224.835px;height:22.4px}
+.shead .home{position:absolute;right:0;top:0;display:flex;align-items:center;gap:12.8px;font-size:14.4px;font-weight:700;line-height:22.4px;color:#fff;border-radius:6px;transition:opacity .2s}
+.shead .chev{position:absolute;left:11.2px;top:5.6px;transform:rotate(90deg)}
+.shead .ln{position:absolute;left:0;top:28.8px;width:224px;border-top:.4px solid #EBEBEB}
+.pill{left:1304px;top:99.2px;width:206.4px;height:48px;background:var(--g);border-radius:12.8px}
+.tail{left:1264px;top:110.12px;width:16.379px;height:26.344px;display:grid;place-items:center}
+.tail img{transform:translateX(1.5px) rotate(90deg)}
+.snav{right:36.8px;top:111.2px;display:flex;flex-direction:column;align-items:flex-start;gap:25.6px}
+.snav button{display:flex;align-items:center;gap:12.8px;height:22.4px;font-size:14.4px;font-weight:700;line-height:22.4px;color:#fff;transition:opacity .2s}
+.snav button:not(.on):hover,.shead .home:hover{opacity:.78}
+.snav button.on{cursor:default}
+.snav .rot{transform:rotate(90deg)}
+
+/* page heading + steps */
+.ptitle{right:326.4px;top:107.2px;display:flex;align-items:center;gap:6.4px;font-size:14.4px;line-height:22.4px}
+.tabon{left:449.6px;top:166.4px;width:185.6px;height:44.8px;background:var(--tint);border-radius:6.4px 6.4px 0 0}
+.sline{top:211.2px;width:182.4px;height:3.2px;background:var(--g)}
+.step{display:flex;align-items:center;gap:6.4px;font-size:14.4px;line-height:22.4px;color:var(--g);border-radius:8px}
+button.step:hover span{text-decoration:underline;text-underline-offset:5px}
+.step.cur{cursor:default}
+
+/* card */
+.card{left:62.4px;top:214.4px;width:1148.8px;height:569.6px;background:#fff;border:.8px solid #CFCFCF;border-radius:16px 0 16px 16px}
+.h-sum{right:377.51px;top:249.4px;font-size:14.4px;line-height:22.4px}
+
+/* accordions */
+.accs{left:531.2px;top:300.8px;width:627.2px;display:flex;flex-direction:column;gap:9.6px}
+.acc{position:relative;width:627.2px}
+.acc .hd{position:relative;display:block;width:100%;height:38.4px;background:var(--tint);border-radius:8px;box-shadow:0 3.2px 3.2px rgba(0,0,0,.1);text-align:right;transition:background-color .2s}
+.acc .hd:hover{background:rgba(21,138,55,.15)}
+.acc.open .hd{border-radius:8px 8px 0 0;box-shadow:0 1.6px 4px rgba(0,0,0,.1)}
+.acc .ttl{position:absolute;right:19.2px;top:9.6px;font-size:12.8px;line-height:19.2px}
+.acc .pre{position:absolute;right:135.81px;top:12px;font-size:9.6px;font-weight:500;line-height:14.4px;color:var(--tb);transition:opacity .2s}
+.acc .car{position:absolute;left:17.6px;top:16px;width:11.2px;height:5.6px;transform:rotate(180deg);transition:transform .3s var(--ease)}
+.acc .car img{position:absolute;left:.75px;top:0}
+.acc .bd{position:relative;height:166.4px;background:var(--tint);border-radius:0 0 8px 8px;box-shadow:0 0 3.2px rgba(0,0,0,.25);overflow:hidden;transition:height .35s var(--ease)}
+.acc:not(.open) .bd{height:0;box-shadow:none}
+.acc.open .pre{opacity:0}
+.info{left:19.2px;top:25.6px;width:588.8px;height:89.6px;background:#fff;border-radius:8px;box-shadow:0 0 3.2px rgba(0,0,0,.25)}
+.lb,.vv{font-size:11.2px;line-height:17.6px}
+.lb{color:var(--t6)}
+.vv{color:var(--t2)}
+.edit{left:19.2px;top:132px;display:flex;align-items:center;gap:3.2px;flex-direction:row-reverse;font-size:11.2px;font-weight:500;line-height:17.6px;color:var(--g2);border-radius:4px}
+.edit:hover span{text-decoration:underline;text-underline-offset:4px}
+
+/* order summary */
+.sum{left:115.2px;top:300.8px;width:377.6px;height:441.6px;border:.64px solid rgba(89,89,89,.4);border-radius:8px;box-shadow:0 1.6px 3.2px rgba(0,0,0,.25)}
+.sl{right:1072px;font-size:12.8px;line-height:19.2px}
+.toman{right:1366.4px;font-size:9.6px;line-height:14.4px}
+.amt{font-size:14.4px;line-height:19.2px;direction:ltr}
+.red{color:var(--red)}
+.rl{left:144px;width:320px;height:0;border-top:.64px solid rgba(89,89,89,.5)}
+.code{left:144px;top:486.4px;width:320px;height:38.4px;background:#fff;border:.56px solid rgba(89,89,89,.8);border-radius:8px;transition:border-color .2s,box-shadow .25s var(--ease)}
+.code:hover{border-color:#595959}
+.code.focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(75,195,139,.18)}
+.code.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,61,0,.12)}
+.code.ok{border-color:var(--g2)}
+.code input{position:absolute;right:0;top:0;width:268px;height:100%;border:0;outline:0;background:none;padding:0 19.2px 0 8px;font-size:11.2px;color:var(--t2)}
+.code input::placeholder{font-weight:300;color:var(--t7)}
+.code .go{position:absolute;left:0;top:0;width:50.4px;height:100%;border-radius:7.2px 0 0 7.2px;font-size:12.8px;font-weight:700;line-height:14.4px;color:var(--g2);transition:background-color .2s}
+.code .go:hover{background:rgba(75,195,139,.1)}
+.pay{left:144px;top:680px;width:320px;height:36.8px;background:var(--g);border-radius:8px;box-shadow:0 3.2px 3.2px rgba(0,0,0,.25);color:#fff;font-size:12.8px;font-weight:500;line-height:19.2px;transition:background-color .2s,transform .2s var(--ease)}
+.pay:hover{background:#117030}
+.pay:active,.prev:active{transform:scale(.985)}
+.prev{left:1068px;top:680px;width:90.4px;height:36.8px;border:.8px solid var(--g);border-radius:8px;color:var(--g);font-size:12.8px;font-weight:500;line-height:19.2px;transition:background-color .2s,transform .2s var(--ease)}
+.prev:hover{background:var(--tint)}
+.prev span{position:absolute;right:37.6px;top:8px}
+.prev img{position:absolute;left:54.4px;top:12px}
+
+.shake{animation:shake .35s ease}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+button:focus-visible,input:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+.code input:focus-visible{outline:0}
+
+.toast{position:absolute;left:636px;bottom:36px;z-index:90;transform:translate(-50%,14px);background:#1F2733;color:#fff;font-size:14px;padding:9px 16px;border-radius:12px;display:flex;gap:8px;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .4s var(--ease);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ww2spg6lgk");
+  </script>
+</head>
+<body>
+
+<aside class="panel" id="panel">
+  <a class="back" href="../../project.html?id=payment">← Back to case study</a>
+  <h1>Payment Page<br>Interactive prototype</h1>
+  <p>The redesigned final step of Dana’s course sign-up, rebuilt from the Figma frame on its own grid.</p>
+  <p>Open and close the <b>personal information</b> panel, and try the <b>discount code</b> field. Anything that wasn’t designed shows a “not available in this version” notice.</p>
+</aside>
+
+<div class="pan-hint" id="panHint" hidden>Desktop design · swipe sideways ↔</div>
+<div class="device" id="dev"><div id="stage">
+
+  <div class="A bgtint"></div>
+
+  <!-- main card -->
+  <div class="A card"></div>
+  <div class="A h-sum">خلاصه سفارش</div>
+  <div class="A hl" style="left:115.2px;top:264.4px;width:935.2px"></div>
+  <div class="A" style="left:511.6px;top:300.8px;height:300px;border-left:.8px solid var(--ln)"></div>
+
+  <!-- accordions -->
+  <div class="A accs">
+    <div class="acc open" id="accPersonal">
+      <button class="hd" data-acc aria-expanded="true"><span class="ttl">اطلاعات فردی</span><span class="car"><img src="img/caret.svg" width="9.7" height="4.2" alt=""></span></button>
+      <div class="bd">
+        <div class="A info"></div>
+        <div class="A" style="left:32px;top:71.6px;width:563.2px;border-top:.64px solid var(--ln)"></div>
+        <div class="A vl" style="left:535.2px;top:40.06px;height:20px"></div>
+        <div class="A vl" style="left:398px;top:40px;height:20px"></div>
+        <div class="A vl" style="left:266px;top:40px;height:20px"></div>
+        <div class="A vl" style="left:398px;top:83.2px;height:20px"></div>
+        <span class="A lb" style="right:38.4px;top:40px">نام:</span>
+        <span class="A vv" style="right:59.2px;top:40px">علی</span>
+        <span class="A lb" style="right:104px;top:40px">نام خانوادگی:</span>
+        <span class="A vv" style="right:175.2px;top:40px">میرزایی</span>
+        <span class="A lb" style="right:241.6px;top:40px">موبایل:</span>
+        <span class="A vv num" style="right:283px;top:41.66px">09226079676</span>
+        <span class="A lb" style="right:373.6px;top:40px">کد ملی:</span>
+        <span class="A vv num" style="right:417.6px;top:42.53px">1580256660</span>
+        <span class="A lb" style="right:38.4px;top:83.19px">استان محل سکونت:</span>
+        <span class="A vv" style="right:144px;top:83.19px">استان البرز</span>
+        <span class="A lb" style="right:241.6px;top:83.19px">شهر محل سکونت:</span>
+        <span class="A vv" style="right:337.6px;top:83.19px">کرج</span>
+        <button class="A edit na"><img src="img/ic-edit2-green.svg" width="12.8" height="12.8" alt=""><span>ویرایش</span></button>
+      </div>
+    </div>
+    <div class="acc">
+      <button class="hd na" aria-expanded="false"><span class="ttl">اطلاعات تحصیلی</span><span class="pre">کارشناسی ارشد کامپیوتر،استان البرز،کرج ...</span><span class="car"><img src="img/caret.svg" width="9.7" height="4.2" alt=""></span></button>
+    </div>
+    <div class="acc">
+      <button class="hd na" aria-expanded="false"><span class="ttl">حوزه انتخاب شده</span><span class="pre">استان البرز، کرج،دانشگاه خوارزمی</span><span class="car"><img src="img/caret.svg" width="9.7" height="4.2" alt=""></span></button>
+    </div>
+  </div>
+
+  <button class="A prev na"><span>قبلی</span><img src="img/ic-arrow-right.svg" width="12.8" height="12.8" alt=""></button>
+
+  <!-- order summary -->
+  <div class="A sum"></div>
+  <span class="A sl" style="top:345.6px">هزینه ثبت نام</span>
+  <span class="A sl red" style="top:390.4px">میزان تخفیف</span>
+  <span class="A sl" style="top:435.2px">هزینه نهایی</span>
+  <span class="A amt num" style="left:174.98px;top:345.6px" id="fee">5,000,000</span>
+  <span class="A amt num red" style="left:175.75px;top:390.4px" id="off">1,000,000</span>
+  <span class="A amt num" style="left:174.98px;top:435.2px" id="total">4,000,000</span>
+  <span class="A toman" style="top:348px">تومان</span>
+  <span class="A toman red" style="top:392.8px">تومان</span>
+  <span class="A toman" style="top:437.6px">تومان</span>
+  <div class="A rl" style="top:377.28px"></div>
+  <div class="A rl" style="top:422.08px"></div>
+  <form class="A code" id="code" autocomplete="off">
+    <input id="codeIn" placeholder="کد تخفیف" aria-label="کد تخفیف" maxlength="20">
+    <button class="go" type="submit">ثبت</button>
+  </form>
+  <button class="A pay na">تایید نهایی و پرداخت</button>
+
+  <!-- heading + steps -->
+  <div class="A ptitle"><img src="img/ic-edit-dark.svg" width="19.2" height="19.2" alt="">مراحل ثبت نام</div>
+  <div class="A tabon"></div>
+  <div class="A sline" style="left:1027.2px"></div>
+  <div class="A sline" style="left:835.2px"></div>
+  <div class="A sline" style="left:643.2px"></div>
+  <div class="A sline" style="left:451.2px"></div>
+  <button class="A step na" style="right:351.2px;top:169.6px"><img src="img/check.svg" width="36.8" height="36.8" alt=""><span>اطلاعات فردی</span></button>
+  <button class="A step na" style="right:532.8px;top:169.94px"><img src="img/check.svg" width="36.8" height="36.8" alt=""><span>اطلاعات تحصیلی</span></button>
+  <button class="A step na" style="right:739.2px;top:169.6px"><img src="img/check.svg" width="36.8" height="36.8" alt=""><span>انتخاب حوزه</span></button>
+  <div class="A step cur" style="left:449.6px;width:185.6px;justify-content:center;top:176.8px" aria-current="step"><span>تایید نهایی و پرداخت</span></div>
+
+  <!-- top bar -->
+  <div class="A topbar"></div>
+  <button class="A menu na" aria-label="منو"><img src="img/menu.svg" width="23.4" height="13.71" alt=""></button>
+
+  <!-- sidebar -->
+  <div class="A side"></div>
+  <div class="A tail"><img src="img/side-tail.svg" width="16.62" height="11.16" alt=""></div>
+  <div class="A pill"></div>
+  <div class="A shead">
+    <button class="home na"><img src="img/ic-home.svg" width="19.2" height="19.2" alt="">پیشخوان</button>
+    <img class="chev" src="img/ic-chev.svg" width="11.2" height="11.2" alt="">
+    <div class="ln"></div>
+  </div>
+  <nav class="A snav">
+    <button class="on" aria-current="page"><img src="img/ic-edit.svg" width="19.2" height="19.2" alt="">ثبت نام</button>
+    <button class="na"><img src="img/ic-note.svg" width="19.2" height="19.2" alt="">رزومه ساز</button>
+    <button class="na"><img src="img/ic-teacher.svg" width="19.2" height="19.2" alt="">آموزش</button>
+    <button class="na"><img src="img/ic-edit2.svg" width="19.2" height="19.2" alt="">ارزشیابی</button>
+    <button class="na"><img src="img/ic-note2.svg" width="19.2" height="19.2" alt="">کارنامه</button>
+    <button class="na"><img src="img/ic-frame.svg" width="19.2" height="19.2" alt="">مشاهده پروفایل</button>
+    <button class="na"><img src="img/ic-users.svg" width="19.2" height="19.2" alt="">پشتیبانی</button>
+    <button class="na"><img class="rot" src="img/ic-export.svg" width="19.2" height="19.2" alt="">خروج</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+</div></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const NA = "در این نسخه در دسترس نیست";
+const stage = $("#stage");
+
+let tT;
+function toast(m = NA, ok = false) {
+  const t = $("#toast");
+  t.innerHTML = (ok ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#59CF81" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : '<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#F5A524" stroke-width="1.4"/><path d="M8 4.5v4.5" stroke="#F5A524" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.4" r=".9" fill="#F5A524"/></svg>') + m;
+  t.classList.add("show"); clearTimeout(tT); tT = setTimeout(() => t.classList.remove("show"), 2300);
+}
+
+/* scaling: the 1536×864 frame fits the space next to the panel */
+let panW = 0;
+function fit() {
+  const mob = innerWidth <= 900, dev = $("#dev");
+  const aw = innerWidth - 40 - 270 - 48, ah = innerHeight - 140;
+  const whole = Math.min(innerWidth / 1536, innerHeight / 864);
+  const k = mob ? (whole >= .5 ? whole : Math.min(innerHeight / 864, .75)) : Math.min(aw / 1536, ah / 864);
+  dev.style.width = 1536 * k + "px"; dev.style.height = 864 * k + "px";
+  dev.style.marginTop = mob ? Math.max(0, (innerHeight - 864 * k) / 2) + "px" : "";
+  stage.style.transform = `scale(${k})`;
+  const pans = mob && 1536 * k > innerWidth + 1;
+  $("#panHint").hidden = !pans;
+  if (pans && panW !== innerWidth) { panW = innerWidth; document.body.scrollLeft = document.body.scrollWidth; } // RTL page: start at the right edge
+}
+addEventListener("resize", fit); fit();
+setTimeout(() => $("#panHint").classList.add("off"), 3500);
+
+/* anything that wasn't designed */
+document.addEventListener("click", e => {
+  if (e.target.closest(".na")) { e.preventDefault(); toast(); }
+});
+
+/* personal information accordion */
+$("[data-acc]").onclick = e => {
+  const a = e.currentTarget.closest(".acc"), open = a.classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", open);
+};
+
+/* discount code */
+const code = $("#code"), inp = $("#codeIn");
+inp.onfocus = () => code.classList.add("focus");
+inp.onblur = () => code.classList.remove("focus");
+inp.oninput = () => code.classList.remove("err", "ok");
+code.onsubmit = e => {
+  e.preventDefault();
+  if (!inp.value.trim()) {
+    code.classList.add("err", "shake"); setTimeout(() => code.classList.remove("shake"), 400);
+    inp.focus(); return toast("کد تخفیف را وارد کنید");
+  }
+  code.classList.add("ok"); inp.blur(); toast("کد تخفیف ثبت شد", true);
+};
+</script>
+</body>
+</html>
