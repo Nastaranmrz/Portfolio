@@ -298,24 +298,31 @@ function go(id) {
   if (current && current !== id) (LEAVE[current] || (() => {}))();
   current = id;
   screens.forEach(s => s.classList.toggle("on", s.id === id));
-  $$("[data-screen]").forEach(b => b.classList.toggle("on", b.dataset.screen === id));
+  markNav();
   history.replaceState(null, "", "#" + id);
   $("#sheet").classList.remove("open");
   (ENTER[id] || (() => {}))();
 }
 
-/* presentation nav — one entry per screen; states (typing, error, success …) are reached by using the screen */
+/* presentation nav — one entry per screen; states (typing, error, success …) are reached by using the screen.
+   The onboarding is listed page by page, by number and title. */
+const ONB_NAV = ["Event registration", "Event check-in", "Event info & content", "And more"];
 let groupNow = "";
 $("#screenNav").innerHTML = screens.map(s => {
   let h = "";
   if (s.dataset.group !== groupNow) { h += `${groupNow ? "</nav>" : ""}<h6>${s.dataset.group}</h6><nav>`; groupNow = s.dataset.group; }
+  if (s.id === "onb") return h + ONB_NAV.map((t, i) => `<button data-screen="onb" data-page="${i}">Onboarding ${i + 1} — ${t}</button>`).join("");
   return h + `<button data-screen="${s.id}">${s.dataset.title}</button>`;
 }).join("") + "</nav>";
+function markNav() {
+  $$("[data-screen]").forEach(b => b.classList.toggle("on", b.dataset.screen === current && (b.dataset.page == null || +b.dataset.page === page)));
+}
 { const c = $("#panel").cloneNode(true); c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); $("#sheet .in").appendChild(c); } // copy for the mobile sheet, without duplicate ids
 
 document.addEventListener("click", e => {
   const t = e.target;
-  const s = t.closest("[data-screen]"); if (s) return go(s.dataset.screen);
+  const s = t.closest("[data-screen]");
+  if (s) { go(s.dataset.screen); if (s.dataset.page) setPage(+s.dataset.page, false); return; }
   if (t.closest(".na")) { e.preventDefault(); e.stopPropagation(); return toast(); }
   const g = t.closest("[data-go]"); if (g) return go(g.dataset.go);
 }, true);
@@ -346,6 +353,8 @@ let page = 0;
 $("#onbDots").innerHTML = ONB.map((_, i) => `<button aria-label="صفحه ${i + 1}" data-p="${i}"></button>`).join("");
 function setPage(i, anim = true) {
   page = i;
+  markNav();
+  if (current === "onb") history.replaceState(null, "", "#onb-" + (i + 1));
   $$("#onbArt img").forEach((im, k) => im.classList.toggle("on", k === i));
   $$("#onbDots button").forEach((b, k) => b.classList.toggle("on", k === i));
   const put = () => { $("#onbT").textContent = ONB[i][0]; $("#onbD").textContent = ONB[i][1]; $("#onbTxt").classList.remove("fade"); };
@@ -451,7 +460,8 @@ otpGo.onclick = () => {
 ENTER.otp = () => { otpIn.value = ""; otpState("empty"); runTimer(); setTimeout(() => current === "otp" && otpIn.focus({ preventScroll: true }), 320); };
 LEAVE.otp = () => clearInterval(tick);
 
-go(location.hash.slice(1) || "splash");
+{ const h = location.hash.slice(1), m = h.match(/^onb-([1-4])$/);
+  if (m) { go("onb"); setPage(m[1] - 1, false); } else go(h || "splash"); }
 </script>
 <script src="../screen-pager.js"></script>
 </body>
