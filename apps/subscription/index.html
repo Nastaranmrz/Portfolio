@@ -6,14 +6,15 @@
 <title>Subscription Dashboard — Prototype</title>
 <link rel="icon" href="../../images/avatar.png">
 <style>
-@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Medium.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-DemiBold.ttf) format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:Bakh;src:url(../../Font/YekanBakhFaNum-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
 @font-face{font-family:Bakh;src:url(../../Font/YekanBakhFaNum-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
 /* Built on the Figma "design" frame (1296×921.6), position for position.
    The frame is drawn 46.8px taller (the white panels grow) so its proportions match the admin-panel live page:
    1296×968.4 is exactly the admin page's 1440×1076 frame at 90%, so both boxes come out the same size.
+   Regular and Medium text load the next heavier file (Medium, DemiBold), on request.
    Two states: "active" is the design as drawn; "expired" swaps the green for red (#E5484D), on request. */
 :root{
   --st:#2E8B57;                 /* status colour: green while active, red when expired */
