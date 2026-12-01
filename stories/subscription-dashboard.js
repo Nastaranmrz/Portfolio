@@ -2,6 +2,7 @@
 window.STORIES = window.STORIES || {};
 window.STORIES["subscription-dashboard"] = {
   tools: "Figma",
+  live: "apps/subscription/index.html",
   story: [
     { type: "stats", items: [
       { value: "2", label: "User types — students & business owners" },

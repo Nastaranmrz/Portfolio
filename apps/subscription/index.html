@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Dashboard — Prototype</title>
+<link rel="icon" href="../../images/avatar.png">
+<style>
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Bakh;src:url(../../Font/YekanBakhFaNum-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Bakh;src:url(../../Font/YekanBakhFaNum-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+/* Built on the Figma "design" frame (1296×921.6), position for position.
+   The frame is drawn 46.8px taller (the white panels grow) so its proportions match the admin-panel live page:
+   1296×968.4 is exactly the admin page's 1440×1076 frame at 90%, so both boxes come out the same size.
+   Two states: "active" is the design as drawn; "expired" swaps the green for red (#E5484D), on request. */
+:root{
+  --st:#2E8B57;                 /* status colour: green while active, red when expired */
+  --ink:#333;--bg:#292D32;--w:#FCFCFC;--blue:rgba(44,93,255,.1);--line:#E5EAFA;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:#17181B;display:flex;align-items:center;justify-content:center;gap:48px;padding:20px}
+button{font:inherit;color:inherit;line-height:inherit;background:none;border:0;cursor:pointer}
+img{display:block;flex:none}
+
+/* ---------- live page (same shell as the admin-panel prototype) ---------- */
+.panel{direction:ltr;font-family:"Segoe UI",system-ui,sans-serif;color:#EDEDED;width:270px;flex:none;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.panel a.back{color:#9a9a9a;text-decoration:none;font-size:13px}
+.panel a.back:hover{color:#fff}
+.panel h1{font-size:21px;font-weight:700;margin:12px 0 6px;line-height:1.25}
+.panel p{font-size:12.5px;color:#9a9a9a;line-height:1.55;margin-bottom:6px}
+.panel p b{color:#ddd;font-weight:600}
+.panel h6{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6f6f6f;margin:14px 0 4px 12px}
+.panel nav{display:flex;flex-direction:column;gap:1px}
+.panel nav button{display:block;text-align:left;padding:6px 12px;border-radius:8px;color:#cfcfcf;font-size:13px;font-family:inherit;line-height:1.4}
+.panel nav button:hover{background:#232428}
+.panel nav button.on{background:#2A2C30;color:#fff;box-shadow:inset 3px 0 0 var(--st)}
+.device{position:relative;flex:none;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px #2a2a2e}
+.menu-fab,.sheet,.pan-hint{display:none}
+@media (max-width:900px){
+  body{padding:0;display:block;background:var(--bg);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+  .panel{display:none}
+  .device{border-radius:0;box-shadow:none;margin-left:auto;margin-right:auto}
+  .pan-hint{display:block;position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;padding:7px 14px;border-radius:16px;background:rgba(0,0,0,.6);color:#fff;font:600 12px "Segoe UI",system-ui,sans-serif;white-space:nowrap;backdrop-filter:blur(6px);pointer-events:none;transition:opacity .4s}
+  .pan-hint.off{opacity:0}
+  .pan-hint[hidden]{display:none}
+  .menu-fab{display:grid;place-items:center;position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:80;height:24px;padding:0 12px;border-radius:12px;background:rgba(0,0,0,.45);color:#fff;font:600 11px "Segoe UI",system-ui,sans-serif;backdrop-filter:blur(6px)}
+  .sheet{display:block;position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:.2s}
+  .sheet.open{opacity:1;visibility:visible}
+  .sheet .in{position:absolute;left:0;right:0;bottom:0;max-height:80vh;overflow:auto;background:#1E1F22;border-radius:20px 20px 0 0;padding:18px 16px 20px;transform:translateY(100%);transition:transform .25s}
+  .sheet.open .in{transform:none}
+  .sheet .panel{display:block;width:auto;max-height:none}
+}
+
+/* ---------- stage ---------- */
+#stage{position:absolute;left:0;top:0;width:1296px;height:968.4px;transform-origin:0 0;background:var(--bg);border:.5px solid var(--w);overflow:hidden;direction:rtl;font-family:Yekan,Tahoma,sans-serif;color:var(--ink);white-space:nowrap;line-height:normal}
+.A{position:absolute}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.na{cursor:pointer}
+
+/* header */
+.hdr{left:28.3px;top:28.3px;width:975.6px;height:72px;background:var(--w);border-radius:7.2px}
+.hdr .tools{position:absolute;left:21.6px;top:27px;display:flex;gap:14.4px;direction:ltr}
+.ib{display:grid;place-items:center;border-radius:50%;transition:background-color .2s}
+.ib:hover{background:#EEF0F6}
+.hdr .tools .ib{width:18px;height:18px}
+.i18{display:grid;place-items:center;width:18px;height:18px;flex:none}
+.hdr .burger{position:absolute;left:918px;top:18px;width:36px;height:36px}
+
+/* content */
+.main{left:28.3px;top:121.9px;width:975.6px;height:817.2px;background:var(--w);border-radius:7.2px}
+
+/* dates & payment card */
+.info{left:28.8px;top:28.8px;width:392.4px;height:374.4px;border:1.8px solid var(--line);border-radius:14.4px;display:flex;flex-direction:column;align-items:center;gap:28.8px;padding:31.5px 18px 84.6px}
+.row{display:flex;justify-content:space-between;width:100%}
+.date{position:relative;width:164.7px;display:flex;flex-direction:column;align-items:center;gap:18px;padding:48.6px 27px 27px;background:var(--blue);border:.9px solid var(--line);border-radius:45px;box-shadow:0 3.6px 3.6px rgba(0,0,0,.08)}
+.date .lb{font-size:12.6px}
+.date .num{display:grid;place-items:center;width:111.6px;height:36.9px;background:#fff;border-radius:10.8px;font-size:14.4px;font-weight:700;color:var(--st);transition:color .35s}
+.date .notch{position:absolute;left:calc(50% - .45px);top:-.9px;transform:translateX(-50%)}
+.date .cal{position:absolute;left:63px;top:-18.9px;width:36px;height:36px;display:grid;place-items:center;border-radius:36px;background:var(--blue);box-shadow:0 3.6px 3.6px rgba(0,0,0,.1)}
+.box{position:relative;width:164.7px;height:81px;border:.9px dashed #626262;border-radius:14.4px;text-align:center}
+.box .lb{position:absolute;left:0;right:0;top:17.1px;font-size:12.6px}
+.box .val{position:absolute;left:0;right:0;top:41.4px;height:20.7px;display:flex;align-items:center;justify-content:center;gap:2.7px;font-size:13.5px;font-weight:500}
+
+/* status card */
+.stat{left:450px;top:28.8px;width:496.8px;height:505.8px;background:var(--blue);border-radius:21.6px;text-align:center}
+.stat .ttl{position:absolute;left:63.9px;top:28.8px;width:369px;font-weight:700;font-size:12.6px;white-space:pre}
+.stat .ttl b{font-size:16.2px}
+.ring{left:162.9px;top:85.5px;width:171px;height:171px}
+.ring img{position:absolute}
+.ring .out{left:-3.6px;top:-3.6px}
+.ring .prog{left:19.8px;top:19.8px}
+.ring .days{position:absolute;left:54px;top:54px;width:62.1px;height:62.1px;font-family:Bakh,Yekan,sans-serif}
+.ring .days b{position:absolute;left:7.2px;top:5.4px;width:47.7px;font-size:27px;font-weight:700}
+.ring .days small{position:absolute;left:7.2px;top:37.8px;width:47.7px;font-size:12.6px;font-weight:600}
+.state{left:63.9px;top:295.2px;width:369px;font-size:21.6px;font-weight:700;color:var(--st);transition:color .35s}
+.btn{position:absolute;display:grid;place-items:center;border-radius:7.2px;font-size:12.6px;line-height:19.8px;transition:background-color .2s,filter .2s,transform .2s var(--ease)}
+.btn:active{transform:scale(.985)}
+.btn.sec{top:374.4px;width:175.5px;height:41.4px;background:var(--w);font-weight:500;filter:drop-shadow(0 3.6px 1.8px rgba(0,0,0,.05))}
+.btn.sec:hover{background:#fff;filter:drop-shadow(0 4px 6px rgba(0,0,0,.08))}
+.btn.pri{left:63.9px;top:433.8px;width:369px;height:43.2px;background:var(--st);color:#fff;font-weight:700;filter:drop-shadow(0 3.6px 1.8px rgba(0,0,0,.1))}
+.btn.pri:hover{filter:drop-shadow(0 3.6px 1.8px rgba(0,0,0,.1)) brightness(.92)}
+
+/* side menu */
+.side{left:1025.5px;top:28.3px;width:241.2px;height:909.9px;background:var(--w);border-radius:7.2px;overflow:hidden}
+.side .blob{position:absolute;left:-18.45px;top:-137.7px}
+.who{left:66.6px;top:31.5px;width:108px;display:flex;flex-direction:column;align-items:center;gap:14.4px}
+.who img{width:108px;height:108px;border-radius:50%;background:#fff}
+.who b{font-size:14.4px;font-weight:700;color:var(--ink)}
+.nav{left:14.4px;top:225.9px;width:212.4px;display:flex;flex-direction:column;gap:9px}
+.nav button{display:flex;align-items:center;justify-content:space-between;width:212.4px;height:43.2px;padding:12.6px 14.4px;border-radius:7.2px;font-size:12.6px;font-weight:500;text-align:right;transition:background-color .2s}
+.nav button span{display:flex;align-items:center;gap:7.2px}
+.nav button:not(.on):hover{background:rgba(97,121,202,.06)}
+.nav button.on{background:rgba(97,121,202,.1);cursor:default}
+.side .act{left:236.7px;top:225.9px;width:9.9px;height:43.2px;background:var(--bg);border-radius:9px}
+
+/* expired: same layout, the status colour turns red */
+#stage.expired{--st:#E5484D}
+.swap{transition:opacity .3s var(--ease)}
+.swap.out{opacity:0}
+
+.toast{position:absolute;left:516px;bottom:44px;z-index:90;transform:translate(-50%,14px);background:#1F2733;color:#fff;font-size:15px;padding:10px 18px;border-radius:12px;display:flex;gap:8px;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .4s var(--ease);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+button:focus-visible{outline:2px solid #6179CA;outline-offset:2px}
+</style>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ww2spg6lgk");
+  </script>
+</head>
+<body>
+
+<aside class="panel" id="panel">
+  <a class="back" href="../../project.html?id=subscription-dashboard">← Back to case study</a>
+  <h1>Subscription Dashboard<br>Interactive prototype</h1>
+  <p>The “manage subscription” page, rebuilt from the Figma frame on its own grid, in its two states.</p>
+  <p><b>Active</b> is the design as drawn, in green. <b>Expired</b> turns the status red; “Renew subscription” brings it back to active. Anything that wasn’t designed shows a “not available in this version” notice.</p>
+  <div id="screenNav"></div>
+</aside>
+
+<div class="pan-hint" id="panHint" hidden>Desktop design · swipe sideways ↔</div>
+<div class="device" id="dev"><div id="stage">
+
+  <!-- header -->
+  <div class="A hdr">
+    <div class="tools">
+      <button class="ib na" aria-label="حساب کاربری"><img src="img/ic-user.svg" width="13.17" height="16" alt=""></button>
+      <button class="ib na" aria-label="اعلان‌ها"><img src="img/ic-bell.svg" width="18" height="18" alt=""></button>
+    </div>
+    <button class="ib burger na" aria-label="منو"><img src="img/ic-menu.svg" width="21.6" height="21.6" alt=""></button>
+  </div>
+
+  <!-- content -->
+  <div class="A main">
+    <div class="A info">
+      <div class="row">
+        <div class="date">
+          <img class="notch" src="img/cal-notch.svg" width="68.68" height="25.2" alt="">
+          <span class="cal"><img src="img/ic-calendar.svg" width="18" height="18" alt=""></span>
+          <span class="lb">تاریخ شروع اشتراک</span>
+          <span class="num ltr">1403/06/08</span>
+        </div>
+        <div class="date">
+          <img class="notch" src="img/cal-notch.svg" width="68.68" height="25.2" alt="">
+          <span class="cal"><img src="img/ic-calendar.svg" width="18" height="18" alt=""></span>
+          <span class="lb">تاریخ پایان اشتراک</span>
+          <span class="num ltr">1403/07/08</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="box">
+          <span class="lb">هزینه اشتراک</span>
+          <span class="val"><span>تومان</span><span class="ltr" style="letter-spacing:.54px">1.000.000</span></span>
+        </div>
+        <div class="box">
+          <span class="lb">تاریخ آخرین پرداخت</span>
+          <span class="val"><span class="ltr" style="letter-spacing:.675px">1403/05/08</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="A stat">
+      <div class="ttl"><b>اشتراک  سه ماهه </b> ( ویژه دانشجویان )</div>
+      <div class="A ring swap" id="ring">
+        <img class="prog" id="prog" src="img/ring-progress.svg" width="132.3" height="132.3" alt="">
+        <img class="out" id="outer" src="img/ring-outer.svg" width="178.2" height="178.2" alt="">
+        <div class="days"><b id="days">18</b><small>روز مانده</small></div>
+      </div>
+      <div class="A state swap" id="state">فعال</div>
+      <button class="btn sec na" style="left:257.4px">تغییر اشتراک</button>
+      <button class="btn sec na" style="left:63.9px">لغو اشتراک</button>
+      <button class="btn pri" id="renew">تمدید اشتراک</button>
+    </div>
+  </div>
+
+  <!-- side menu -->
+  <div class="A side">
+    <img class="blob" src="img/menu-blob.svg" width="278.1" height="278.1" alt="">
+    <div class="A who"><img src="img/avatar.png" alt=""><b>امیرحسین میرزایی</b></div>
+    <nav class="A nav">
+      <button class="on" aria-current="page"><span><img src="img/ic-home.svg" width="18" height="18" alt="">مدیریت اشتراک</span><img src="img/ic-arrow-left.svg" width="18" height="18" alt=""></button>
+      <button class="na"><span><img src="img/ic-bag.svg" width="18" height="18" alt="">خرید اشتراک</span></button>
+      <button class="na"><span><img src="img/ic-cloud.svg" width="18" height="18" alt="">تغییر اشتراک</span></button>
+      <button class="na"><span><img src="img/ic-bell.svg" width="18" height="18" alt="">اعلان های دریافت شده</span></button>
+      <button class="na"><span><img src="img/ic-teacher.svg" width="18" height="18" alt="">دوره های اموزشی</span></button>
+      <button class="na"><span><img src="img/ic-users.svg" width="18" height="18" alt="">پشتیبانی</span></button>
+      <button class="na"><span><img src="img/ic-wallet.svg" width="18" height="18" alt="">تیکت ها</span></button>
+      <button class="na"><span><i class="i18"><img src="img/ic-help.svg" width="16.35" height="16.35" alt=""></i>راهنما</span></button>
+      <button class="na"><span><img src="img/ic-logout.svg" width="18" height="18" alt="">خروج از حساب کاربری</span></button>
+    </nav>
+    <div class="A act"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</div></div>
+
+<button class="menu-fab" id="fab">Screens ▾</button>
+<div class="sheet" id="sheet"><div class="in"></div></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NA = "در این نسخه در دسترس نیست";
+const stage = $("#stage");
+
+let tT;
+function toast(m = NA, ok = false) {
+  const t = $("#toast");
+  t.innerHTML = (ok ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#59CF81" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : '<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#F5A524" stroke-width="1.4"/><path d="M8 4.5v4.5" stroke="#F5A524" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.4" r=".9" fill="#F5A524"/></svg>') + m;
+  t.classList.add("show"); clearTimeout(tT); tT = setTimeout(() => t.classList.remove("show"), 2300);
+}
+
+/* scaling: identical to apps/admin-panel — k = min(free width / 1440, free height / 1076);
+   this frame is 1296×968.4 (= 1440×1076 at 90%), so the box ends up exactly the admin page's size */
+const FW = 1296, FH = 968.4;
+let panW = 0;
+function fit() {
+  const mob = innerWidth <= 900, dev = $("#dev");
+  const aw = innerWidth - 40 - 270 - 48, ah = innerHeight - 140;
+  const whole = Math.min(innerWidth / FW, innerHeight / FH);
+  const k = mob ? (whole >= .5 ? whole : Math.min(innerHeight / FH, .75)) : Math.min(aw / FW, ah / FH);
+  dev.style.width = FW * k + "px"; dev.style.height = FH * k + "px";
+  dev.style.marginTop = mob ? Math.max(0, (innerHeight - FH * k) / 2) + "px" : "";
+  stage.style.transform = `scale(${k})`;
+  const pans = mob && FW * k > innerWidth + 1;
+  $("#panHint").hidden = !pans;
+  if (pans && panW !== innerWidth) { panW = innerWidth; document.body.scrollLeft = document.body.scrollWidth; } // RTL page: start at the right edge
+}
+addEventListener("resize", fit); fit();
+setTimeout(() => $("#panHint").classList.add("off"), 3500);
+
+/* the two states */
+const STATES = {
+  active:  { days: 18, label: "فعال",      prog: "img/ring-progress.svg",         outer: "img/ring-outer.svg" },
+  expired: { days: 0,  label: "منقضی شده", prog: "img/ring-progress-expired.svg", outer: "img/ring-outer-expired.svg" },
+};
+let cur = null;
+function setState(s, animate = true) {
+  if (s === cur) return;
+  cur = s; const d = STATES[s];
+  const apply = () => {
+    stage.classList.toggle("expired", s === "expired");
+    $("#days").textContent = d.days; $("#state").textContent = d.label;
+    $("#prog").src = d.prog; $("#outer").src = d.outer;
+    $$(".swap").forEach(e => e.classList.remove("out"));
+  };
+  if (animate) { $$(".swap").forEach(e => e.classList.add("out")); setTimeout(apply, 220); } else apply();
+  $$("[data-r]").forEach(b => b.classList.toggle("on", b.dataset.r === s));
+  history.replaceState(null, "", "#" + s);
+}
+Object.values(STATES).forEach(d => { new Image().src = d.prog; new Image().src = d.outer; }); // no flash on the first switch
+
+$("#renew").onclick = () => {
+  if (cur === "expired") { setState("active"); toast("اشتراک تمدید شد", true); }
+  else toast();
+};
+document.addEventListener("click", e => { if (e.target.closest(".na")) toast(); });
+
+/* screen list (left panel / mobile sheet) */
+$("#screenNav").innerHTML = `<h6>Manage subscription</h6><nav><button data-r="active">Active</button><button data-r="expired">Expired</button></nav>`;
+{ const c = $("#panel").cloneNode(true); c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); $("#sheet .in").appendChild(c); } // copy for the mobile sheet, without duplicate ids
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-r]"); if (!b) return;
+  setState(b.dataset.r); $("#sheet").classList.remove("open");
+});
+setState(location.hash.slice(1) === "expired" ? "expired" : "active", false);
+$("#fab").onclick = () => $("#sheet").classList.add("open");
+$("#sheet").onclick = e => { if (e.target.id === "sheet") $("#sheet").classList.remove("open"); };
+</script>
+<script src="../screen-pager.js"></script>
+</body>
+</html>

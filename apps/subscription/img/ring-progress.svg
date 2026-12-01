@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="132.3" height="132.3" viewBox="0 0 132.3 132.3" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="circleprogress">
+<g id="progress" filter="url(#filter0_d_0_329)">
+<circle cx="66.15" cy="66.15" r="55.35" stroke-width="14.4" stroke="#FCFCFC" shape-rendering="crispEdges"/>
+</g>
+<path id="progress_2" d="M30.6627 117.163C38.6552 122.875 47.8764 126.601 57.5724 128.036C67.2683 129.47 77.1638 128.573 86.4496 125.418C95.7354 122.263 104.148 116.938 111 109.881C117.851 102.823 122.947 94.2321 125.871 84.8106C128.794 75.389 129.463 65.4043 127.821 55.6727C126.18 45.9411 122.275 36.739 116.426 28.8188C110.577 20.8985 102.95 14.485 94.1689 10.1026C85.3876 5.72012 75.7013 3.49322 65.9019 3.60393L66.0633 18.095C73.5923 18.0099 81.0344 19.7209 87.7812 23.088C94.5279 26.455 100.388 31.3826 104.882 37.4679C109.375 43.5531 112.375 50.6233 113.637 58.1002C114.898 65.5771 114.384 73.2485 112.138 80.4872C109.892 87.7259 105.977 94.3263 100.712 99.7489C95.4483 105.171 88.9848 109.262 81.8504 111.686C74.7159 114.111 67.1131 114.8 59.6636 113.698C52.2141 112.595 45.1293 109.733 38.9885 105.344L30.6627 117.163Z" fill="#2E8B57"/>
+</g>
+<defs>
+<filter id="filter0_d_0_329" x="0" y="0" width="132.3" height="132.3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="1.8"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_329"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_329" result="shape"/>
+</filter>
+</defs>
+</svg>
