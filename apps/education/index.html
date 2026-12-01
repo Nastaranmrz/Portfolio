@@ -158,6 +158,8 @@ button.lnk:hover span{text-decoration:underline}
   .sheet.open .in{transform:none}
   .sheet .panel{display:block;width:auto;max-height:none}
 }
+/* the client's logo is blurred so it can't be recognised */
+.hide-logo{filter:blur(12px);pointer-events:none}
 </style>
   <!-- Microsoft Clarity -->
   <script type="text/javascript">
@@ -182,7 +184,7 @@ button.lnk:hover span{text-decoration:underline}
 
   <!-- ============ Splash ============ -->
   <section class="screen" id="splash" data-group="Intro" data-title="Splash">
-    <img class="a" src="img/logo.png" alt="سمپوزیوم من" style="left:101.5px;top:352.5px;width:209px;height:212px;object-fit:cover">
+    <img class="a hide-logo" src="img/logo.png" alt="سمپوزیوم من" style="left:101.5px;top:352.5px;width:209px;height:212px;object-fit:cover">
     <img class="a spin" src="img/loading.svg" alt="" style="left:190px;top:685px;width:32px;height:32px">
     <div class="a ctr" style="top:870px;font-size:14px;line-height:20px;color:var(--g8)">نسخه 01.1</div>
   </section>
@@ -190,7 +192,7 @@ button.lnk:hover span{text-decoration:underline}
   <!-- ============ Update (optional) ============ -->
   <section class="screen tint" id="update" data-group="Intro" data-title="App update">
     <div class="a band t"></div><div class="a band b" style="--a2:.1"></div>
-    <img class="a" src="img/logo.png" alt="سمپوزیوم من" style="left:125px;top:85px;width:163px;height:165px;object-fit:cover">
+    <img class="a hide-logo" src="img/logo.png" alt="سمپوزیوم من" style="left:125px;top:85px;width:163px;height:165px;object-fit:cover">
     <div class="a ctr h4" style="top:307px">به‌روزرسانی</div>
     <p class="a body upd-p" style="left:48px;top:384px;width:316px;text-align:right">نــسـخـه جــدیــد <b style="font-weight:700;color:var(--g6)">ســمــپــوزیـوم مــن</b> مـوجـود اســت. بــرای دسـترسی بـه عـمـلـکرد بـهتـر و قـابـلیـت‌هـای جدیدتـر به آخـرین نسـخه به‌روزرسـانی کـنیـد.</p>
     <div class="a" style="right:48px;top:495px;font-size:18px;font-weight:700;color:var(--g7)">تغییرات نسخه جدید :</div>
@@ -204,7 +206,7 @@ button.lnk:hover span{text-decoration:underline}
   <!-- ============ Update (required) ============ -->
   <section class="screen tint" id="force" data-group="Intro" data-title="Required update">
     <div class="a band t"></div><div class="a band b" style="--a2:.1"></div>
-    <img class="a" src="img/logo.png" alt="سمپوزیوم من" style="left:125px;top:85px;width:163px;height:165px;object-fit:cover">
+    <img class="a hide-logo" src="img/logo.png" alt="سمپوزیوم من" style="left:125px;top:85px;width:163px;height:165px;object-fit:cover">
     <div class="a ctr h4" style="top:307px">به‌روزرسانی</div>
     <p class="a body upd-p" style="left:48px;top:384px;width:316px;text-align:right">نــسـخـه جــدیــد <b style="font-weight:700;color:var(--g6)">ســمــپــوزیـوم مــن</b> مـوجـود اســت. بــرای دسـترسی بـه عـمـلـکرد بـهتـر و قـابـلیـت‌هـای جدیدتـر به آخـرین نسـخه به‌روزرسـانی کـنیـد.</p>
     <div class="a" style="right:48px;top:495px;font-size:18px;font-weight:700;color:var(--g7)">تغییرات نسخه جدید :</div>
