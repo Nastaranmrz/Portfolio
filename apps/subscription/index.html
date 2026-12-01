@@ -82,8 +82,9 @@ img{display:block;flex:none}
 .date .num{display:grid;place-items:center;width:111.6px;height:36.9px;background:#fff;border-radius:10.8px;font-size:14.4px;font-weight:700;color:var(--st);transition:color .35s}
 .date .notch{position:absolute;left:calc(50% - .45px);top:-.9px;transform:translateX(-50%)}
 .date .cal{position:absolute;left:63px;top:-18.9px;width:36px;height:36px;display:grid;place-items:center;border-radius:36px;background:var(--blue);box-shadow:0 3.6px 3.6px rgba(0,0,0,.1)}
-/* the dashed outline never drops below one screen pixel, so no dash disappears when the frame is scaled down */
-.box{position:relative;width:164.7px;height:81px;border:max(.9px, calc(1px / var(--k, 1))) dashed #626262;border-radius:14.4px;text-align:center}
+/* the dashed outline is exactly one device pixel (thin, but no dash disappears when the frame is scaled down);
+   a slightly lighter grey keeps it as light as the 0.9px line in the design */
+.box{position:relative;width:164.7px;height:81px;border:calc(1px / var(--k, 1)) dashed #8C8C8C;border-radius:14.4px;text-align:center}
 .box .lb{position:absolute;left:0;right:0;top:17.1px;font-size:12.6px}
 .box .val{position:absolute;left:0;right:0;top:41.4px;height:20.7px;display:flex;align-items:center;justify-content:center;gap:2.7px;font-size:13.5px;font-weight:500}
 
@@ -250,7 +251,7 @@ function fit() {
   const k = mob ? (whole >= .5 ? whole : Math.min(innerHeight / FH, .75)) : Math.min(aw / FW, ah / FH);
   dev.style.width = FW * k + "px"; dev.style.height = FH * k + "px";
   dev.style.marginTop = mob ? Math.max(0, (innerHeight - FH * k) / 2) + "px" : "";
-  stage.style.transform = `scale(${k})`; stage.style.setProperty("--k", k);
+  stage.style.transform = `scale(${k})`; stage.style.setProperty("--k", k * (devicePixelRatio || 1));
   const pans = mob && FW * k > innerWidth + 1;
   $("#panHint").hidden = !pans;
   if (pans && panW !== innerWidth) { panW = innerWidth; document.body.scrollLeft = document.body.scrollWidth; } // RTL page: start at the right edge
