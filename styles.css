@@ -652,3 +652,7 @@ html,body{overflow-x:clip}
   .ds-bento .ds-btns{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
   .ds-bento .ds-btn-row{flex-wrap:nowrap;width:max-content}
 }
+
+/* About: short version, the details live in the CV */
+.ax-cv{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:22px}
+.ax-cv span{font-size:14px;color:var(--gray)}

@@ -515,6 +515,13 @@ mark.hl.cur{background:#FFB020}
 .pill .pa .cav{display:grid}
 .cam .gph{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .cam.has .pl,.cam.has>img:not(.gph){display:none}
+/* new group, members step: the chosen-members strip opens smoothly only once someone is picked */
+#grp1 .pills{transition:opacity .25s var(--ease),transform .35s var(--ease)}
+#grp1 .gl342{transition:top .35s var(--ease),opacity .25s}
+#grp1 #pick{transition:top .35s var(--ease),height .35s var(--ease)}
+#grp1:not(.has) .pills{opacity:0;transform:translateY(-10px);pointer-events:none}
+#grp1:not(.has) .gl342{top:162px!important;opacity:0}
+#grp1:not(.has) #pick{top:162px!important;height:386px!important}
 /* send: grey and inactive until there is text, brand blue when it can send */
 #send{color:var(--s5);cursor:default}
 #send:not(:disabled){color:var(--p);cursor:pointer}
@@ -584,7 +591,7 @@ mark.hl.cur{background:#FFB020}
   <a class="back" href="../../project.html?id=admin-panel">← Back to case study</a>
   <h1>Admin Panel<br>Interactive prototype</h1>
   <p>Sign-in, member management and chat, rebuilt from the Figma file on its own grid, with the case-study colours. Anything that wasn’t designed shows a “not available in this version” notice.</p>
-  <p>Demo code: <b>12345</b>. Number <b>09226079676</b> signs in; any other number goes to sign-up. A wrong code shows the error states.</p>
+  <p>Demo code: <b>12345</b>. Number <b>09123456789</b> signs in; any other number goes to sign-up. A wrong code shows the error states.</p>
   <div id="screenNav"></div>
 </aside>
 
@@ -820,7 +827,7 @@ mark.hl.cur{background:#FFB020}
   <button class="x" data-x aria-label="بستن"><img src="img/ui/close24-b.svg" width="24" height="24" alt=""></button>
   <h3>تماس با مشتری</h3>
   <p class="A" style="left:59px;top:114px;width:315px;text-align:center;font-size:14px;font-weight:500;color:var(--s6)">جهت برقراری ارتباط با مشتری، لطفاً با شماره‌ی زیر تماس<br>حاصل فرمایید.</p>
-  <div class="A phn">0922 607 9676</div>
+  <div class="A phn">0912 345 6789</div>
   <button class="pbtn pr" data-x style="left:49px;top:273px;width:336px">متوجه شدم</button>
 </div></div>
 
@@ -982,7 +989,7 @@ phone.addEventListener("input", () => { phone.value = toEn(phone.value).replace(
 phone.addEventListener("keydown", e => { if (e.key === "Enter") $("#toOtp").click(); });
 $("#toOtp").onclick = () => {
   if (!/^09\d{9}$/.test(phone.value)) { const f = $("#phoneF"); f.classList.add("err"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); phone.focus(); return toast("شماره موبایل معتبر نیست."); }
-  phoneNo = phone.value; isNew = phoneNo !== "09226079676"; go("otp");
+  phoneNo = phone.value; isNew = phoneNo !== "09123456789"; go("otp");
 };
 const otpBox = $("#otp"), otpIn = $("input", otpBox), cells = $$("i", otpBox);
 let tries = 0, left = 80, tick, locked = false;
@@ -1001,7 +1008,7 @@ function otpState(k) {
     otpBox.classList.add("lock"); locked = true; otpIn.value = ""; otpIn.blur();
     T.textContent = "تعداد کد وارد شده بیش از حد مجاز است!"; T.className = "c"; M.textContent = "لطفا چند دقیقه دیگر امتحان کنید."; M.className = "lead c";
     clearInterval(tick); $("#timer").innerHTML = "<button disabled>ارسال مجدد کد</button>";
-  } else { T.textContent = "کد تایید را وارد کنید"; M.innerHTML = `کد تایید<br>به شماره موبایل ${phoneNo || "09226079676"} پیامک شد.`; }
+  } else { T.textContent = "کد تایید را وارد کنید"; M.innerHTML = `کد تایید<br>به شماره موبایل ${phoneNo || "09123456789"} پیامک شد.`; }
   otpRender();
 }
 function runTimer() {
@@ -1035,7 +1042,7 @@ ENTER.signup = () => setTimeout(() => sName.focus(), 80);
 const CUST = [
   ["امیرحسین باقری", "معمولی", 1], ["علی طاهری", "وی‌آی‌پی", 0, 1], ["مهدی بابایی", "جدید", 1], ["محمدجواد کریمی", "سی‌آی‌پی", 0], ["امیرحسین باقری", "معمولی", 1],
   ["علی طاهری", "وی‌آی‌پی", 0, 1], ["مهدی بابایی", "جدید", 1], ["محمدجواد کریمی", "سی‌آی‌پی", 0], ["امیرحسین باقری", "معمولی", 1],
-].map(([name, level, active, red], i) => ({ id: i, name, level, active: !!active, red: !!red, phone: "0922 607 9676", days: 5, sel: i < 3 }));
+].map(([name, level, active, red], i) => ({ id: i, name, level, active: !!active, red: !!red, phone: "0912 345 6789", days: 5, sel: i < 3 }));
 let sortK = "", sortD = 1, fLvl = "", fSt = "", curCust = CUST[2];
 const SORT = I("sort", 16);
 // level colours from Figma 747:17385 (purple → case-study blue)
@@ -1235,7 +1242,7 @@ const ME = "me";
 const escH = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const AVC = [["#FCE4EC", "#B84A74"], ["#E3F2E1", "#3E7E3B"], ["#FBEFD6", "#A0711C"], ["#E2EEFA", "#2F679F"], ["#ECE7FA", "#6550B3"], ["#FBE6F1", "#A84676"], ["#DEF2F1", "#2B7C79"], ["#FCE9DE", "#B25A2A"]];
 const PEOPLE = [
-  { id: "p1", n: "امیرحسین باقری", ph: "img/avatar.png", tel: "+989226079676" },
+  { id: "p1", n: "امیرحسین باقری", ph: "img/avatar.png", tel: "+989123456789" },
   { id: "p2", n: "علی طاهری", tel: "+989121234567" },
   { id: "p3", n: "محمدجواد کریمی", ph: "../subscription/img/avatar.png", tel: "+989357654321" },
   { id: "p4", n: "سارا احمدی", tel: "+989198765432" },
@@ -1554,6 +1561,7 @@ const personRow = p => `<div class="prw" data-pk="${p.id}"><span class="cb ${p.o
 function renderPick() {
   const q = $("#gq").value.trim(), n = PEOPLE.filter(p => p.on).length;
   $("#g1Sub").textContent = `انتخاب اعضا · ${n} از ${MAXG}`;
+  $("#grp1").classList.toggle("has", n > 0);
   $("#pills").innerHTML = PEOPLE.filter(p => p.on).map(p => `<span class="pill" data-un="${p.id}" title="حذف"><span class="pa">${av(p, 38)}<span class="x">${I("close20-white", 20)}</span></span>${escH(p.n)}</span>`).join("");
   $("#pick").innerHTML = PEOPLE.filter(p => !q || p.n.includes(q)).map(personRow).join("") || '<p class="empty">مخاطبی پیدا نشد.</p>';
 }
@@ -1605,7 +1613,7 @@ $("#screenNav").innerHTML = SCREENS.map(([g, items], gi) => `<h6>${g}</h6><nav>$
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-s]"); if (!b) return;
   const [gi, i] = b.dataset.s.split(".").map(Number), [, r, fn] = SCREENS[gi][1][i];
-  if (r === "otp" && !phoneNo) phoneNo = "09226079676";
+  if (r === "otp" && !phoneNo) phoneNo = "09123456789";
   setMini(false); go(r); if (fn) fn();
   $("#sheet").classList.remove("open");
 });
