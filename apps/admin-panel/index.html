@@ -432,15 +432,13 @@ img{display:block;flex:none}
 .glh .gs #selN{flex:1;font-size:13px;font-weight:500;color:var(--s8)}
 .tlink{height:32px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:500;color:var(--p);transition:background-color .2s}
 .tlink:hover{background:rgba(8,77,144,.08)}
-.selbar{left:0;right:0;bottom:0;height:76px;padding:14px 16px;display:flex;gap:10px;background:var(--s0);box-shadow:none;transform:translateY(100%);transition:transform .35s var(--ease),box-shadow .35s;z-index:3}
-.glist.sel .selbar{transform:none;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
-.glist.sel .convs{bottom:76px}
 .glist.sel #newBtn{transform:scale(0);pointer-events:none}
-.sbtn{flex:1;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;color:var(--p);background:#EEF3F9;transition:background-color .2s,color .2s,opacity .2s}
+.sbtn{height:30px;padding:0 10px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:500;color:var(--p);background:#EEF3F9;transition:background-color .2s,color .2s,opacity .2s}
 .sbtn:hover{background:#E2EAF4}
 .sbtn.dng{color:var(--err);background:#FDEEEC}
 .sbtn.dng:hover{background:#FBE0DC}
-.sbtn:disabled{opacity:.45;cursor:default}
+.sbtn:disabled{display:none}
+.glh .gs .sbtn{animation:fin .2s var(--ease)}
 .glh .gs .sall{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--s7);padding:6px 8px;border-radius:8px;cursor:pointer;transition:background-color .2s}
 .glh .gs .sall:hover{background:rgba(0,0,0,.05)}
 .vsep{width:1px;height:20px;background:var(--s4);margin:0 2px}
@@ -773,10 +771,9 @@ mark.hl.cur{background:#FFB020}
         <div class="A glh">
           <div class="gn"><button class="lmb" id="lFold" aria-label="جمع کردن لیست" title="جمع کردن لیست"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#535354" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16M10 10l-2 2 2 2"/></svg></button><span>گفت‌وگوها</span><button class="lmb" id="lMore" aria-label="گزینه‌ها" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="#535354"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button></div>
           <div class="gq"><label class="ci"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="chq" placeholder="جست‌وجو در مکالمات" autocomplete="off"></label><button class="lmb" id="chqX" aria-label="بستن جست‌وجو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-          <div class="gs"><button class="lmb" id="selOff" aria-label="لغو انتخاب" title="لغو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span id="selN"></span><button class="tlink" id="allConv">انتخاب همه</button></div>
+          <div class="gs"><span class="cb" id="allConv" role="checkbox" aria-label="انتخاب همه" title="انتخاب همه"><img src="img/ui/tick.svg" alt=""></span><span id="selN"></span><button class="sbtn" id="selRead"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 13 4 4 8-9M10 15l2 2 9-10"/></svg>خوانده شد</button><button class="sbtn dng" id="selDel"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>حذف</button><button class="lmb" id="selOff" aria-label="لغو انتخاب" title="لغو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         </div>
         <div class="A convs" id="convs"></div>
-        <div class="A selbar"><button class="sbtn" id="selRead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 13 4 4 8-9M10 15l2 2 9-10"/></svg>خوانده شد</button><button class="sbtn dng" id="selDel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>حذف</button></div>
         <div class="A pmenu lmenu" id="lmenu" role="menu"><button id="lmSrch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>جست‌وجو</button><button id="lmSel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg>انتخاب گفت‌وگوها</button><button id="lmRead"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 13 4 4 8-9M10 15l2 2 9-10"/></svg>علامت خوانده‌شده برای همه</button><button id="lmExp" class="na"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>خروجی</button></div>
         <button class="A fab" id="newBtn" style="left:24px;top:756px" aria-label="گفت‌وگو یا گروه جدید" aria-haspopup="menu"><img src="img/ui/edit2-bold24.svg" width="24" height="24" alt=""></button>
         <div class="A pmenu fmenu" id="fmenu" role="menu">
@@ -1373,8 +1370,9 @@ function renderConvs() {
       <div class="tt"><b>${escH(nameOf(c))}</b><p>${line}</p></div><span class="tm">${tm}</span>${c.un ? `<span class="un">${c.un}</span>` : tick}</div>`;
   }).join("") || '<p class="empty">مکالمه‌ای پیدا نشد.</p>';
   $("#selN").textContent = sel.size ? sel.size + " انتخاب شده" : "انتخاب کنید";
-  $("#allConv").textContent = list.length > 0 && list.every(c => sel.has(c.id)) ? "لغو انتخاب همه" : "انتخاب همه";
-  $("#selRead").disabled = $("#selDel").disabled = !sel.size;
+  $("#allConv").classList.toggle("on", list.length > 0 && list.every(c => sel.has(c.id)));
+  $("#selDel").disabled = !sel.size;
+  $("#selRead").disabled = !CONVS.some(c => sel.has(c.id) && c.un);
 }
 
 /* ---------- thread ---------- */
@@ -1436,7 +1434,7 @@ $("#allConv").onclick = () => {
   const q = $("#chq").value.trim(), list = CONVS.filter(c => !q || nameOf(c).includes(q) || c.msgs.some(m => m.t.includes(q)));
   const all = list.every(c => sel.has(c.id)); list.forEach(c => all ? sel.delete(c.id) : sel.add(c.id)); renderConvs();
 };
-function markRead() { const n = sel.size; CONVS.forEach(c => { if (sel.has(c.id)) c.un = 0; }); setSel(false); toast(n + " مکالمه خوانده شد"); }
+function markRead() { const u = CONVS.filter(c => sel.has(c.id) && c.un), n = u.length; if (!n) return; u.forEach(c => c.un = 0); setSel(false); toast(n + " مکالمه خوانده شد"); }
 function delConvs() {
   const n = sel.size;
   for (let i = CONVS.length - 1; i >= 0; i--) if (sel.has(CONVS[i].id)) CONVS.splice(i, 1);
