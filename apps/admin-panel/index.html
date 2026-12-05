@@ -6,7 +6,7 @@
 <title>Admin Panel — Prototype</title>
 <link rel="icon" href="../../images/avatar.png">
 <style>
-@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Medium.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-DemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
 @font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
@@ -343,8 +343,8 @@ img{display:block;flex:none}
 .dtk{position:relative;width:17px;height:12px}
 .dtk img{position:absolute;top:2.5px}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.cmp{left:0;right:0;top:705px;height:89px;background:#E0E0E0;border-top:1px solid var(--s4);display:flex;align-items:center;justify-content:center;padding:16px 24px}
-.cin{position:relative;width:610px;height:42px;background:var(--s0);border:1px solid var(--s4);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:10px;transition:border-color .2s,box-shadow .25s var(--ease);transition-property:border-color,box-shadow,width}
+.cmp{left:0;right:0;top:705px;height:89px;background:#EDEDED url(img/fig/chat-pattern.png) 0 0/723px 650px;border-top:0;display:flex;align-items:center;justify-content:center;padding:16px 24px}
+.cin{position:relative;width:610px;height:42px;background:var(--s0);border:1px solid rgba(0,0,0,.08);box-shadow:0 4px 14px rgba(0,0,0,.08);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:10px;transition:border-color .2s,box-shadow .25s var(--ease);transition-property:border-color,box-shadow,width}
 .cin:focus-within{border-color:var(--p);box-shadow:0 0 0 3px var(--ring)}
 .cin input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:14px;color:var(--s8);caret-color:var(--s9)}
 .cin input::placeholder{color:var(--s5)}
@@ -407,6 +407,118 @@ img{display:block;flex:none}
 .gname:focus{border-color:var(--p);box-shadow:0 0 0 3px var(--ring)}
 .gname.err{border-color:var(--err)}
 .gcount{right:24px;top:310px;font-size:16px;font-weight:700;color:var(--p)}
+
+/* ---- chat, extended: avatars, DMs, selection, reply, delete, in-chat search ---- */
+.cav{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:var(--c,#EEF0F3);color:var(--f,#535354);font-weight:500;flex:none;line-height:1;letter-spacing:0;user-select:none;border:0}
+.cav img{width:100%;height:100%;object-fit:cover;display:block}
+
+.chh .who div{width:auto;max-width:300px}
+#cSub.typ{color:var(--p)}
+/* list header: normal / selection */
+.glh .gn,.glh .gs{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 16px}
+.glh span{position:static;line-height:normal}
+.glh .cb{position:static}
+.glh .gn span{flex:1}
+.glh .gs{display:none}
+.glist.sel .glh .gn{display:none}
+.glist.sel .glh .gs{display:flex}
+.glh .gs #selN{flex:1;font-size:13px;color:var(--s8);margin-right:4px}
+.tbtn{height:30px;padding:0 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--p);transition:background-color .2s}
+.tbtn:hover{background:rgba(8,77,144,.08)}
+.tbtn.dng{color:var(--err)}
+.tbtn.dng:hover{background:rgba(217,45,32,.08)}
+.tbtn:disabled{color:var(--s5);background:none;cursor:default}
+/* conversation rows */
+.cv .cb{right:16px;top:33.5px;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
+.glist.sel .cv .cb{opacity:1;transform:none;pointer-events:auto}
+.cv .cav{position:absolute;right:16px;top:21px;transition:right .3s var(--ease)}
+.glist.sel .cv .cav{right:46px}
+.cv .tt{right:70px;width:222px;transition:right .3s var(--ease),width .3s var(--ease)}
+.glist.sel .cv .tt{right:100px;width:192px}
+.cv .tt b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv.unr .tt b{font-weight:700;color:var(--s9)}
+.cv.unr .tt p{color:var(--s8)}
+.cv .tt p .sys{color:var(--p);font-weight:500}
+.cv .tm{width:auto;min-width:28px}
+.cv.unr .tm{color:var(--p);font-weight:600}
+.cv .un{width:auto;min-width:20px;padding:0 6px;font-size:12px;background:var(--p)}
+.cv .dtk.one img{filter:grayscale(1);opacity:.55}
+.cv.sl{background:#EAF1F9}
+/* thread */
+.bb{width:auto;min-width:110px;max-width:400px;animation:none}
+.bb.nw{animation:pop .35s var(--ease)}
+.bb p{width:auto;max-width:376px;white-space:pre-wrap;word-break:break-word}
+.bb.in time{margin-top:4px;text-align:left}
+.bb .snd{display:block;font-size:12px;font-weight:700;line-height:1.6;color:var(--c)}
+.bb .rq{display:block;margin:2px 0 6px;padding:4px 10px;border-right:3px solid var(--p);border-radius:6px;background:rgba(8,77,144,.07);cursor:pointer;line-height:1.6;max-width:376px}
+.bb.me .rq{background:rgba(255,255,255,.45)}
+.bb .rq b{display:block;font-size:12px;font-weight:700;color:var(--p)}
+.bb .rq span{display:block;font-size:12px;color:var(--s6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb .mb{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.07);display:grid;place-items:center;opacity:0;transition:opacity .15s,background-color .2s;z-index:1}
+.bb:hover .mb,.bb .mb:focus-visible{opacity:1}
+.bb .mb:hover{background:rgba(0,0,0,.13)}
+.bb.flash{animation:flash 1.4s var(--ease)}
+@keyframes flash{0%,45%{box-shadow:0 0 0 3px rgba(8,77,144,.5)}100%{box-shadow:0 0 0 0 rgba(8,77,144,0)}}
+mark.hl{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}
+mark.hl.cur{background:#FFB020}
+.sysm{flex:none;padding:3px 12px;border-radius:12px;background:rgba(0,0,0,.2);color:#fff;font-size:12px;font-weight:600;line-height:1.8}
+.unl{flex:none;align-self:stretch;margin:2px -40px;padding:2px 0;text-align:center;font-size:12px;font-weight:600;color:var(--p);background:rgba(255,255,255,.75)}
+.empt{margin:auto;width:290px;padding:22px 20px;border-radius:16px;background:rgba(255,255,255,.88);text-align:center;font-size:13px;color:var(--s7);line-height:1.8}
+.empt b{display:block;font-size:15px;color:var(--s9);margin-bottom:2px}
+.cbx.rep .thr{height:602px}
+.rbar{left:0;right:0;top:657px;height:48px;background:#F4F4F4;border-top:1px solid var(--s4);display:none;align-items:center;gap:10px;padding:0 18px 0 14px;z-index:2}
+.cbx.rep .rbar{display:flex;animation:fin .2s var(--ease)}
+.rbar i{width:3px;height:30px;border-radius:2px;background:var(--p);flex:none}
+.rbar div{flex:1;min-width:0;line-height:1.6}
+.rbar b{display:block;font-size:12px;font-weight:700;color:var(--p)}
+.rbar span{display:block;font-size:12px;color:var(--s6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar button,.csr button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background-color .2s}
+.rbar button:hover,.csr button:hover{background:rgba(0,0,0,.06)}
+.csr button:disabled{opacity:.35;background:none;cursor:default}
+/* in-chat search bar */
+.csr{position:absolute;inset:0;background:#E7E7E7;display:none;align-items:center;gap:6px;padding:0 14px;z-index:3}
+.csr.on{display:flex;animation:fin .2s var(--ease)}
+.csr .ci{flex:1;height:36px;background:var(--s0);border:1px solid var(--s4);border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 10px;cursor:text}
+.csr .ci:focus-within{border-color:var(--p);box-shadow:0 0 0 3px var(--ring)}
+.csr .ci input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:13px;color:var(--s8)}
+.csr #csrN{min-width:52px;text-align:center;font-size:12px;color:var(--s6)}
+/* popover menus */
+.pmenu{width:190px;background:var(--s0);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.04);z-index:8;display:none}
+.pmenu.on{display:block;animation:fin .15s var(--ease)}
+.pmenu button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:8px;font-size:13px;font-weight:500;color:var(--s8);text-align:right;transition:background-color .15s}
+.pmenu button:hover{background:var(--s1)}
+.pmenu button svg{flex:none;color:var(--s6)}
+.pmenu .dng,.pmenu .dng svg{color:var(--err)}
+.pmenu p{padding:8px 10px 6px;font-size:13px;font-weight:600;color:var(--s9);line-height:1.7}
+.pmenu .row2{display:flex;gap:6px;padding:4px}
+.pmenu .row2 button{justify-content:center;padding:7px 8px}
+.pmenu .row2 .dng{background:rgba(217,45,32,.08)}
+.fmenu{left:24px;top:604px}
+.hmenu{left:16px;top:52px}
+.lmenu{left:12px;top:50px;width:210px}
+.lmb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;transition:background-color .2s}
+.lmb:hover{background:rgba(0,0,0,.05)}
+/* online dot on the avatar */
+.odot{position:absolute;width:12px;height:12px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 2px var(--s0);pointer-events:none}
+.cv .odot{right:48px;top:52px;transition:right .3s var(--ease)}
+.glist.sel .cv .odot{right:78px}
+.cv:hover .odot{box-shadow:0 0 0 2px #F6F7F9}.cv.on .odot{box-shadow:0 0 0 2px #EEF2F7}.cv.sl .odot{box-shadow:0 0 0 2px #EAF1F9}
+#cAv{position:relative;display:block}
+#cAv .odot{left:-1px;bottom:-1px;width:10px;height:10px;box-shadow:0 0 0 2px #E7E7E7}
+.chh .tools button svg{display:block}
+/* contact rows (no checkbox) and avatars in pickers */
+.prw .pa{border:0}
+.prw .cav.pa{position:absolute;right:32px;top:4.5px}
+.prw.nc .cav.pa{right:0}
+.prw.nc .tx{right:54px}
+.prw.nc .tx small.st{letter-spacing:0;direction:rtl;color:var(--p)}
+.pill .pa .cav{display:grid}
+.cam .gph{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.cam.has .pl,.cam.has>img:not(.gph){display:none}
+/* send: grey and inactive until there is text, brand blue when it can send */
+#send{color:var(--s5);cursor:default}
+#send:not(:disabled){color:var(--p);cursor:pointer}
+#send:disabled:hover{transform:none}
 
 /* notifications */
 .nd{left:156px;top:60px;width:356px;height:434px;background:var(--s0);border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.25);z-index:40;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--ease),visibility 0s linear .3s}
@@ -598,33 +710,53 @@ img{display:block;flex:none}
     <section class="pg" id="p-chat">
       <h2 class="A ttl">لیست مکالمات</h2>
       <button class="A ai sq na" style="left:20px;top:160px" aria-label="خروجی"><img src="img/ui/download.svg" width="16" height="16" alt=""></button>
-      <div class="A ai dd" data-dd="chops" data-ph="انجام عملیات" data-opts="علامت‌گذاری به‌عنوان خوانده‌شده|حذف مکالمه" data-na="1" style="left:72px;top:160px;width:329px"></div>
+      <div class="A ai dd" data-dd="chops" data-ph="انجام عملیات" data-opts="علامت‌گذاری به‌عنوان خوانده‌شده|حذف مکالمه" style="left:72px;top:160px;width:329px"></div>
       <label class="A ai srch" style="left:413px;right:20px;top:160px"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="chq" placeholder="جست و جو"></label>
-      <div class="A cbx">
-        <div class="A chh"><div class="who"><span class="ph32"></span><div><b id="cName">گروه تعمیرات</b><small id="cSub">200 عضو</small></div></div>
-          <div class="tools"><button class="na" aria-label="تماس تصویری"><img src="img/ui/video24.svg" width="24" height="24" alt=""></button><button class="na" aria-label="بیشتر"><img src="img/ui/chat-more24.svg" width="24" height="24" alt="" style="margin:2px"></button></div></div>
+      <div class="A cbx" id="cbx">
+        <div class="A chh"><div class="who"><span id="cAv"></span><div><b id="cName"></b><small id="cSub"></small></div></div>
+          <div class="tools"><button id="cMore" aria-label="بیشتر" aria-haspopup="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="#535354"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button></div>
+          <div class="csr" id="csr"><label class="ci"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="csrIn" placeholder="جست‌وجو در این گفت‌وگو" autocomplete="off"></label><span id="csrN"></span><button id="csrUp" aria-label="نتیجه‌ی قبلی"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg></button><button id="csrDn" aria-label="نتیجه‌ی بعدی"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button><button id="csrX" aria-label="بستن جست‌وجو"><img src="img/ui/close16.svg" width="16" height="16" alt=""></button></div>
+        </div>
         <div class="A thr" id="thread"></div>
-        <div class="A cmp"><label class="cin"><button id="send" aria-label="ارسال"><img src="img/ui/send24.svg" width="24" height="24" alt=""></button><input id="msgIn" placeholder="پیام خود را بنویسید" autocomplete="off"><span class="lg"><button class="na" aria-label="پیوست"><img src="img/ui/attach-circle24-chat.svg" width="24" height="24" alt=""></button><button class="na" aria-label="ایموجی"><img src="img/ui/happyemoji24-chat.svg" width="24" height="24" alt=""></button></span></label></div>
+        <div class="A rbar" id="rbar"><i></i><div><b id="rbName"></b><span id="rbTxt"></span></div><button id="rbX" aria-label="لغو پاسخ"><img src="img/ui/close16.svg" width="16" height="16" alt=""></button></div>
+        <div class="A cmp"><label class="cin"><button id="send" aria-label="ارسال" disabled><svg width="24" height="24" viewBox="0 0 24 24"><path d="M18.07 8.51L9.51 4.23C3.76 1.35 1.4 3.71 4.28 9.46L5.15 11.2C5.4 11.71 5.4 12.3 5.15 12.81L4.28 14.54C1.4 20.29 3.75 22.65 9.51 19.77L18.07 15.49C21.91 13.57 21.91 10.43 18.07 8.51ZM14.84 12.75H9.44C9.03 12.75 8.69 12.41 8.69 12C8.69 11.59 9.03 11.25 9.44 11.25H14.84C15.25 11.25 15.59 11.59 15.59 12C15.59 12.41 15.25 12.75 14.84 12.75Z" fill="currentColor"/></svg></button><input id="msgIn" placeholder="پیام خود را بنویسید" autocomplete="off"><span class="lg"><button class="na" aria-label="پیوست"><img src="img/ui/attach-circle24-chat.svg" width="24" height="24" alt=""></button><button class="na" aria-label="ایموجی"><img src="img/ui/happyemoji24-chat.svg" width="24" height="24" alt=""></button></span></label></div>
+        <div class="A pmenu" id="cmenu" role="menu"></div>
+        <div class="A pmenu hmenu" id="hmenu" role="menu"></div>
       </div>
-      <div class="A glist">
-        <div class="A glh"><span class="cb" id="allConv"><img src="img/ui/tick.svg" alt=""></span><span>لیست مکالمات</span></div>
+      <div class="A glist" id="glist">
+        <div class="A glh">
+          <div class="gn"><span>لیست مکالمات</span><button class="lmb" id="lMore" aria-label="گزینه‌ها" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="#535354"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button></div>
+          <div class="gs"><span class="cb" id="allConv" role="checkbox" aria-label="انتخاب همه"><img src="img/ui/tick.svg" alt=""></span><span id="selN"></span><button class="tbtn" id="selRead">خوانده شد</button><button class="tbtn dng" id="selDel">حذف</button><button class="tbtn" id="selOff">لغو</button></div>
+        </div>
         <div class="A convs" id="convs"></div>
-        <button class="A fab" id="newGrp" style="left:24px;top:706px" aria-label="گروه جدید"><img src="img/ui/edit2-bold24.svg" width="24" height="24" alt=""></button>
-        <!-- add group, step 1 -->
+        <div class="A pmenu lmenu" id="lmenu" role="menu"><button id="lmSel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg>انتخاب گفت‌وگوها</button><button id="lmRead"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 13 4 4 8-9M10 15l2 2 9-10"/></svg>علامت خوانده‌شده برای همه</button></div>
+        <button class="A fab" id="newBtn" style="left:24px;top:706px" aria-label="گفت‌وگو یا گروه جدید" aria-haspopup="menu"><img src="img/ui/edit2-bold24.svg" width="24" height="24" alt=""></button>
+        <div class="A pmenu fmenu" id="fmenu" role="menu">
+          <button id="fmChat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>گفت‌وگوی جدید</button>
+          <button id="fmGrp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a6.5 6.5 0 0 1 3 6"/></svg>گروه جدید</button>
+        </div>
+        <!-- new private chat -->
+        <div class="A grp" id="nchat">
+          <div class="A gh"><button id="ncBack" aria-label="بازگشت"><img src="img/ui/arrow-right24-b.svg" width="24" height="24" alt=""></button>گفت‌وگوی جدید</div>
+          <div class="A gsub">یک مخاطب را انتخاب کنید</div>
+          <label class="A gsrch"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="ncq" placeholder="جست و جو مخاطب ..."></label>
+          <div class="A plist" id="ncList" style="top:166px;height:610px"></div>
+        </div>
+        <!-- new group, step 1: members -->
         <div class="A grp" id="grp1">
-          <div class="A gh"><button id="g1Back" aria-label="بازگشت"><img src="img/ui/arrow-right24-b.svg" width="24" height="24" alt=""></button>افزودن عضو</div>
-          <div class="A gsub">مجاز تا 200 عضو</div>
+          <div class="A gh"><button id="g1Back" aria-label="بازگشت"><img src="img/ui/arrow-right24-b.svg" width="24" height="24" alt=""></button>ایجاد گروه</div>
+          <div class="A gsub" id="g1Sub"></div>
           <label class="A gsrch"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="gq" placeholder="جست و جو مخاطب ..."></label>
           <div class="A pills" id="pills"></div>
           <i class="A gl342" style="top:232px"></i>
           <div class="A plist" id="pick" style="top:248px;height:300px"></div>
           <button class="A fab" id="g1Next" style="left:24px;top:708px" aria-label="ادامه"><img src="img/ui/arrow-right30-white.svg" width="30" height="30" alt=""></button>
         </div>
-        <!-- add group, step 2 -->
+        <!-- new group, step 2: photo + name -->
         <div class="A grp" id="grp2">
-          <div class="A gh"><button id="g2Back" aria-label="بازگشت"><img src="img/ui/arrow-right24-b.svg" width="24" height="24" alt=""></button>افزودن عضو</div>
-          <div class="A gsub">مجاز تا 200 عضو</div>
-          <div class="A cam na"><img src="img/ui/camera30.svg" width="25" height="22.5" alt=""><img class="pl" src="img/ui/plus12.svg" width="10" height="10" alt=""></div>
+          <div class="A gh"><button id="g2Back" aria-label="بازگشت"><img src="img/ui/arrow-right24-b.svg" width="24" height="24" alt=""></button>ایجاد گروه</div>
+          <div class="A gsub">عکس و نام گروه</div>
+          <label class="A cam" id="gCam" title="انتخاب عکس گروه"><img src="img/ui/camera30.svg" width="25" height="22.5" alt=""><img class="pl" src="img/ui/plus12.svg" width="10" height="10" alt=""><input type="file" id="gPhoto" accept="image/*" hidden></label>
           <input class="A gname" id="gName" placeholder="نام گروه را بنویسید">
           <div class="A gcount" id="gCount"></div>
           <i class="A gl342" style="top:353px"></i>
@@ -745,6 +877,7 @@ function initDD(dd) {
   btn.onclick = e => { e.stopPropagation(); const o = !dd.classList.contains("open"); closeDDs(); if (o) { dd.classList.add("open"); btn.setAttribute("aria-expanded", "true"); } };
   $(".menu", dd).onclick = e => {
     const b = e.target.closest("button"); if (!b) return; e.stopPropagation(); closeDDs();
+    if (dd.onpick) return dd.onpick(b.dataset.v);
     if (dd.dataset.na) return toast();
     setDD(dd, b.dataset.v);
   };
@@ -1095,74 +1228,371 @@ $("#qOk").onclick = () => {
 function openCredit() { dir = "up"; $$("#cSeg .seg").forEach(b => b.classList.toggle("on", b.dataset.v === "up")); $("#cAmt").value = ""; $("#cWhy").value = ""; openModal("credit"); }
 ENTER.wallet = () => { dir = "up"; $("#wq").value = ""; renderWallet(); renderTx(); };
 
-/* ================= CHAT (747:13262 / 747:13313) ================= */
-const CONVS = [0, 1, 2, 3, 4, 5, 6].map(i => ({ id: i, name: i ? "گروه خدمات" : "گروه تعمیرات", sub: "200 عضو", last: "سلام ممنون بابت پیگیری...", t: "08:22", un: i % 2 ? 0 : 2, msgs: null }));
-const SEED = () => [
-  { me: 0, t: "سلام خریدار عزیز جهت اطلاع خدمتتون خواستم اعلام کنم فروشگاه به دلیل سفر کاری تعطیل می باشد.", at: "08:57" },
-  { me: 0, t: "سلام خریدار عزیز جهت اطلاع خدمتتون خواستم اعلام کنم", at: "08:58" },
-  { me: 1, t: "سلام مشتری عزیز، وقتتون بخیر. خواستم به اطلاعتون برسونم که سفارش شما با موفقیت ثبت شده و در حال آماده‌سازیه. به‌زودی براتون ارسال میشه. ممنون از اعتماد و همراهیتون 🌷", at: "09:20" },
-  { me: 1, t: "سلام فروشنده عزیز جهت اطلاع خدمتتون خواستم اعلام کنم", at: "09:20" },
+/* ================= CHAT (747:13262 / 747:13313) =================
+   Groups and private chats; people either have a photo or a coloured initials avatar (same everywhere).
+   Selection mode, unread counts, read ticks, reply / copy / delete, in-chat search, new chat / new group. */
+const ME = "me";
+const escH = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const AVC = [["#FCE4EC", "#B84A74"], ["#E3F2E1", "#3E7E3B"], ["#FBEFD6", "#A0711C"], ["#E2EEFA", "#2F679F"], ["#ECE7FA", "#6550B3"], ["#FBE6F1", "#A84676"], ["#DEF2F1", "#2B7C79"], ["#FCE9DE", "#B25A2A"]];
+const PEOPLE = [
+  { id: "p1", n: "امیرحسین باقری", ph: "img/avatar.png", tel: "+989226079676" },
+  { id: "p2", n: "علی طاهری", tel: "+989121234567" },
+  { id: "p3", n: "محمدجواد کریمی", ph: "../subscription/img/avatar.png", tel: "+989357654321" },
+  { id: "p4", n: "سارا احمدی", tel: "+989198765432" },
+  { id: "p5", n: "مهدی بابایی", tel: "+989301112233" },
+  { id: "p6", n: "نگار نوری", tel: "+989124445566" },
+  { id: "p7", n: "رضا قاسمی", tel: "+989137778899" },
+  { id: "p8", n: "زهرا صادقی", tel: "+989352223344" },
 ];
-let conv = CONVS[0];
+PEOPLE.forEach((p, i) => p.c = AVC[i % AVC.length]);
+const P = id => PEOPLE.find(p => p.id === id);
+const initials = n => { const w = n.replace(/^گروه\s+/, "").trim().split(/\s+/); return (w[0] ? w[0][0] : "") + (w[1] ? w[1][0] : ""); };
+const colorOf = s => AVC[[...s].reduce((a, ch) => a + ch.charCodeAt(0), 0) % AVC.length];
+const pal = o => o.c || colorOf(o.n);
+function av(o, s, cls = "") {
+  return `<span class="cav ${cls}" style="width:${s}px;height:${s}px;font-size:${Math.round(s * .36)}px;--c:${pal(o)[0]};--f:${pal(o)[1]}">${o.ph ? `<img src="${o.ph}" alt="">` : escH(initials(o.n))}</span>`;
+}
+
+let uid = 1;
+const M = (from, t, at, day, extra = {}) => ({ id: uid++, from, t, at, day, ...extra });
+const CONVS = [
+  { id: 1, type: "d", pid: "p6", online: true, un: 2, msgs: [
+    M("p6", "سلام، وقت بخیر 🌸", "11:38", "امروز"),
+    M("p6", "سفارش پرده‌ی من کی ارسال میشه؟", "11:40", "امروز"),
+    M("p6", "امکان ارسال به کرج هست؟", "11:42", "امروز")] },
+  { id: 2, type: "g", n: "پشتیبانی فروشندگان", members: 8, un: 0, msgs: [
+    M("p5", "راهنمای ثبت خدمت جدید رو کسی داره؟", "12:00", "شنبه"),
+    M(ME, "فایل راهنما رو امروز می‌فرستم.", "16:20", "دیروز", { st: 2 }),
+    M(ME, "فایل راهنما رو فرستادم، اگه سؤالی بود بپرسید.", "11:05", "امروز", { st: 1 })] },
+  { id: 3, type: "d", pid: "p3", online: false, un: 1, msgs: [
+    M(ME, "کار نصب دیروز تموم شد. از نتیجه راضی بودید؟", "10:15", "امروز", { st: 2 }),
+    M("p3", "ممنون، کیفیت کار عالی بود 🌷", "10:31", "امروز")] },
+  { id: 4, type: "d", pid: "p1", online: true, un: 0, msgs: [
+    M("p1", "سلام وقت بخیر، برای سرویس کولر گازی نوبت می‌خواستم.", "19:10", "دیروز"),
+    M(ME, "سلام، حتماً. آدرس و زمان مناسبتون رو بفرمایید.", "19:12", "دیروز", { st: 2 }),
+    M("p1", "کرج، عظیمیه. پنجشنبه صبح اگه بشه عالیه.", "09:02", "امروز"),
+    M(ME, "سفارشتون ثبت شد؛ تکنسین پنجشنبه بین ساعت ۹ تا ۱۱ خدمتتون می‌رسه.", "09:20", "امروز", { st: 2 })] },
+  { id: 5, type: "g", n: "گروه تعمیرات", members: 24, un: 3, msgs: [
+    M("p2", "سلام، سفارش تعمیر لباسشویی خانم صادقی ثبت شد.", "17:40", "دیروز"),
+    M(ME, "ممنون علی جان، تکنسین کی می‌تونه بره؟", "17:52", "دیروز", { st: 2 }),
+    M("p7", "من فردا ساعت ۱۰ آزادم، می‌تونم برم.", "08:05", "امروز"),
+    M("p2", "قطعه‌ی پمپ تخلیه هم باید سفارش بدیم.", "08:14", "امروز"),
+    M("p2", "قطعه رو فردا صبح تحویل می‌دیم.", "08:22", "امروز")] },
+  { id: 6, type: "g", n: "گروه خدمات", members: 120, un: 4, msgs: [
+    M("p4", "نوبت‌های پنجشنبه تقریباً پر شده.", "07:30", "امروز"),
+    M("p6", "برای شنبه هنوز سه تا جای خالی داریم.", "07:41", "امروز"),
+    M("p4", "کسی می‌تونه نصب پرده‌ی خانم نوری رو بگیره؟", "08:02", "امروز"),
+    M("p8", "من می‌گیرم 👍", "08:10", "امروز")] },
+  { id: 7, type: "d", pid: "p7", online: false, un: 0, msgs: [
+    M("p7", "فاکتور سفارش رو می‌فرستید؟", "14:02", "دیروز"),
+    M(ME, "بله، همین الان در پنل براتون بارگذاری شد.", "14:10", "دیروز", { st: 2 })] },
+  { id: 8, type: "g", n: "تخفیف‌های آخر هفته", members: 56, un: 0, msgs: [
+    M(ME, "برای آخر هفته کد تخفیف ۱۵٪ فعال می‌کنیم.", "09:00", "شنبه", { st: 2 }),
+    M("p8", "کد تخفیف فعال شد ✅", "09:40", "شنبه")] },
+];
+const nameOf = c => c.type === "d" ? P(c.pid).n : c.n;
+const avOf = c => c.type === "d" ? P(c.pid) : { n: c.n, ph: c.ph, c: colorOf(c.n) };
+const lastOf = c => c.msgs[c.msgs.length - 1];
+const nowAt = () => { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+const STK = `<span class="dtk one">${I("tick12-read", 9.7, 7, "left:4px")}</span>`;
+
+let conv = CONVS[0], unreadAt = 0, selMode = false, replyTo = null;
+const sel = new Set();
+const sq = { on: false, q: "", hits: [], i: -1 };
+
+/* ---------- conversation list ---------- */
 function renderConvs() {
   const q = $("#chq").value.trim();
-  $("#convs").innerHTML = CONVS.filter(c => !q || c.name.includes(q) || c.last.includes(q)).map(c => `<div class="cv ${c === conv ? "on" : ""}" data-c="${c.id}"><span class="cb" data-cs>${TICK}</span><i class="ph42"></i>
-    <div class="tt"><b>${c.name}</b><p><strong>خریدار:</strong> ${c.last}</p></div><span class="tm">${c.t}</span>${c.un ? `<span class="un">${c.un}</span>` : DTK}</div>`).join("") || '<p class="empty">مکالمه‌ای پیدا نشد.</p>';
+  const list = CONVS.filter(c => !q || nameOf(c).includes(q) || c.msgs.some(m => m.t.includes(q)));
+  $("#convs").innerHTML = list.map(c => {
+    const L = lastOf(c);
+    let line, tm = "", tick = "";
+    if (!L) line = `<span class="sys">${c.type === "g" ? "گروه ساخته شد" : "هنوز پیامی ارسال نشده"}</span>`;
+    else {
+      const who = L.from === ME ? "شما" : c.type === "g" ? P(L.from).n.split(" ")[0] : "";
+      line = (who ? `<strong>${who}:</strong> ` : "") + escH(L.t);
+      tm = L.day === "امروز" ? L.at : L.day;
+      if (L.from === ME) tick = L.st === 2 ? DTK : STK;
+    }
+    return `<div class="cv ${c === conv && !selMode ? "on" : ""} ${c.un ? "unr" : ""} ${sel.has(c.id) ? "sl" : ""}" data-c="${c.id}"><span class="cb ${sel.has(c.id) ? "on" : ""}" data-cs>${TICK}</span>${av(avOf(c), 44)}${c.type === "d" && c.online ? "<i class=\"odot\"></i>" : ""}
+      <div class="tt"><b>${escH(nameOf(c))}</b><p>${line}</p></div><span class="tm">${tm}</span>${c.un ? `<span class="un">${c.un}</span>` : tick}</div>`;
+  }).join("") || '<p class="empty">مکالمه‌ای پیدا نشد.</p>';
+  $("#selN").textContent = sel.size ? sel.size + " انتخاب شده" : "انتخاب کنید";
+  $("#allConv").classList.toggle("on", list.length > 0 && list.every(c => sel.has(c.id)));
+  $("#selRead").disabled = $("#selDel").disabled = !sel.size;
 }
-function renderThread() {
-  conv.msgs = conv.msgs || SEED();
-  $("#cName").textContent = conv.name; $("#cSub").textContent = conv.sub;
-  $("#thread").innerHTML = '<span class="date">4 اسفند</span>' + conv.msgs.map(m => m.me
-    ? `<div class="bb me"><p>${m.t}</p><span class="meta">${DTK}<span>${m.at}</span></span><img class="tail" src="img/ui/bubble-tail.svg" width="25" height="15" alt=""></div>`
-    : `<div class="bb in"><p>${m.t}</p><time>${m.at}</time><img class="tail" src="img/ui/bubble-tail-in.svg" width="25" height="15" alt=""></div>`).join("");
-  $("#thread").scrollTop = 1e6;
+
+/* ---------- thread ---------- */
+function bubble(m) {
+  const txt = sq.on && sq.q ? hl(escH(m.t)) : escH(m.t);
+  const r = m.reply != null ? conv.msgs.find(x => x.id === m.reply) : null;
+  const quote = m.reply != null ? `<span class="rq" data-goto="${m.reply}"><b>${r ? (r.from === ME ? "شما" : P(r.from).n) : ""}</b><span>${r ? escH(r.t) : "پیام حذف شده"}</span></span>` : "";
+  const mb = `<button class="mb" data-mb="${m.id}" aria-label="گزینه‌های پیام"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#535354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg></button>`;
+  const nw = m.nw ? " nw" : ""; delete m.nw;
+  if (m.from === ME) return `<div class="bb me${nw}" data-m="${m.id}">${mb}${quote}<p>${txt}</p><span class="meta">${m.st === 2 ? DTK : STK.replace('class="dtk one"', 'class="dtk one" style="position:relative"')}<span>${m.at}</span></span><img class="tail" src="img/ui/bubble-tail.svg" width="25" height="15" alt=""></div>`;
+  const p = P(m.from);
+  return `<div class="bb in${nw}" data-m="${m.id}">${mb}${conv.type === "g" ? `<span class="snd" style="--c:${p.c[1]}">${escH(p.n)}</span>` : ""}${quote}<p>${txt}</p><time>${m.at}</time><img class="tail" src="img/ui/bubble-tail-in.svg" width="25" height="15" alt=""></div>`;
+}
+function renderHead() {
+  const c = conv;
+  $("#cAv").innerHTML = c ? av(avOf(c), 34) + (c.type === "d" && c.online ? "<i class=\"odot\"></i>" : "") : "";
+  $("#cName").textContent = c ? nameOf(c) : "";
+  const sub = !c ? "" : c.type === "g" ? c.members + " عضو" : c.typing ? "در حال نوشتن…" : c.online ? "آنلاین" : "آخرین بازدید به‌تازگی";
+  $("#cSub").textContent = sub; $("#cSub").classList.toggle("typ", !!(c && (c.typing || (c.type === "d" && c.online))));
+}
+function renderThread(keep) {
+  const th = $("#thread"), top = th.scrollTop;
+  renderHead();
+  if (!conv) { th.innerHTML = '<div class="empt"><b>مکالمه‌ای انتخاب نشده</b>یک گفت‌وگو را از فهرست انتخاب کنید یا گفت‌وگوی جدید بسازید.</div>'; return; }
+  if (!conv.msgs.length) {
+    th.innerHTML = `<span class="sysm">${conv.type === "g" ? `گروه «${escH(conv.n)}» ساخته شد` : "گفت‌وگوی جدید"}</span><div class="empt"><b>هنوز پیامی نیست</b>${conv.type === "g" ? "اولین پیام را برای اعضای گروه بفرستید." : "اولین پیام را بنویسید و بفرستید."}</div>`;
+    return;
+  }
+  let html = "", day = null;
+  const firstUnread = unreadAt ? conv.msgs.length - unreadAt : -1;
+  conv.msgs.forEach((m, i) => {
+    if (m.day !== day) { html += `<span class="date">${m.day}</span>`; day = m.day; }
+    if (i === firstUnread) html += '<span class="unl">پیام‌های خوانده‌نشده</span>';
+    html += bubble(m);
+  });
+  th.innerHTML = html;
+  th.scrollTop = keep ? top : 1e6;
+  if (sq.on) collectHits(keep);
+}
+
+/* ---------- open / select ---------- */
+function openConv(c) {
+  conv = c; unreadAt = c ? c.un : 0; if (c) c.un = 0;
+  closeSearch(true); setReply(null); closeMenus();
+  renderConvs(); renderThread();
 }
 $("#convs").addEventListener("click", e => {
-  const cs = e.target.closest("[data-cs]"); if (cs) return cs.classList.toggle("on");
-  const c = e.target.closest("[data-c]"); if (!c) return;
-  conv = CONVS.find(x => x.id === +c.dataset.c); conv.un = 0; renderConvs(); renderThread();
+  const row = e.target.closest("[data-c]"); if (!row) return;
+  const c = CONVS.find(x => x.id === +row.dataset.c);
+  if (selMode) { sel.has(c.id) ? sel.delete(c.id) : sel.add(c.id); return renderConvs(); }
+  openConv(c);
 });
-$("#allConv").onclick = () => { const on = $("#allConv").classList.toggle("on"); $$("#convs [data-cs]").forEach(x => x.classList.toggle("on", on)); };
-$("#chq").addEventListener("input", renderConvs);
-const sendMsg = () => {
-  const v = $("#msgIn").value.trim(); if (!v) return $("#msgIn").focus();
-  const now = new Date(), at = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-  conv.msgs.push({ me: 1, t: v.replace(/</g, "&lt;"), at }); conv.last = v; conv.t = at; $("#msgIn").value = ""; renderThread(); renderConvs();
+const setSel = on => { selMode = on; sel.clear(); $("#glist").classList.toggle("sel", on); closeMenus(); renderConvs(); };
+$("#lMore").onclick = e => { e.stopPropagation(); const m = $("#lmenu"), on = m.classList.contains("on"); closeMenus(); if (!on) m.classList.add("on"); };
+$("#lmSel").onclick = () => { closeMenus(); setSel(true); };
+$("#lmRead").onclick = () => { closeMenus(); const n = CONVS.filter(c => c.un).length; CONVS.forEach(c => c.un = 0); renderConvs(); toast(n ? n + " مکالمه خوانده شد" : "پیام خوانده‌نشده‌ای نیست"); };
+$("#selOff").onclick = () => setSel(false);
+$("#allConv").onclick = () => {
+  const q = $("#chq").value.trim(), list = CONVS.filter(c => !q || nameOf(c).includes(q) || c.msgs.some(m => m.t.includes(q)));
+  const all = list.every(c => sel.has(c.id)); list.forEach(c => all ? sel.delete(c.id) : sel.add(c.id)); renderConvs();
 };
-$("#send").onclick = e => { e.preventDefault(); sendMsg(); };
-$("#msgIn").addEventListener("keydown", e => { if (e.key === "Enter") sendMsg(); });
+function markRead() { const n = sel.size; CONVS.forEach(c => { if (sel.has(c.id)) c.un = 0; }); setSel(false); toast(n + " مکالمه خوانده شد"); }
+function delConvs() {
+  const n = sel.size;
+  for (let i = CONVS.length - 1; i >= 0; i--) if (sel.has(CONVS[i].id)) CONVS.splice(i, 1);
+  if (conv && !CONVS.includes(conv)) conv = CONVS[0] || null;
+  setSel(false); openConv(conv); toast(n + " مکالمه حذف شد");
+}
+$("#selRead").onclick = markRead;
+$("#selDel").onclick = delConvs;
+$('[data-dd="chops"]').onpick = v => {
+  if (!selMode) { setSel(true); return toast("اول مکالمه‌ها را انتخاب کنید."); }
+  if (!sel.size) return toast("هیچ مکالمه‌ای انتخاب نشده.");
+  v.startsWith("حذف") ? delConvs() : markRead();
+};
+$("#chq").addEventListener("input", renderConvs);
 
-/* new group: members → name */
-const PEOPLE = ["امیرحسین باقری", "علی طاهری", "محمد جواد کریمی", "علی طاهری", "مهدی بابایی", "امیرحسین باقری"].map((n, i) => ({ i, n, on: i < 2 }));
-const personRow = p => `<div class="prw" data-pk="${p.i}"><span class="cb ${p.on ? "on" : ""}">${TICK}</span><img class="pa" src="img/avatar.png" alt=""><div class="tx"><b>${p.n}</b><small>+989226079676</small></div></div>`;
+/* ---------- send, ticks, replies from the other side ---------- */
+const REPLIES = ["ممنون از پیگیری‌تون 🙏", "باشه، منتظرم.", "عالیه، مرسی!", "متوجه شدم، خبرتون می‌کنم.", "خیلی هم خوب 👌"];
+function sendMsg() {
+  const v = $("#msgIn").value.trim(); if (!v) return $("#msgIn").focus();
+  if (!conv) return toast("اول یک گفت‌وگو را انتخاب کنید.");
+  const c = conv, m = M(ME, v, nowAt(), "امروز", { st: 1, reply: replyTo, nw: 1 });
+  c.msgs.push(m); unreadAt = 0;
+  CONVS.splice(CONVS.indexOf(c), 1); CONVS.unshift(c);
+  $("#msgIn").value = ""; sendState(); setReply(null);
+  if (sq.on) closeSearch(true);
+  renderThread(); renderConvs();
+  const refresh = () => { renderConvs(); if (conv === c) renderThread(true); };
+  if (c.type === "g") { setTimeout(() => { m.st = 2; refresh(); }, 1400); return; }
+  setTimeout(() => { m.st = 2; c.typing = true; c.online = true; refresh(); }, 900);
+  setTimeout(() => {
+    c.typing = false;
+    if (!c.msgs.includes(m)) return refresh();
+    c.msgs.push(M(c.pid, REPLIES[Math.floor(Math.random() * REPLIES.length)], nowAt(), "امروز", { nw: 1 }));
+    if (conv !== c) c.un++;
+    CONVS.splice(CONVS.indexOf(c), 1); CONVS.unshift(c);
+    renderConvs(); if (conv === c) renderThread();
+  }, 2600);
+}
+$("#send").onclick = e => { e.preventDefault(); sendMsg(); };
+$("#msgIn").addEventListener("keydown", e => { if (e.key === "Enter") sendMsg(); if (e.key === "Escape") setReply(null); });
+const sendState = () => { $("#send").disabled = !$("#msgIn").value.trim(); };
+$("#msgIn").addEventListener("input", sendState);
+
+/* ---------- message menu: reply / copy / delete ---------- */
+const ICO = {
+  phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19 19 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.4 10.7a16 16 0 0 0 4.9 4.9l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg>',
+  video: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>',
+  reply: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11Z"/></svg>',
+  copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+  del: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>',
+  search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+};
+let menuMsg = null;
+function closeMenus() { $$("#cmenu,#hmenu,#fmenu,#lmenu").forEach(x => x.classList.remove("on")); menuMsg = null; }
+function openMsgMenu(id, btn) {
+  const m = conv.msgs.find(x => x.id === id); if (!m) return;
+  menuMsg = m;
+  const cm = $("#cmenu"), bb = btn.closest(".bb"), th = $("#thread");
+  cm.innerHTML = `<button data-a="reply">${ICO.reply}پاسخ</button><button data-a="copy">${ICO.copy}کپی متن</button><button data-a="del" class="dng">${ICO.del}حذف پیام</button>`;
+  cm.classList.add("on");
+  const top = 55 + bb.offsetTop - th.scrollTop + 30;
+  cm.style.top = Math.max(60, Math.min(top, 705 - cm.offsetHeight - 8)) + "px";
+  cm.style.left = Math.max(12, Math.min(bb.offsetLeft + 6, $("#cbx").offsetWidth - 202)) + "px";
+}
+$("#thread").addEventListener("click", e => {
+  const b = e.target.closest("[data-mb]");
+  if (b) { e.stopPropagation(); const id = +b.dataset.mb; return menuMsg && menuMsg.id === id ? closeMenus() : openMsgMenu(id, b); }
+  const g = e.target.closest("[data-goto]");
+  if (g) { const el = $(`#thread [data-m="${g.dataset.goto}"]`); if (!el) return toast("این پیام حذف شده است."); scrollToEl(el); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+});
+$("#thread").addEventListener("contextmenu", e => { const bb = e.target.closest(".bb"); if (!bb) return; e.preventDefault(); openMsgMenu(+bb.dataset.m, $(".mb", bb)); });
+$("#thread").addEventListener("scroll", () => $("#cmenu").classList.remove("on"));
+$("#cmenu").addEventListener("click", e => {
+  e.stopPropagation();
+  const b = e.target.closest("[data-a]"), m = menuMsg; if (!b || !m) return;
+  const a = b.dataset.a;
+  if (a === "reply") { closeMenus(); setReply(m); $("#msgIn").focus(); }
+  else if (a === "copy") { closeMenus(); (navigator.clipboard ? navigator.clipboard.writeText(m.t) : Promise.reject()).then(() => toast("متن پیام کپی شد"), () => toast("متن پیام کپی شد")); }
+  else if (a === "del") { $("#cmenu").innerHTML = `<p>این پیام حذف شود؟</p><div class="row2"><button data-a="no">انصراف</button><button data-a="yes" class="dng">حذف</button></div>`; }
+  else if (a === "no") closeMenus();
+  else if (a === "yes") {
+    closeMenus();
+    const el = $(`#thread [data-m="${m.id}"]`);
+    const done = () => { conv.msgs.splice(conv.msgs.indexOf(m), 1); if (replyTo === m.id) setReply(null); renderThread(true); renderConvs(); toast("پیام حذف شد"); };
+    if (el) { el.style.transition = "opacity .2s,transform .2s"; el.style.opacity = "0"; el.style.transform = "scale(.96)"; setTimeout(done, 200); } else done();
+  }
+});
+function setReply(m) {
+  replyTo = m ? m.id : null;
+  $("#cbx").classList.toggle("rep", !!m);
+  if (m) { $("#rbName").textContent = "پاسخ به " + (m.from === ME ? "خودتان" : P(m.from).n); $("#rbTxt").textContent = m.t; }
+}
+$("#rbX").onclick = () => setReply(null);
+
+/* ---------- header menu + in-chat search ---------- */
+$("#cMore").onclick = e => {
+  e.stopPropagation();
+  const h = $("#hmenu"); if (h.classList.contains("on")) return closeMenus();
+  closeMenus();
+  const g = conv && conv.type === "g";
+  h.innerHTML = `<button data-h="search">${ICO.search}جست‌وجو در گفت‌وگو</button><button data-h="call" class="na">${ICO.phone}تماس صوتی</button><button data-h="vcall" class="na">${ICO.video}تماس تصویری</button><button data-h="info" class="na">${ICO.info}${g ? "اطلاعات گروه" : "اطلاعات مخاطب"}</button><button data-h="clear" class="dng">${ICO.del}پاک کردن تاریخچه</button>`;
+  h.classList.add("on");
+};
+$("#hmenu").addEventListener("click", e => {
+  const b = e.target.closest("[data-h]"); if (!b || b.classList.contains("na")) return;
+  e.stopPropagation();
+  const a = b.dataset.h;
+  if (a === "search") { closeMenus(); openSearch(); }
+  else if (a === "clear") {
+    if (!conv || !conv.msgs.length) { closeMenus(); return toast("این گفت‌وگو پیامی ندارد."); }
+    $("#hmenu").innerHTML = `<p>همه‌ی پیام‌های این گفت‌وگو پاک شود؟</p><div class="row2"><button data-h="no">انصراف</button><button data-h="yes" class="dng">پاک کن</button></div>`;
+  }
+  else if (a === "no") closeMenus();
+  else if (a === "yes") { closeMenus(); conv.msgs = []; unreadAt = 0; setReply(null); renderThread(); renderConvs(); toast("تاریخچه پاک شد"); }
+});
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const hl = html => html.replace(new RegExp(reEsc(escH(sq.q)), "g"), x => `<mark class="hl">${x}</mark>`);
+function scrollToEl(el) { const th = $("#thread"); th.scrollTop = el.offsetTop - th.clientHeight / 2 + el.offsetHeight / 2; }
+function collectHits(keep) {
+  sq.hits = $$("#thread mark.hl");
+  if (!keep || sq.i < 0 || sq.i >= sq.hits.length) sq.i = sq.hits.length - 1;
+  showHit();
+}
+function showHit() {
+  const n = sq.hits.length;
+  sq.hits.forEach((h, i) => h.classList.toggle("cur", i === sq.i));
+  $("#csrN").textContent = !sq.q ? "" : n ? `${sq.i + 1} از ${n}` : "یافت نشد";
+  $("#csrUp").disabled = !n || sq.i <= 0; $("#csrDn").disabled = !n || sq.i >= n - 1;
+  if (n && sq.hits[sq.i]) scrollToEl(sq.hits[sq.i].closest(".bb"));
+}
+function openSearch() {
+  if (!conv) return toast("اول یک گفت‌وگو را انتخاب کنید.");
+  sq.on = true; $("#csr").classList.add("on"); $("#csrIn").value = sq.q = ""; showHit(); setTimeout(() => $("#csrIn").focus(), 50);
+}
+function closeSearch(silent) {
+  const was = sq.on; sq.on = false; sq.q = ""; sq.hits = []; $("#csr").classList.remove("on");
+  if (was && !silent) renderThread(true);
+}
+$("#csrX").onclick = () => closeSearch();
+$("#csrIn").addEventListener("input", () => { sq.q = $("#csrIn").value.trim(); sq.i = -1; renderThread(true); if (!sq.q) showHit(); });
+$("#csrIn").addEventListener("keydown", e => { if (e.key === "Escape") closeSearch(); if (e.key === "Enter" && sq.hits.length) { sq.i = sq.i > 0 ? sq.i - 1 : sq.hits.length - 1; showHit(); } });
+$("#csrUp").onclick = () => { if (sq.i > 0) { sq.i--; showHit(); } };
+$("#csrDn").onclick = () => { if (sq.i < sq.hits.length - 1) { sq.i++; showHit(); } };
+document.addEventListener("click", e => { if (!e.target.closest(".pmenu,#newBtn,#cMore,#lMore")) closeMenus(); });
+
+/* ---------- new chat / new group (pencil → choose, like Telegram) ---------- */
+$("#newBtn").onclick = e => { e.stopPropagation(); const f = $("#fmenu"), on = f.classList.contains("on"); closeMenus(); if (!on) f.classList.add("on"); };
+const panels = () => ["#nchat", "#grp1", "#grp2"].forEach(s => $(s).classList.remove("on"));
+// private chat: pick one contact
+function renderNC() {
+  const q = $("#ncq").value.trim();
+  $("#ncList").innerHTML = PEOPLE.filter(p => !q || p.n.includes(q)).map(p => {
+    const has = CONVS.find(c => c.type === "d" && c.pid === p.id);
+    return `<div class="prw nc" data-nc="${p.id}">${av(p, 42, "pa")}<div class="tx"><b>${escH(p.n)}</b>${has ? '<small class="st">گفت‌وگوی فعال</small>' : `<small>${p.tel}</small>`}</div></div>`;
+  }).join("") || '<p class="empty">مخاطبی پیدا نشد.</p>';
+}
+$("#fmChat").onclick = () => { closeMenus(); setSel(false); panels(); $("#ncq").value = ""; renderNC(); $("#nchat").classList.add("on"); setTimeout(() => $("#ncq").focus(), 150); };
+$("#ncq").addEventListener("input", renderNC);
+$("#ncBack").onclick = () => $("#nchat").classList.remove("on");
+$("#ncList").onclick = e => {
+  const r = e.target.closest("[data-nc]"); if (!r) return;
+  let c = CONVS.find(x => x.type === "d" && x.pid === r.dataset.nc);
+  if (!c) { c = { id: Date.now(), type: "d", pid: r.dataset.nc, online: Math.random() > .5, un: 0, msgs: [] }; CONVS.unshift(c); }
+  panels(); openConv(c); setTimeout(() => $("#msgIn").focus(), 100);
+};
+// group: step 1 members (nothing pre-selected) → step 2 photo + name
+const MAXG = 200;
+const personRow = p => `<div class="prw" data-pk="${p.id}"><span class="cb ${p.on ? "on" : ""}">${TICK}</span>${av(p, 42, "pa")}<div class="tx"><b>${escH(p.n)}</b><small>${p.tel}</small></div></div>`;
 function renderPick() {
-  const q = $("#gq").value.trim();
-  $("#pills").innerHTML = PEOPLE.filter(p => p.on).map(p => `<span class="pill" data-un="${p.i}" title="حذف"><span class="pa"><img class="a" src="img/avatar.png" alt=""><span class="x">${I("close20-white", 20)}</span></span>${p.n}</span>`).join("");
+  const q = $("#gq").value.trim(), n = PEOPLE.filter(p => p.on).length;
+  $("#g1Sub").textContent = `انتخاب اعضا · ${n} از ${MAXG}`;
+  $("#pills").innerHTML = PEOPLE.filter(p => p.on).map(p => `<span class="pill" data-un="${p.id}" title="حذف"><span class="pa">${av(p, 38)}<span class="x">${I("close20-white", 20)}</span></span>${escH(p.n)}</span>`).join("");
   $("#pick").innerHTML = PEOPLE.filter(p => !q || p.n.includes(q)).map(personRow).join("") || '<p class="empty">مخاطبی پیدا نشد.</p>';
 }
-$("#pick").onclick = e => { const l = e.target.closest("[data-pk]"); if (!l) return; const p = PEOPLE[+l.dataset.pk]; p.on = !p.on; renderPick(); };
-$("#pills").onclick = e => { const b = e.target.closest("[data-un]"); if (b) { PEOPLE[+b.dataset.un].on = false; renderPick(); } };
+$("#pick").onclick = e => { const l = e.target.closest("[data-pk]"); if (!l) return; const p = P(l.dataset.pk); p.on = !p.on; renderPick(); };
+$("#pills").onclick = e => { const b = e.target.closest("[data-un]"); if (b) { P(b.dataset.un).on = false; renderPick(); } };
 $("#gq").addEventListener("input", renderPick);
-function openGrp1() { PEOPLE.forEach((p, i) => p.on = i < 2); $("#gq").value = ""; renderPick(); $("#grp2").classList.remove("on"); $("#grp1").classList.add("on"); }
+let gPh = null;
+function openGrp1() {
+  closeMenus(); setSel(false); panels();
+  PEOPLE.forEach(p => p.on = false); $("#gq").value = ""; renderPick();
+  gPh = null; $("#gCam").classList.remove("has"); const old = $("#gCam .gph"); if (old) old.remove();
+  $("#grp1").classList.add("on");
+}
 function grpNext() {
-  const sel = PEOPLE.filter(p => p.on); if (!sel.length) return toast("حداقل یک عضو انتخاب کنید.");
-  $("#gCount").textContent = sel.length + " عضو"; $("#gName").value = ""; $("#gName").classList.remove("err");
-  $("#pick2").innerHTML = sel.map(personRow).join("");
+  const sel2 = PEOPLE.filter(p => p.on); if (!sel2.length) return toast("حداقل یک عضو انتخاب کنید.");
+  $("#gCount").textContent = sel2.length + " عضو"; $("#gName").value = ""; $("#gName").classList.remove("err");
+  $("#pick2").innerHTML = sel2.map(personRow).join("");
   $("#grp2").classList.add("on"); setTimeout(() => $("#gName").focus(), 200);
 }
-$("#newGrp").onclick = openGrp1;
+$("#fmGrp").onclick = openGrp1;
 $("#g1Back").onclick = () => $("#grp1").classList.remove("on");
 $("#g1Next").onclick = grpNext;
-$("#pick2").onclick = e => { const l = e.target.closest("[data-pk]"); if (!l) return; const p = PEOPLE[+l.dataset.pk]; p.on = !p.on; $(".cb", l).classList.toggle("on", p.on); $("#gCount").textContent = PEOPLE.filter(x => x.on).length + " عضو"; };
-$("#g2Back").onclick = () => $("#grp2").classList.remove("on");
+$("#pick2").onclick = e => { const l = e.target.closest("[data-pk]"); if (!l) return; const p = P(l.dataset.pk); p.on = !p.on; $(".cb", l).classList.toggle("on", p.on); $("#gCount").textContent = PEOPLE.filter(x => x.on).length + " عضو"; };
+$("#g2Back").onclick = () => { $("#grp2").classList.remove("on"); renderPick(); };
+$("#gPhoto").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  gPh = URL.createObjectURL(f);
+  const cam = $("#gCam"); let im = $(".gph", cam);
+  if (!im) { im = document.createElement("img"); im.className = "gph"; im.alt = ""; cam.appendChild(im); }
+  im.src = gPh; cam.classList.add("has");
+});
 $("#gName").addEventListener("input", () => $("#gName").classList.remove("err"));
 $("#g2Done").onclick = () => {
   const n = $("#gName").value.trim(); if (!n) { $("#gName").classList.add("err"); $("#gName").focus(); return toast("نام گروه را بنویسید."); }
-  const sel = PEOPLE.filter(p => p.on).length; if (!sel) return toast("حداقل یک عضو انتخاب کنید.");
-  const g = { id: CONVS.length, name: n.replace(/</g, "&lt;"), sub: sel + " عضو", last: "گروه ساخته شد", t: "09:30", un: 0, msgs: [] };
-  CONVS.unshift(g); conv = g; $("#grp2").classList.remove("on"); $("#grp1").classList.remove("on"); renderConvs(); renderThread(); toast("گروه جدید ساخته شد");
+  const cnt = PEOPLE.filter(p => p.on).length; if (!cnt) return toast("حداقل یک عضو انتخاب کنید.");
+  const g = { id: Date.now(), type: "g", n, ph: gPh, members: cnt + 1, un: 0, msgs: [] };
+  CONVS.unshift(g); panels(); openConv(g); toast("گروه جدید ساخته شد");
 };
-ENTER.chat = () => { renderConvs(); renderThread(); $("#grp1").classList.remove("on"); $("#grp2").classList.remove("on"); };
+ENTER.chat = () => { panels(); closeMenus(); if (selMode) setSel(false); renderConvs(); renderThread(); };
 
 /* ================= screen list (left panel / mobile sheet) ================= */
 const SCREENS = [
