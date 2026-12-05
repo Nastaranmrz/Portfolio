@@ -318,7 +318,7 @@ img{display:block;flex:none}
 .down{transform:rotate(90deg)}
 
 /* chat */
-.cbx{left:20px;right:410px;top:210px;height:794px;overflow:hidden;transition:right .45s var(--ease)}
+.cbx{left:20px;right:410px;top:160px;height:844px;overflow:hidden;border-radius:16px 0 0 16px;transition:right .45s var(--ease)}
 .chh{left:0;right:0;top:0;height:55px;background:#E7E7E7;border-bottom:1px solid var(--s4);z-index:2}
 .chh .who{position:absolute;right:16px;top:4px;display:flex;align-items:center;gap:8px}
 .chh .who div{width:80px;text-align:right;line-height:1.6}
@@ -328,7 +328,7 @@ img{display:block;flex:none}
 .chh .tools{position:absolute;left:16px;top:8px;display:flex;gap:8px;direction:ltr}
 .chh .tools button{width:40px;height:40px;padding:8px;border-radius:50%;transition:background-color .2s}
 .chh .tools button:hover{background:rgba(0,0,0,.05)}
-.thr{left:0;right:0;top:55px;height:650px;background:#EDEDED url(img/fig/chat-pattern.png) 0 0/723px 650px;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;align-items:center;gap:12px;padding:21px 40px 24px}
+.thr{left:0;right:0;top:55px;height:700px;background:#EDEDED url(img/fig/chat-pattern.png) 0 0/723px 650px;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;align-items:center;gap:12px;padding:21px 40px 24px}
 .date{flex:none;height:24px;padding:0 8px;border-radius:2px;background:#F5F5F5;font-size:12px;font-weight:700;color:var(--s6);line-height:24px;margin-bottom:6px}
 .bb{position:relative;flex:none;width:364px;border-radius:16px;padding:12px 12px 6px;font-size:14px;font-weight:500;color:var(--s7);line-height:2;animation:pop .35s var(--ease)}
 .bb p{width:340px}
@@ -338,12 +338,12 @@ img{display:block;flex:none}
 .bb.me p{text-align:justify}
 .bb .meta{position:absolute;right:16px;bottom:6px;display:flex;align-items:center;gap:3px;font-size:12px;font-weight:400;color:var(--s6);line-height:1.6}
 .bb .tail{position:absolute;bottom:0}
-.bb.in .tail{left:-8px;bottom:28px;transform:scaleX(-1)}
+.bb.in .tail{left:-8px;bottom:0;transform:scaleX(-1)}
 .bb.me .tail{right:-8px}
 .dtk{position:relative;width:17px;height:12px}
 .dtk img{position:absolute;top:2.5px}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.cmp{left:0;right:0;top:705px;height:89px;background:#EDEDED url(img/fig/chat-pattern.png) 0 0/723px 650px;border-top:0;display:flex;align-items:center;justify-content:center;padding:16px 24px}
+.cmp{left:0;right:0;top:755px;height:89px;background:#EDEDED url(img/fig/chat-pattern.png) 0 0/723px 650px;border-top:0;display:flex;align-items:center;justify-content:center;padding:16px 24px}
 .cin{position:relative;width:610px;height:42px;background:var(--s0);border:1px solid rgba(0,0,0,.08);box-shadow:0 4px 14px rgba(0,0,0,.08);border-radius:10px;padding:9px 12px;display:flex;align-items:center;gap:10px;transition:border-color .2s,box-shadow .25s var(--ease);transition-property:border-color,box-shadow,width}
 .cin:focus-within{border-color:var(--p);box-shadow:0 0 0 3px var(--ring)}
 .cin input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:14px;color:var(--s8);caret-color:var(--s9)}
@@ -352,7 +352,7 @@ img{display:block;flex:none}
 .cin button{width:24px;height:24px;transition:transform .2s var(--ease)}
 .cin button:hover{transform:scale(1.1)}
 #stage.mini .cin{width:780px}
-.glist{right:20px;top:210px;width:390px;height:794px;background:var(--s0);overflow:hidden}
+.glist{right:20px;top:160px;width:390px;height:844px;background:var(--s0);overflow:hidden;border-radius:0 16px 16px 0}
 .glh{left:0;right:0;top:0;height:55px;background:#F7F7F7}
 .glh .cb{position:absolute;right:12px;top:19px}
 .glh span{position:absolute;right:42px;top:0;line-height:55px;font-size:14px;font-weight:500;color:var(--s8)}
@@ -372,7 +372,7 @@ img{display:block;flex:none}
 .fab{width:64px;height:64px;border-radius:64px;background:var(--p);display:grid;place-items:center;z-index:3;box-shadow:0 6px 16px rgba(8,77,144,.3);transition:transform .25s var(--ease),background-color .2s}
 .fab:hover{transform:scale(1.05);background:#063E75}
 .fab:active{transform:scale(.95)}
-.grp{left:0;top:0;width:390px;height:794px;background:var(--s0);display:none;z-index:4}
+.grp{left:0;top:0;width:390px;height:844px;background:var(--s0);display:none;z-index:4}
 .grp.on{display:block;animation:fin .3s var(--ease)}
 .gh{right:24px;top:20px;display:flex;align-items:center;gap:14px;font-size:16px;font-weight:700;color:var(--s9);line-height:1.6}
 .gh button{width:24px;height:24px;border-radius:50%}
@@ -415,14 +415,57 @@ img{display:block;flex:none}
 .chh .who div{width:auto;max-width:300px}
 #cSub.typ{color:var(--p)}
 /* list header: normal / selection */
-.glh .gn,.glh .gs{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 16px}
+.glh .gn,.glh .gs,.glh .gq{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 16px}
 .glh span{position:static;line-height:normal}
 .glh .cb{position:static}
 .glh .gn span{flex:1}
 .glh .gs{display:none}
 .glist.sel .glh .gn{display:none}
 .glist.sel .glh .gs{display:flex}
-.glh .gs #selN{flex:1;font-size:13px;color:var(--s8);margin-right:4px}
+.glh .gq{display:none}
+.glist.srq .glh .gn{display:none}
+.glist.srq .glh .gq{display:flex;animation:fin .2s var(--ease)}
+.glist.sel .glh .gq{display:none}
+.glh .gq .ci{flex:1;height:36px;background:var(--s0);border:1px solid var(--s4);border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 10px;cursor:text}
+.glh .gq .ci:focus-within{border-color:var(--p);box-shadow:0 0 0 3px var(--ring)}
+.glh .gq input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:13px;color:var(--s8)}
+.glh .gs #selN{flex:1;font-size:13px;font-weight:500;color:var(--s8)}
+.tlink{height:32px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:500;color:var(--p);transition:background-color .2s}
+.tlink:hover{background:rgba(8,77,144,.08)}
+.selbar{left:0;right:0;bottom:0;height:76px;padding:14px 16px;display:flex;gap:10px;background:var(--s0);box-shadow:none;transform:translateY(100%);transition:transform .35s var(--ease),box-shadow .35s;z-index:3}
+.glist.sel .selbar{transform:none;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+.glist.sel .convs{bottom:76px}
+.glist.sel #newBtn{transform:scale(0);pointer-events:none}
+.sbtn{flex:1;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;color:var(--p);background:#EEF3F9;transition:background-color .2s,color .2s,opacity .2s}
+.sbtn:hover{background:#E2EAF4}
+.sbtn.dng{color:var(--err);background:#FDEEEC}
+.sbtn.dng:hover{background:#FBE0DC}
+.sbtn:disabled{opacity:.45;cursor:default}
+.glh .gs .sall{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--s7);padding:6px 8px;border-radius:8px;cursor:pointer;transition:background-color .2s}
+.glh .gs .sall:hover{background:rgba(0,0,0,.05)}
+.vsep{width:1px;height:20px;background:var(--s4);margin:0 2px}
+.ibt{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--p);transition:background-color .2s,color .2s}
+.ibt:hover{background:rgba(8,77,144,.08)}
+.ibt.dng{color:var(--err)}
+.ibt.dng:hover{background:rgba(217,45,32,.08)}
+.ibt:disabled{color:var(--s5);background:none;cursor:default}
+.pbtn.dz{color:var(--err);border-color:var(--err)}
+.pbtn.dz:hover{background:rgba(217,45,32,.06)}
+/* folded list: avatar rail */
+.glist{transition:width .4s var(--ease)}
+#p-chat.fold .glist{width:84px}
+#p-chat.fold .cbx{right:104px}
+#lFold svg{transition:transform .4s var(--ease)}
+#p-chat.fold #lFold svg{transform:scaleX(-1)}
+#p-chat.fold .glh .gn{justify-content:center;padding:0}
+#p-chat.fold .glh .gn span,#p-chat.fold #lMore{display:none}
+#p-chat.fold .cv .tt,#p-chat.fold .cv .tm,#p-chat.fold .cv .dtk{opacity:0;pointer-events:none}
+#p-chat.fold .cv .cav{right:20px}
+#p-chat.fold .cv .odot{right:52px}
+#p-chat.fold .cv .un{left:12px;top:14px;min-width:18px;height:18px;padding:0 5px;font-size:11px;box-shadow:0 0 0 2px var(--s0)}
+#p-chat.fold #newBtn{left:14px;width:56px;height:56px}
+.cv .tt{transition:right .3s var(--ease),width .3s var(--ease),opacity .2s}
+.cv .tm,.cv .dtk{transition:opacity .2s}
 .tbtn{height:30px;padding:0 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--p);transition:background-color .2s}
 .tbtn:hover{background:rgba(8,77,144,.08)}
 .tbtn.dng{color:var(--err)}
@@ -436,12 +479,9 @@ img{display:block;flex:none}
 .cv .tt{right:70px;width:222px;transition:right .3s var(--ease),width .3s var(--ease)}
 .glist.sel .cv .tt{right:100px;width:192px}
 .cv .tt b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cv.unr .tt b{font-weight:700;color:var(--s9)}
-.cv.unr .tt p{color:var(--s8)}
 .cv .tt p .sys{color:var(--p);font-weight:500}
 .cv .tm{width:auto;min-width:28px}
-.cv.unr .tm{color:var(--p);font-weight:600}
-.cv .un{width:auto;min-width:20px;padding:0 6px;font-size:12px;background:var(--p)}
+.cv .un{width:auto;min-width:20px;padding:0 6px;font-size:12px;font-weight:400;background:var(--p)}
 .cv .dtk.one img{filter:grayscale(1);opacity:.55}
 .cv.sl{background:#EAF1F9}
 /* thread */
@@ -465,8 +505,8 @@ mark.hl.cur{background:#FFB020}
 .unl{flex:none;align-self:stretch;margin:2px -40px;padding:2px 0;text-align:center;font-size:12px;font-weight:600;color:var(--p);background:rgba(255,255,255,.75)}
 .empt{margin:auto;width:290px;padding:22px 20px;border-radius:16px;background:rgba(255,255,255,.88);text-align:center;font-size:13px;color:var(--s7);line-height:1.8}
 .empt b{display:block;font-size:15px;color:var(--s9);margin-bottom:2px}
-.cbx.rep .thr{height:602px}
-.rbar{left:0;right:0;top:657px;height:48px;background:#F4F4F4;border-top:1px solid var(--s4);display:none;align-items:center;gap:10px;padding:0 18px 0 14px;z-index:2}
+.cbx.rep .thr{height:652px}
+.rbar{left:0;right:0;top:707px;height:48px;background:#F4F4F4;border-top:1px solid var(--s4);display:none;align-items:center;gap:10px;padding:0 18px 0 14px;z-index:2}
 .cbx.rep .rbar{display:flex;animation:fin .2s var(--ease)}
 .rbar i{width:3px;height:30px;border-radius:2px;background:var(--p);flex:none}
 .rbar div{flex:1;min-width:0;line-height:1.6}
@@ -481,6 +521,7 @@ mark.hl.cur{background:#FFB020}
 .csr .ci{flex:1;height:36px;background:var(--s0);border:1px solid var(--s4);border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 10px;cursor:text}
 .csr .ci:focus-within{border-color:var(--p);box-shadow:0 0 0 3px var(--ring)}
 .csr .ci input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:13px;color:var(--s8)}
+.csr:not(.has) #csrN,.csr:not(.has) #csrUp,.csr:not(.has) #csrDn{display:none}
 .csr #csrN{min-width:52px;text-align:center;font-size:12px;color:var(--s6)}
 /* popover menus */
 .pmenu{width:190px;background:var(--s0);border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.04);z-index:8;display:none}
@@ -493,7 +534,7 @@ mark.hl.cur{background:#FFB020}
 .pmenu .row2{display:flex;gap:6px;padding:4px}
 .pmenu .row2 button{justify-content:center;padding:7px 8px}
 .pmenu .row2 .dng{background:rgba(217,45,32,.08)}
-.fmenu{left:24px;top:604px}
+.fmenu{left:24px;top:654px}
 .hmenu{left:16px;top:52px}
 .lmenu{left:12px;top:50px;width:210px}
 .lmb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;transition:background-color .2s}
@@ -659,7 +700,6 @@ mark.hl.cur{background:#FFB020}
     <!-- members / customers -->
     <section class="pg" id="p-customers">
       <h2 class="A ttl">مدیریت مشتریان</h2>
-      <button class="A ai sq na" style="left:20px;top:160px" aria-label="خروجی"><img src="img/ui/download.svg" width="16" height="16" alt=""></button>
       <button class="A ai sq" id="fbtn" style="left:72px;top:160px" aria-label="فیلتر"><img src="img/ui/filter.svg" width="16" height="16" alt=""></button>
       <div class="A ai dd" data-dd="ops" data-ph="انجام عملیات" data-opts="ارسال اعلان به انتخاب‌شده‌ها|حذف انتخاب‌شده‌ها" data-na="1" style="left:124px;top:160px;width:329px"></div>
       <label class="A ai srch" style="left:465px;right:20px;top:160px"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="cq" placeholder="جست و جو"></label>
@@ -715,14 +755,13 @@ mark.hl.cur{background:#FFB020}
 
     <!-- chat -->
     <section class="pg" id="p-chat">
-      <h2 class="A ttl">لیست مکالمات</h2>
+      <h2 class="A ttl">پیام‌ها</h2>
       <button class="A ai sq na" style="left:20px;top:160px" aria-label="خروجی"><img src="img/ui/download.svg" width="16" height="16" alt=""></button>
-      <div class="A ai dd" data-dd="chops" data-ph="انجام عملیات" data-opts="علامت‌گذاری به‌عنوان خوانده‌شده|حذف مکالمه" style="left:72px;top:160px;width:329px"></div>
-      <label class="A ai srch" style="left:413px;right:20px;top:160px"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="chq" placeholder="جست و جو"></label>
+      
       <div class="A cbx" id="cbx">
         <div class="A chh"><div class="who"><span id="cAv"></span><div><b id="cName"></b><small id="cSub"></small></div></div>
           <div class="tools"><button id="cMore" aria-label="بیشتر" aria-haspopup="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="#535354"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button></div>
-          <div class="csr" id="csr"><label class="ci"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="csrIn" placeholder="جست‌وجو در این گفت‌وگو" autocomplete="off"></label><span id="csrN"></span><button id="csrUp" aria-label="نتیجه‌ی قبلی"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg></button><button id="csrDn" aria-label="نتیجه‌ی بعدی"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button><button id="csrX" aria-label="بستن جست‌وجو"><img src="img/ui/close16.svg" width="16" height="16" alt=""></button></div>
+          <div class="csr" id="csr"><label class="ci"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="csrIn" placeholder="جست‌وجو در این گفت‌وگو" autocomplete="off"></label><span id="csrN"></span><button id="csrUp" aria-label="نتیجه‌ی قبلی"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg></button><button id="csrDn" aria-label="نتیجه‌ی بعدی"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg></button><button id="csrX" aria-label="بستن جست‌وجو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         </div>
         <div class="A thr" id="thread"></div>
         <div class="A rbar" id="rbar"><i></i><div><b id="rbName"></b><span id="rbTxt"></span></div><button id="rbX" aria-label="لغو پاسخ"><img src="img/ui/close16.svg" width="16" height="16" alt=""></button></div>
@@ -732,12 +771,14 @@ mark.hl.cur{background:#FFB020}
       </div>
       <div class="A glist" id="glist">
         <div class="A glh">
-          <div class="gn"><span>لیست مکالمات</span><button class="lmb" id="lMore" aria-label="گزینه‌ها" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="#535354"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button></div>
-          <div class="gs"><span class="cb" id="allConv" role="checkbox" aria-label="انتخاب همه"><img src="img/ui/tick.svg" alt=""></span><span id="selN"></span><button class="tbtn" id="selRead">خوانده شد</button><button class="tbtn dng" id="selDel">حذف</button><button class="tbtn" id="selOff">لغو</button></div>
+          <div class="gn"><button class="lmb" id="lFold" aria-label="جمع کردن لیست" title="جمع کردن لیست"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#535354" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16M10 10l-2 2 2 2"/></svg></button><span>گفت‌وگوها</span><button class="lmb" id="lMore" aria-label="گزینه‌ها" aria-haspopup="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="#535354"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button></div>
+          <div class="gq"><label class="ci"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="chq" placeholder="جست‌وجو در مکالمات" autocomplete="off"></label><button class="lmb" id="chqX" aria-label="بستن جست‌وجو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+          <div class="gs"><button class="lmb" id="selOff" aria-label="لغو انتخاب" title="لغو"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#535354" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span id="selN"></span><button class="tlink" id="allConv">انتخاب همه</button></div>
         </div>
         <div class="A convs" id="convs"></div>
-        <div class="A pmenu lmenu" id="lmenu" role="menu"><button id="lmSel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg>انتخاب گفت‌وگوها</button><button id="lmRead"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 13 4 4 8-9M10 15l2 2 9-10"/></svg>علامت خوانده‌شده برای همه</button></div>
-        <button class="A fab" id="newBtn" style="left:24px;top:706px" aria-label="گفت‌وگو یا گروه جدید" aria-haspopup="menu"><img src="img/ui/edit2-bold24.svg" width="24" height="24" alt=""></button>
+        <div class="A selbar"><button class="sbtn" id="selRead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 13 4 4 8-9M10 15l2 2 9-10"/></svg>خوانده شد</button><button class="sbtn dng" id="selDel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>حذف</button></div>
+        <div class="A pmenu lmenu" id="lmenu" role="menu"><button id="lmSrch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>جست‌وجو</button><button id="lmSel"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 3 3 5-6"/></svg>انتخاب گفت‌وگوها</button><button id="lmRead"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 13 4 4 8-9M10 15l2 2 9-10"/></svg>علامت خوانده‌شده برای همه</button><button id="lmExp" class="na"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>خروجی</button></div>
+        <button class="A fab" id="newBtn" style="left:24px;top:756px" aria-label="گفت‌وگو یا گروه جدید" aria-haspopup="menu"><img src="img/ui/edit2-bold24.svg" width="24" height="24" alt=""></button>
         <div class="A pmenu fmenu" id="fmenu" role="menu">
           <button id="fmChat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>گفت‌وگوی جدید</button>
           <button id="fmGrp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a6.5 6.5 0 0 1 3 6"/></svg>گروه جدید</button>
@@ -747,7 +788,7 @@ mark.hl.cur{background:#FFB020}
           <div class="A gh"><button id="ncBack" aria-label="بازگشت"><img src="img/ui/arrow-right24-b.svg" width="24" height="24" alt=""></button>گفت‌وگوی جدید</div>
           <div class="A gsub">یک مخاطب را انتخاب کنید</div>
           <label class="A gsrch"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="ncq" placeholder="جست و جو مخاطب ..."></label>
-          <div class="A plist" id="ncList" style="top:166px;height:610px"></div>
+          <div class="A plist" id="ncList" style="top:166px;height:660px"></div>
         </div>
         <!-- new group, step 1: members -->
         <div class="A grp" id="grp1">
@@ -757,7 +798,7 @@ mark.hl.cur{background:#FFB020}
           <div class="A pills" id="pills"></div>
           <i class="A gl342" style="top:232px"></i>
           <div class="A plist" id="pick" style="top:248px;height:300px"></div>
-          <button class="A fab" id="g1Next" style="left:24px;top:708px" aria-label="ادامه"><img src="img/ui/arrow-right30-white.svg" width="30" height="30" alt=""></button>
+          <button class="A fab" id="g1Next" style="left:24px;top:758px" aria-label="ادامه"><img src="img/ui/arrow-right30-white.svg" width="30" height="30" alt=""></button>
         </div>
         <!-- new group, step 2: photo + name -->
         <div class="A grp" id="grp2">
@@ -768,7 +809,7 @@ mark.hl.cur{background:#FFB020}
           <div class="A gcount" id="gCount"></div>
           <i class="A gl342" style="top:353px"></i>
           <div class="A plist" id="pick2" style="top:367px;height:320px"></div>
-          <button class="A fab" id="g2Done" style="left:24px;top:705px" aria-label="ساخت گروه"><img src="img/ui/tick30-white.svg" width="24.3" height="17.58" alt=""></button>
+          <button class="A fab" id="g2Done" style="left:24px;top:755px" aria-label="ساخت گروه"><img src="img/ui/tick30-white.svg" width="24.3" height="17.58" alt=""></button>
         </div>
       </div>
     </section>
@@ -789,6 +830,13 @@ mark.hl.cur{background:#FFB020}
   <img class="il" src="img/fig/illus-delete.png" alt="">
   <p class="q" style="color:var(--s8)">آیا از حذف این مشتری اطمینان دارید؟</p>
   <button class="pbtn sc" id="dOk" style="left:49px;top:247px;width:160px">حذف</button>
+  <button class="pbtn pr" data-x style="left:225px;top:247px;width:160px">انصراف</button>
+</div></div>
+<div class="ov" id="m-cdel"><div class="scrim" data-x></div><div class="pop" style="height:327px">
+  <button class="x" data-x aria-label="بستن"><img src="img/ui/close24.svg" width="24" height="24" alt=""></button>
+  <img class="il" src="img/fig/illus-delete.png" alt="">
+  <p class="q" style="color:var(--s8)" id="cdelQ">آیا از حذف این مکالمه اطمینان دارید؟</p>
+  <button class="pbtn sc dz" id="cdelOk" style="left:49px;top:247px;width:160px">حذف</button>
   <button class="pbtn pr" data-x style="left:225px;top:247px;width:160px">انصراف</button>
 </div></div>
 <div class="ov" id="m-credit"><div class="scrim" data-x></div><div class="pop" style="height:531px">
@@ -946,7 +994,7 @@ function renderNav(r) {
   $("#nav").innerHTML = h;
 }
 function renderCrumb(r) {
-  const C = { customers: [["مدیریت مشتریان"]], customer: [["مدیریت مشتریان", "customers"], ["اطلاعات مشتری"]], wallet: [["مدیریت مشتریان", "customers"], ["اطلاعات مشتری", "customer"], ["مدیریت کیف‌پول"]], chat: [["لیست مکالمات"]] }[r];
+  const C = { customers: [["مدیریت مشتریان"]], customer: [["مدیریت مشتریان", "customers"], ["اطلاعات مشتری"]], wallet: [["مدیریت مشتریان", "customers"], ["اطلاعات مشتری", "customer"], ["مدیریت کیف‌پول"]], chat: [["پیام‌ها"]] }[r];
   $("#crumb").innerHTML = C.map(([t, to], i) => (i ? I("crumb-arrow16", 16) : "") + (to ? `<a data-go="${to}">${t}</a>` : `<span>${t}</span>`)).join("");
 }
 const setMini = on => stage.classList.toggle("mini", on);
@@ -1321,11 +1369,11 @@ function renderConvs() {
       tm = L.day === "امروز" ? L.at : L.day;
       if (L.from === ME) tick = L.st === 2 ? DTK : STK;
     }
-    return `<div class="cv ${c === conv && !selMode ? "on" : ""} ${c.un ? "unr" : ""} ${sel.has(c.id) ? "sl" : ""}" data-c="${c.id}"><span class="cb ${sel.has(c.id) ? "on" : ""}" data-cs>${TICK}</span>${av(avOf(c), 44)}${c.type === "d" && c.online ? "<i class=\"odot\"></i>" : ""}
+    return `<div class="cv ${c === conv && !selMode ? "on" : ""} ${c.un ? "unr" : ""} ${sel.has(c.id) ? "sl" : ""}" data-c="${c.id}"${folded ? ` title="${escH(nameOf(c))}"` : ""}><span class="cb ${sel.has(c.id) ? "on" : ""}" data-cs>${TICK}</span>${av(avOf(c), 44)}${c.type === "d" && c.online ? "<i class=\"odot\"></i>" : ""}
       <div class="tt"><b>${escH(nameOf(c))}</b><p>${line}</p></div><span class="tm">${tm}</span>${c.un ? `<span class="un">${c.un}</span>` : tick}</div>`;
   }).join("") || '<p class="empty">مکالمه‌ای پیدا نشد.</p>';
   $("#selN").textContent = sel.size ? sel.size + " انتخاب شده" : "انتخاب کنید";
-  $("#allConv").classList.toggle("on", list.length > 0 && list.every(c => sel.has(c.id)));
+  $("#allConv").textContent = list.length > 0 && list.every(c => sel.has(c.id)) ? "لغو انتخاب همه" : "انتخاب همه";
   $("#selRead").disabled = $("#selDel").disabled = !sel.size;
 }
 
@@ -1396,12 +1444,14 @@ function delConvs() {
   setSel(false); openConv(conv); toast(n + " مکالمه حذف شد");
 }
 $("#selRead").onclick = markRead;
-$("#selDel").onclick = delConvs;
-$('[data-dd="chops"]').onpick = v => {
-  if (!selMode) { setSel(true); return toast("اول مکالمه‌ها را انتخاب کنید."); }
-  if (!sel.size) return toast("هیچ مکالمه‌ای انتخاب نشده.");
-  v.startsWith("حذف") ? delConvs() : markRead();
-};
+$("#selDel").onclick = () => { if (!sel.size) return; $("#cdelQ").textContent = sel.size > 1 ? "آیا از حذف " + sel.size + " مکالمه اطمینان دارید؟" : "آیا از حذف این مکالمه اطمینان دارید؟"; openModal("cdel"); };
+$("#cdelOk").onclick = () => { closeModal(); delConvs(); };
+/* collapse the list to an avatar rail */
+let folded = false;
+function setFold(on) { folded = on; if (on) { setSel(false); $("#chq").value = ""; $("#glist").classList.remove("srq"); panels(); } closeMenus(); $("#p-chat").classList.toggle("fold", on); $("#lFold").setAttribute("aria-label", on ? "باز کردن لیست" : "جمع کردن لیست"); $("#lFold").title = on ? "باز کردن لیست" : "جمع کردن لیست"; renderConvs(); }
+$("#lFold").onclick = () => setFold(!folded);
+$("#lmSrch").onclick = () => { closeMenus(); setSel(false); $("#glist").classList.add("srq"); setTimeout(() => $("#chq").focus(), 50); };
+$("#chqX").onclick = () => { $("#chq").value = ""; $("#glist").classList.remove("srq"); renderConvs(); };
 $("#chq").addEventListener("input", renderConvs);
 
 /* ---------- send, ticks, replies from the other side ---------- */
@@ -1522,21 +1572,21 @@ function showHit() {
 }
 function openSearch() {
   if (!conv) return toast("اول یک گفت‌وگو را انتخاب کنید.");
-  sq.on = true; $("#csr").classList.add("on"); $("#csrIn").value = sq.q = ""; showHit(); setTimeout(() => $("#csrIn").focus(), 50);
+  sq.on = true; $("#csr").classList.add("on"); $("#csrIn").value = sq.q = ""; $("#csr").classList.remove("has"); showHit(); setTimeout(() => $("#csrIn").focus(), 50);
 }
 function closeSearch(silent) {
   const was = sq.on; sq.on = false; sq.q = ""; sq.hits = []; $("#csr").classList.remove("on");
   if (was && !silent) renderThread(true);
 }
 $("#csrX").onclick = () => closeSearch();
-$("#csrIn").addEventListener("input", () => { sq.q = $("#csrIn").value.trim(); sq.i = -1; renderThread(true); if (!sq.q) showHit(); });
+$("#csrIn").addEventListener("input", () => { sq.q = $("#csrIn").value.trim(); $("#csr").classList.toggle("has", !!sq.q); sq.i = -1; renderThread(true); if (!sq.q) showHit(); });
 $("#csrIn").addEventListener("keydown", e => { if (e.key === "Escape") closeSearch(); if (e.key === "Enter" && sq.hits.length) { sq.i = sq.i > 0 ? sq.i - 1 : sq.hits.length - 1; showHit(); } });
 $("#csrUp").onclick = () => { if (sq.i > 0) { sq.i--; showHit(); } };
 $("#csrDn").onclick = () => { if (sq.i < sq.hits.length - 1) { sq.i++; showHit(); } };
 document.addEventListener("click", e => { if (!e.target.closest(".pmenu,#newBtn,#cMore,#lMore")) closeMenus(); });
 
 /* ---------- new chat / new group (pencil → choose, like Telegram) ---------- */
-$("#newBtn").onclick = e => { e.stopPropagation(); const f = $("#fmenu"), on = f.classList.contains("on"); closeMenus(); if (!on) f.classList.add("on"); };
+$("#newBtn").onclick = e => { e.stopPropagation(); if (folded) setFold(false); const f = $("#fmenu"), on = f.classList.contains("on"); closeMenus(); if (!on) f.classList.add("on"); };
 const panels = () => ["#nchat", "#grp1", "#grp2"].forEach(s => $(s).classList.remove("on"));
 // private chat: pick one contact
 function renderNC() {
