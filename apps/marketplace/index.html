@@ -163,6 +163,8 @@ img{display:block}
 .tier img{width:364px;height:74px}
 .tile{background:var(--white);border-radius:16px;display:grid;place-items:center;cursor:pointer;z-index:2;transition:box-shadow .35s var(--ease),transform .35s var(--ease)}
 .tile:active{transform:scale(.97)}
+.tile.t4{border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.tile.t4 svg{width:56%;height:56%}
 .tile svg{width:60%;height:60%;transition:transform .45s var(--ease)}
 .tile:hover{box-shadow:0 8px 20px rgba(219,12,27,.10)}
 .tile:hover svg{transform:translateY(-3px)}
@@ -383,12 +385,14 @@ function renderOv(o) {
 }
 
 /* ================= service-tile vectors (requested for the home services boxes) ================= */
+/* tile illustrations: one colour family per service */
 const VEC = [
-// illustrated, but trimmed down: one hero object + soft glow + one accent each (subscriptions · repairs · accessories)
-`<svg viewBox="0 0 64 64"><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B77"/><stop offset="1" stop-color="#C40A1A"/></linearGradient><radialGradient id="gB" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#FFE3E6"/><stop offset="1" stop-color="#FFE3E6" stop-opacity="0"/></radialGradient><circle cx="32" cy="33" r="30" fill="url(#gB)"/><ellipse cx="32" cy="56" rx="15" ry="2.2" fill="#7a0b14" opacity=".1"/><rect x="31" y="44" width="2.6" height="7" fill="#2E2E2E"/><rect x="24" y="50" width="16" height="3" rx="1.5" fill="#2E2E2E"/><rect x="11" y="16" width="42" height="29" rx="7" fill="url(#gA)"/><rect x="11.5" y="16.5" width="41" height="28" rx="6.5" fill="none" stroke="#fff" stroke-opacity=".28"/><path d="M28.5 24.5v11.5l9.5-5.75Z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M48 11c2 0 2.6-.6 2.6-2.6 0 2 .6 2.6 2.6 2.6-2 0-2.6.6-2.6 2.6 0-2-.6-2.6-2.6-2.6Z" fill="#FFC53D"/></svg>`,
-`<svg viewBox="0 0 64 64"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B77"/><stop offset="1" stop-color="#C40A1A"/></linearGradient><radialGradient id="gB" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#FFE3E6"/><stop offset="1" stop-color="#FFE3E6" stop-opacity="0"/></radialGradient><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF5F6"/><stop offset="1" stop-color="#FFD3D8"/></linearGradient></defs><circle cx="32" cy="33" r="30" fill="url(#gB)"/><ellipse cx="32" cy="56" rx="15" ry="2.2" fill="#7a0b14" opacity=".1"/><rect x="17" y="9" width="24" height="44" rx="6.5" fill="#2E2E2E"/><rect x="19.6" y="12.6" width="18.8" height="36.8" rx="4.4" fill="url(#gC)"/><rect x="26" y="14.6" width="6" height="1.8" rx=".9" fill="#2E2E2E"/><g transform="rotate(45 42 40)"><rect x="39.4" y="36" width="5.2" height="17" rx="2.6" fill="url(#gA)"/><circle cx="42" cy="31.5" r="7" fill="url(#gA)"/><rect x="39.8" y="23.5" width="4.4" height="7" rx="1.2" fill="#FFF1F3"/></g><path d="M9 20c2 0 2.6-.6 2.6-2.6 0 2 .6 2.6 2.6 2.6-2 0-2.6.6-2.6 2.6 0-2-.6-2.6-2.6-2.6Z" fill="#FF8A95"/></svg>`,
-`<svg viewBox="0 0 64 64"><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B77"/><stop offset="1" stop-color="#C40A1A"/></linearGradient><radialGradient id="gB" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#FFE3E6"/><stop offset="1" stop-color="#FFE3E6" stop-opacity="0"/></radialGradient><circle cx="32" cy="33" r="30" fill="url(#gB)"/><ellipse cx="32" cy="56" rx="15" ry="2.2" fill="#7a0b14" opacity=".1"/><path d="M15 40v-7a17 17 0 0 1 34 0v7" fill="none" stroke="#2E2E2E" stroke-width="4.2" stroke-linecap="round"/><rect x="9.5" y="35" width="12" height="18" rx="5.5" fill="url(#gA)"/><rect x="42.5" y="35" width="12" height="18" rx="5.5" fill="url(#gA)"/><rect x="13" y="38.5" width="2.6" height="8" rx="1.3" fill="#fff" opacity=".5"/><rect x="46" y="38.5" width="2.6" height="8" rx="1.3" fill="#fff" opacity=".5"/><path d="M46 13c2 0 2.6-.6 2.6-2.6 0 2 .6 2.6 2.6 2.6-2 0-2.6.6-2.6 2.6 0-2-.6-2.6-2.6-2.6Z" fill="#FFC53D"/></svg>`,
+`<svg viewBox="0 0 64 64"><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A88DFF"/><stop offset="1" stop-color="#5B3DF5"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><ellipse cx="31" cy="55.5" rx="15" ry="2.4" fill="#5B3DF5" opacity=".14"/><rect x="18" y="9" width="34" height="24" rx="6" fill="#D6CCFF" transform="rotate(9 35 21)"/><rect x="9" y="16" width="42" height="29" rx="7" fill="url(#gA)"/><rect x="9" y="16" width="42" height="14" rx="7" fill="url(#gB)"/><path d="M25.5 24.2v12.6l10.8-6.3Z" fill="#fff" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><rect x="27.2" y="45" width="5.6" height="5.5" fill="#4A33C9"/><rect x="20.5" y="49.5" width="19" height="3.4" rx="1.7" fill="#4A33C9"/><path d="M53 8.8c.5 2.2 1 2.7 3.2 3.2-2.2.5-2.7 1-3.2 3.2-.5-2.2-1-2.7-3.2-3.2 2.2-.5 2.7-1 3.2-3.2Z" fill="#FFC53D"/><circle cx="57" cy="22" r="1.6" fill="#FF8FB1"/></svg>`,
+`<svg viewBox="0 0 64 64"><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC75F"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46577D"/><stop offset="1" stop-color="#1E2A44"/></linearGradient><ellipse cx="32" cy="55.5" rx="15" ry="2.4" fill="#C2410C" opacity=".14"/><circle cx="25" cy="26" r="14.5" fill="none" stroke="url(#gA)" stroke-width="7" stroke-dasharray="4.7 4.4"/><circle cx="25" cy="26" r="12.5" fill="url(#gA)"/><circle cx="25" cy="26" r="5" fill="#FFF3E5"/><path d="M15.5 20a11 11 0 0 1 7-6" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round" fill="none"/><g transform="rotate(45 40 38)"><rect x="36.8" y="31" width="6.4" height="24" rx="3.2" fill="url(#gB)"/><circle cx="40" cy="27" r="8.2" fill="url(#gB)"/><rect x="37.4" y="17" width="5.2" height="9.5" rx="1.3" fill="#FFF3E5"/><rect x="38.6" y="36" width="1.8" height="15" rx=".9" fill="#fff" opacity=".25"/></g><path d="M54 7.8c.5 2.2 1 2.7 3.2 3.2-2.2.5-2.7 1-3.2 3.2-.5-2.2-1-2.7-3.2-3.2 2.2-.5 2.7-1 3.2-3.2Z" fill="#FFC53D"/></svg>`,
+`<svg viewBox="0 0 64 64"><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4DE6CF"/><stop offset="1" stop-color="#0B8FA3"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34445F"/><stop offset="1" stop-color="#1C2738"/></linearGradient><ellipse cx="32" cy="56" rx="16" ry="2.4" fill="#0B7285" opacity=".14"/><path d="M14 39v-7a18 18 0 0 1 36 0v7" fill="none" stroke="url(#gB)" stroke-width="4.6" stroke-linecap="round"/><rect x="8.5" y="33" width="13.5" height="20" rx="6.4" fill="url(#gA)"/><rect x="42" y="33" width="13.5" height="20" rx="6.4" fill="url(#gA)"/><rect x="19" y="36.5" width="4.4" height="13" rx="2.2" fill="#0A6C7C"/><rect x="40.6" y="36.5" width="4.4" height="13" rx="2.2" fill="#0A6C7C"/><rect x="11.4" y="36" width="2.6" height="9" rx="1.3" fill="#fff" opacity=".55"/><rect x="44.9" y="36" width="2.6" height="9" rx="1.3" fill="#fff" opacity=".55"/><path d="M47.5 6.5v9.3a2.9 2.9 0 1 1-1.8-2.7V9.6l6-1.4v2.9l-4.2 1Z" fill="#FF6B9A"/><path d="M12 10.8c.5 2.2 1 2.7 3.2 3.2-2.2.5-2.7 1-3.2 3.2-.5-2.2-1-2.7-3.2-3.2 2.2-.5 2.7-1 3.2-3.2Z" fill="#FFC53D"/></svg>`,
+`<svg viewBox="0 0 64 64"><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63E6A0"/><stop offset="1" stop-color="#139A55"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE596"/><stop offset="1" stop-color="#F2B227"/></linearGradient><ellipse cx="31" cy="56" rx="14" ry="2.4" fill="#0F7A43" opacity=".14"/><path d="M17 13.5a5 5 0 0 1 5-5h12.5l9.5 9.5v32a5 5 0 0 1-5 5H22a5 5 0 0 1-5-5Z" fill="url(#gA)"/><path d="M34.5 8.5v6a3.5 3.5 0 0 0 3.5 3.5h6Z" fill="#0F8A4B" opacity=".35"/><path d="M21 15a3 3 0 0 1 3-3h7" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="22.5" y="27" width="16" height="17.5" rx="3.6" fill="url(#gB)"/><path d="M30.5 27v17.5M22.5 35.75h16M26.5 27v4.5M34.5 40v4.5" stroke="#C7870E" stroke-width="1.2"/><circle cx="46" cy="46" r="9" fill="#FFB020" stroke="#fff" stroke-width="2.4"/><path d="M47.6 40.2 42.6 47h3.6l-1.8 5.6 5.3-7.3h-3.7l1.6-5.1Z" fill="#fff"/><path d="M53 5.8c.5 2.2 1 2.7 3.2 3.2-2.2.5-2.7 1-3.2 3.2-.5-2.2-1-2.7-3.2-3.2 2.2-.5 2.7-1 3.2-3.2Z" fill="#5BC0FF"/></svg>`,
 ];
+const SVC4 = [["اشتراک آنلاین", 'data-go="subs"'], ["تعمیرات", 'data-go="repairs"'], ["لوازم جانبی"], ["شارژ و اینترنت"]];
 // RTL: the first (rightmost) tile is subscriptions, then repairs, then accessories (not designed yet)
 const tiles = (xs, y, size, suffix) => xs.map((x, i) => B(x, y, size, size, { cls: "tile" + (i === 2 ? " na" : ""), a: ['data-go="subs"', 'data-go="repairs"', ""][i], html: VEC[i].replace(/(id="|url\(#)(g[A-C])/g, (m, a, b) => a + b + suffix + i) }));
 
@@ -397,11 +401,11 @@ scr("splash", { title: "Splash", group: "Intro" }, [
   I("splash", 0, 0, 412, 917), B(100, 316, 212, 210, { cls: "blurx" }), I("loader", 188, 683, 36, 36, { cls: "spin" }),
 ]);
 scr("update", { title: "Optional update", group: "Intro", cls: "grad", bot: 760 }, [
-  I("upd-body", 0, 0, 412, 917, { z: "g" }), B(100, 80, 212, 190, { cls: "blurx" }),
-  BTN(48, 795, 150, 54, "بعدا", 'data-go="scan"', { cls: "ghost baked" }), BTN(214, 795, 150, 54, "به روز رسانی", 'data-ov="stores"'),
+  I("upd-body", 0, 0, 412, 917, { z: "g" }), T("برنامه نیاز به روزرسانی دارد", 24, 314, 364, 29, { al: "c", s: 16, w: 7 }), T("قابلیت های نسخه جدید", 24, 350, 364, 29, { al: "c", s: 16, w: 7 }),
+  BTN(48, 795, 150, 54, "بعدا", 'data-go="scan"', { cls: "ghost" }), BTN(214, 795, 150, 54, "به روز رسانی", 'data-ov="stores"'),
 ]);
 scr("update-force", { title: "Required update", group: "Intro", cls: "grad", bot: 760 }, [
-  I("force-body", 0, 0, 412, 917, { z: "g" }), B(100, 80, 212, 190, { cls: "blurx" }),
+  I("force-body", 0, 0, 412, 917, { z: "g" }), T("برنامه نیاز به روزرسانی دارد", 24, 314, 364, 29, { al: "c", s: 16, w: 7 }), T("قابلیت های نسخه جدید", 24, 350, 364, 29, { al: "c", s: 16, w: 7 }),
   BTN(48, 795, 316, 54, "به روزرسانی به نسخه جدید", 'data-ov="stores"'),
 ]);
 ov("stores", "pop", [24, 334, 364, 248], [I("pop-stores", 24, 334, 364, 248), A(44, 354, 32, 32, "data-close"), NAh(100, 426, 212, 54), NAh(100, 496, 212, 54)]);
@@ -446,9 +450,12 @@ scr("home", { title: "Home", group: "Home", H: 1434, top: 96, bot: 1348 }, [
   A(348, 40, 40, 40, 'data-ov="menu"', { l: "منو" }), A(24, 40, 40, 40, 'data-go="notifs"', { l: "اعلان‌ها" }),
   I("home-body", 0, 96, 412, 1252),
   B(24, 400, 364, 74, { cls: "tier", id: "tier", html: '<button data-go="wallet"><img src="img/tier-wallet.png" alt="اعتبار کیف پول"></button><button data-go="cards"><img src="img/tier-level.png" alt="سطح مشتری"></button>' }),
-  ...tiles([278, 151, 24], 535, 110, "h"),
+  ...SVC4.flatMap(([t, go], i) => { const x = 308 - i * 94.67; return [
+    B(x, 540, 80, 80, { cls: "tile t4" + (go ? "" : " na"), a: go || "", html: VEC[i].replace(/(id="|url\(#)(g[A-C])/g, (m, a, b) => a + b + "h" + i) }),
+    T(t, x - 7, 628, 94, 22, { al: "c", s: 12, w: 5, c: "#424242" }),
+  ]; }),
   A(261, 755, 112, 24, 'data-chat="فروشنده"', { l: "ارتباط با فروشنده" }),
-  B(0, 874, 333, 256, { cls: "rail", html: `<img class="im" src="img/feat-all.png" alt="" style="left:20px;top:6px;width:50px;height:30px;position:absolute"><button class="all" data-go="shop" aria-label="همه"></button><div class="list">${'<button data-go="product"><img src="img/feat-card.png" alt="گوشی موبایل سامسونگ"></button>'.repeat(4)}</div>` }),
+  B(0, 874, 333, 256, { cls: "rail", html: `<img class="im" src="img/feat-all.png" alt="" style="left:20px;top:6px;width:50px;height:30px;position:absolute"><button class="all" data-go="shop" aria-label="همه"></button><div class="list">${'<button data-go="product" data-arg="p-dark"><img src="img/feat-card.png" alt="گوشی موبایل سامسونگ"></button>'.repeat(4)}</div>` }),
   A(214, 1175, 174, 91, 'data-go="store"', { l: "پروفایل مغازه" }), A(24, 1175, 174, 91, 'data-chat="فروشنده"', { l: "ارتباط با فروشنده" }),
   ...TABBAR("tab-home", 1348, "home"),
 ]);
@@ -486,7 +493,7 @@ ov("cats", "sheet", [0, 528, 412, 389], [I("sheet-head-cats", 0, 528, 412, 56), 
 ov("sort", "sheet", [0, 528, 412, 389], [I("sheet-head-sort", 0, 528, 412, 56), A(8, 536, 36, 36, "data-close"), B(0, 590, 412, 260, { id: "sortList", st: "z-index:2" })]);
 ov("calls", "sheet", [0, 315, 412, 602], [I("sheet-calls", 0, 315, 412, 602), A(8, 323, 36, 36, "data-close"), NAh(24, 389, 364, 166), NAh(24, 561, 364, 166), NAh(24, 733, 364, 166)]);
 scr("product", { title: "Product details", group: "Shop window", H: 1122, bot: 1024 }, [
-  I("prod-top", 0, 0, 412, 500), A(24, 44, 40, 40, "data-back"), I("prod-chips", 0, 500, 412, 85),
+  I("prod-top", 0, 0, 412, 500), B(92, 96, 228, 274, { id: "prodHero", st: "background:#FCFCFC;z-index:2;display:none", html: '<img src="img/prod-dark.png" alt="موبایل سامسونگ مدل گلکسی" style="position:absolute;left:11.5px;top:6px;width:205px;height:260px">' }), A(24, 44, 40, 40, "data-back"), I("prod-chips", 0, 500, 412, 85),
   B(0, 588, 412, 420, { cls: "acc", html: `
     <img class="h" data-acc="s" src="img/acc-spec-h.png" alt="مشخصات فنی" style="width:364px;height:40px">
     <div class="b" id="acc-s" style="height:220px"><img src="img/acc-spec-b.png" alt="" style="width:412px;height:208px;margin-top:12px"></div>
@@ -517,9 +524,10 @@ ov("maps", "sheet", [0, 728, 412, 189], [I("sheet-maps", 0, 728, 412, 189), A(8,
 scr("services", { title: "All services", group: "Services", top: 104, bot: 831 }, [
   I("svc-head", 0, 0, 412, 104), A(348, 40, 40, 40, 'data-ov="menu"'), A(24, 40, 40, 40, 'data-go="notifs"'),
   I("svc-banner1", 0, 120, 412, 100),
-  ...tiles([288, 156, 24], 233, 100, "s"),
-  ...[379, 525].flatMap(y => [288, 156, 24].map(x => B(x, y, 100, 100, { cls: "tile na" }))),
-  ...[233, 379, 525].flatMap(y => [288, 156, 24].map(x => T("خدمات فروشگاه", x, y + 115, 100, 22, { al: "c", s: 12, c: "var(--gray)" }))),
+  // four per row, same tiles as home; rows 2-3 are the design's empty placeholders
+  ...[240, 384, 528].flatMap((y, r) => SVC4.flatMap(([t, go], i) => { const x = 308 - i * 94.67; return r ? [B(x, y, 80, 80, { cls: "tile t4 na" }), T("خدمات فروشگاه", x - 7, y + 88, 94, 22, { al: "c", s: 12, c: "var(--gray)" })] : [
+    B(x, y, 80, 80, { cls: "tile t4" + (go ? "" : " na"), a: go || "", html: VEC[i].replace(/(id="|url\(#)(g[A-C])/g, (m, a, b) => a + b + "s" + i) }),
+    T(t, x - 7, y + 88, 94, 22, { al: "c", s: 12, w: 5, c: "#424242" })]; })),
   I("svc-banner2", 24, 690, 364, 118), A(57, 760, 110, 24, 'data-chat="فروشنده"'),
   ...TABBAR("tab-svc", 831, "services"),
 ]);
@@ -587,7 +595,7 @@ const FIELD = (y, label, lx, lw, inner, o = {}) => [
   T(label, lx, y - 12, lw, 25, { cls: "lgd", s: 12, c: "var(--gray)", id: o.lid, st: "line-height:25px;background:#F5F5F5;" + (o.lst || "") }),
 ];
 scr("userinfo", { title: "User information", group: "Profile", bot: 760 }, [
-  I("ui-top", 0, 0, 412, 256), A(24, 44, 40, 40, "data-back"), A(152, 126, 42, 42, 'data-ov="photo"', { l: "تغییر عکس" }),
+  I("ui-top", 0, 0, 412, 256), B(146, 213, 120, 22, { st: "background:#F5F5F5;z-index:2" }), T("+989123456789", 106, 213, 200, 22, { al: "c", s: 14, c: "var(--gray)", st: "direction:ltr;z-index:3" }), A(24, 44, 40, 40, "data-back"), A(152, 126, 42, 42, 'data-ov="photo"', { l: "تغییر عکس" }),
   I("ui-red", 0, 256, 412, 30, { id: "redbar" }),
   ...FIELD(333, "نام و نام خانوادگی", 232, 120, '<input id="fName" value="امیرحسین باقری" style="text-align:right">'),
   ...FIELD(410, "جنسیت", 299, 53, '<span id="fGender" style="flex:1;text-align:right;font-size:14px;font-weight:500">مرد</span>', { tap: 1, a: 'data-ov="gender"' }),
@@ -861,12 +869,14 @@ addEventListener("keydown", e => { if (current === "cards" && (e.key === "ArrowL
   scr.addEventListener("pointerup", end); scr.addEventListener("pointercancel", end);
 })();
 ENTER.cards = () => setCard(0);
+// product details show the photo of the product that was opened
+ENTER.product = img => { if (img) $("#prodHero").style.display = img === "p-blue" ? "none" : "block"; };
 
 /* ================= shop window ================= */
 const PRODUCTS = [
   { img: "p-dark", stock: true, price: 8000000, old: true, rank: 1 },
   { img: "p-blue", stock: false, price: 8000000, rank: 2 },
-  { img: "p-blue", stock: true, price: 8500000, rank: 3 },
+  { img: "p-dark", stock: true, price: 8500000, rank: 3 },
   { img: "p-blue", stock: false, price: 7900000, rank: 4 },
   { img: "p-dark", stock: true, price: 9200000, rank: 5 },
 ];
@@ -884,7 +894,7 @@ function renderProducts() {
   else if (sort === "special") list.sort((a, b) => (b.old ? 1 : 0) - (a.old ? 1 : 0));
   const box = $("#products");
   box.innerHTML = list.length ? list.map((p, n) => `
-    <div class="prow" data-go="product" style="top:${152 * n}px">
+    <div class="prow" data-go="product" data-arg="${p.img}" style="top:${152 * n}px">
       <div class="ph"><img src="${src(p.img)}" alt=""></div>
       ${p.old ? `<img src="${src("badge-off")}" alt="" style="left:272px;top:0;width:30px;height:20px">` : ""}
       <p class="t" style="right:152px;top:12px;font-size:14px;line-height:25px;font-weight:700">${NAME}</p>
