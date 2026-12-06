@@ -7,7 +7,7 @@
 <link rel="icon" href="../../images/avatar.png">
 <style>
 @font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Medium.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-DemiBold.ttf) format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-DemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
 @font-face{font-family:Yekan;src:url(../../Font/IRANYekanXFaNum-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
 /* Built on the Figma 1440×1076 frames, position for position. Only the colours differ:
@@ -165,10 +165,14 @@ img{display:block;flex:none}
 .sq{width:40px;padding:12px}
 .sq.on{border-color:var(--p);box-shadow:0 0 0 3px var(--ring)}
 .srch{display:block;cursor:text}
-.srch img{position:absolute;left:11.5px;top:12px}
-.srch input{position:absolute;inset:0;width:100%;border:0;outline:0;background:none;padding:0 12.5px 0 36px;font-size:12px;color:var(--s8);caret-color:var(--p)}
+.srch img{position:absolute;right:12px;top:12px}
+.srch input{position:absolute;inset:0;width:100%;border:0;outline:0;background:none;padding:0 36px 0 12.5px;font-size:12px;color:var(--s8);caret-color:var(--p)}
 .srch input::placeholder{color:var(--s5)}
 .srch:focus-within{border-color:var(--p);box-shadow:0 0 0 3px var(--ring)}
+.srch .sx{position:absolute;left:8px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;display:grid;place-items:center;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .2s,transform .25s var(--ease),background-color .2s}
+.srch .sx:hover{background:var(--s1)}
+.srch.has .sx{opacity:1;transform:none;pointer-events:auto}
+.srch.has input{padding-left:38px}
 
 /* custom dropdown */
 .dd{z-index:5}
@@ -181,7 +185,8 @@ img{display:block;flex:none}
 .dd .menu{position:absolute;right:0;left:0;top:calc(100% + 6px);background:#fff;border-radius:8px;padding:6px;box-shadow:0 0 10px rgba(0,0,0,.15);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--ease),visibility 0s linear .3s}
 .dd.open .menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .3s var(--ease)}
 .dd .menu button{display:flex;align-items:center;width:100%;height:36px;padding:0 10px;border-radius:6px;font-size:12px;color:var(--s8);text-align:right;transition:background-color .15s}
-.dd .menu button:hover{background:var(--s1)}
+.dd .menu button:hover:not(:disabled){background:var(--s1)}
+.dd .menu button:disabled{color:var(--s4);cursor:default}
 .dd .menu button[aria-selected=true]{background:var(--lil);color:var(--p);font-weight:600}
 .dd.ai>.dv{padding:0 12px 0 11.5px}
 .dd.fs{height:42px;border:1px solid var(--s4);border-radius:8px;background:#fff}
@@ -193,15 +198,49 @@ img{display:block;flex:none}
 .dd.fs:hover,.dd.ms:hover{border-color:var(--s5)}
 
 /* filter panel */
-.fpan{left:20px;right:20px;top:210px;height:74px;background:#fff;border-radius:8px;box-shadow:0 0 10px rgba(0,0,0,.15);z-index:20;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--ease),visibility 0s linear .3s}
+.fpan{left:20px;right:20px;top:214px;height:74px;background:#fff;border-radius:8px;box-shadow:0 0 10px rgba(0,0,0,.15);z-index:20;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--ease),visibility 0s linear .3s}
+#p-customers .rows{gap:16px}
+#ctbl{left:16px!important;right:16px!important;height:666px;padding:0 4px 12px;overflow-y:auto;scrollbar-width:none;transition:transform .35s var(--ease),height .35s var(--ease)}
+#ctbl::-webkit-scrollbar{display:none}
+#p-customers.fopen #ctbl{height:588px}
+.tcount{right:20px;top:972px;height:32px;display:flex;align-items:center;font-size:12px;color:var(--s6)}
+.tcount b{font-weight:600;color:var(--s8);margin:0 3px}
+#p-customers .th,#p-customers .rows{transition:transform .35s var(--ease)}
+#p-customers.fopen .th,#p-customers.fopen .rows{transform:translateY(78px)}
 .fpan.on{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .3s var(--ease)}
-.fpan .caret{left:11px;top:-10px}
+.fpan .caret{left:63px;top:-10px}
+.dfl{height:42px;border:1px solid var(--s4);border-radius:8px;background:#fff;display:none;align-items:center;justify-content:space-between;padding:0 12px;font-size:12px;font-weight:500;color:var(--s5);transition:border-color .2s,box-shadow .2s}
+.dfl.v{color:var(--s8)}
+.dfl.on{border-color:var(--p);box-shadow:0 0 0 3px var(--ring)}
+.fpan.cust .dfl{display:flex;animation:fin .25s var(--ease)}
+.fpan [data-dd]{transition:right .3s var(--ease),width .3s var(--ease)}
+.fpan.cust [data-dd="lvl"]{width:150px!important}
+.fpan.cust [data-dd="st"]{right:174px!important;width:150px!important}
+.fpan.cust [data-dd="day"]{right:336px!important;width:150px!important}
+.cal{width:272px;background:#fff;border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04);z-index:30;display:none}
+.cal.on{display:block;animation:fin .2s var(--ease)}
+.cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal .ch b{font-size:13px;font-weight:600;color:var(--s9)}
+.cal .ch button{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;transition:background-color .2s}
+.cal .ch button:hover:not(:disabled){background:var(--s1)}
+.cal .ch button:disabled{opacity:.3;cursor:default}
+.cal .hint{font-size:11px;color:var(--s6);margin-bottom:6px}
+.cal .gd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0;text-align:center}
+.cal .gd i{font-style:normal;font-size:11px;color:var(--s5);line-height:26px}
+.cal .gd button{height:32px;font-size:12px;color:var(--s8);border-radius:8px;transition:background-color .15s}
+.cal .gd button:hover:not(:disabled){background:var(--s1)}
+.cal .gd button:disabled{color:var(--s4);cursor:default}
+.cal .gd button.in{background:#E6EEF7;border-radius:0}
+.cal .gd button.a,.cal .gd button.b{background:var(--p);color:#fff}
+.cal .gd button.td{box-shadow:inset 0 0 0 1px var(--p)}
 .btn{height:42px;border-radius:8px;font-size:12px;transition:background-color .2s,transform .2s var(--ease)}
 .btn.pr{background:var(--p);color:var(--s0);font-weight:700}
 .btn.prw:hover{background:#063E75}
 .btn.sc{border:1px solid var(--hp);color:var(--p);font-weight:500;background:var(--s0)}
 .btn.sc:hover{background:rgba(8,77,144,.06)}
 .btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.pr:disabled{background:var(--p)}
 
 /* tables */
 .th{height:42px;background:var(--s3);border:1px solid var(--h4);box-shadow:var(--shin)}
@@ -213,6 +252,11 @@ img{display:block;flex:none}
 .sl img{transition:transform .3s var(--ease),opacity .2s;opacity:.85}
 .sl:hover img,.sl.on img{opacity:1}
 .sl.desc img{transform:scaleY(-1)}
+.srt path{transition:fill .2s,opacity .2s}
+.sl.on .su{fill:var(--p)}.sl.on .sd{opacity:.3}
+.sl.on.desc .su{fill:#7F7F81;opacity:.3}.sl.on.desc .sd{fill:var(--p);opacity:1}
+#fbtn.act{border-color:var(--p)}
+#fbtn.act::after{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--p);box-shadow:0 0 0 2px var(--s0)}
 .rows{display:flex;flex-direction:column;gap:16px}
 .row{position:relative;height:48px;flex:none;background:var(--s0);border:1px solid var(--h4);box-shadow:var(--shin);font-size:14px;font-weight:500;color:var(--s7);transition:box-shadow .25s var(--ease),opacity .3s,transform .35s var(--ease)}
 .row:hover{box-shadow:0 4px 14px rgba(8,77,144,.10)}
@@ -223,6 +267,13 @@ img{display:block;flex:none}
 .row>.st{right:.5px;width:4px;background:var(--s4)}
 .row>.st.ok{background:#55CD7D}
 .row>.cb{top:14.5px;height:18px}
+.row{cursor:pointer}
+#p-customers .row>.cb,#p-customers .th>.cb{opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
+#p-customers.selm .row>.cb,#p-customers.selm .th>.cb{opacity:1;transform:none;pointer-events:auto}
+#p-customers .row>.nmb,#p-customers .th>[data-sort="name"]{transition:right .3s var(--ease)}
+#p-customers:not(.selm) .row>.nmb{right:14px!important}
+#p-customers:not(.selm) .th>[data-sort="name"]{right:14px!important}
+#p-customers.selm .th>[data-sort="name"]{right:43px!important}
 .cb{width:18px;height:18px;background:var(--s0);border:1px solid var(--h5);border-radius:4px;display:grid !important;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
 .cb:hover{border-color:var(--p)}
 .cb img{width:11px;height:8px;opacity:0;transform:scale(.5);transition:.2s var(--ease)}
@@ -247,12 +298,15 @@ img{display:block;flex:none}
 .empty{padding:40px;text-align:center;color:var(--s6)}
 
 /* pager */
-.pager{left:20px;top:980px;width:308px;height:24px}
-.pager>*{position:absolute;top:0;height:24px}
-.pager .pn{width:24px;border:1px solid var(--h5);border-radius:6px;font-size:14px;color:var(--s5);line-height:24px;text-align:center;transition:.2s}
+.pager{left:20px;top:972px;width:290px;height:32px}
+.pager>*{position:absolute;top:0;height:32px}
+.pager .pa{width:32px;display:grid;place-items:center;border:1px solid var(--p);border-radius:8px;transition:background-color .2s}
+.pager .pa:hover{background:rgba(8,77,144,.06)}
+.pager .pa.off{border-color:var(--h5);cursor:default;background:none}
+.pager .pn{width:32px;border:1px solid var(--h5);border-radius:8px;font-size:14px;color:var(--s5);line-height:30px;text-align:center;transition:.2s}
 .pager .pn:hover{border-color:var(--p);color:var(--p)}
 .pager .pn.on{background:var(--p);border-color:var(--p);color:var(--s0)}
-.pager .dots{font-size:14px;color:var(--s5);line-height:24px}
+.pager .dots{width:24px;text-align:center;font-size:14px;color:var(--s5);line-height:32px}
 
 /* tabs + chips */
 .tabs{left:0;right:0;top:0;height:56px}
@@ -305,7 +359,11 @@ img{display:block;flex:none}
 
 /* wallet form */
 .seg{height:40px;border-radius:6px;padding:8px 30px;font-size:12px;color:var(--s8);border:1px solid var(--lil);white-space:nowrap;transition:background-color .2s}
-.seg.on{background:var(--lil);font-weight:600}
+.seg{background:var(--s0);display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px!important;border-color:var(--s4)!important;color:var(--s6)!important;transition:background-color .2s,border-color .2s,color .2s}
+.seg svg{flex:none}
+.seg[data-v=up].on{background:#E9F6EE;border-color:#278E49!important;color:#1E6E39!important;font-weight:600}
+.seg[data-v=down].on{background:#FDEEEC;border-color:#D92D20!important;color:#B42318!important;font-weight:600}
+.seg:not(.on):hover{background:var(--s1)}
 .flab{right:0;font-size:14px;font-weight:500;color:var(--s8)}
 .inp{border:1px solid var(--s4);border-radius:8px;background:var(--s0);padding:10px 12px 9px;font-size:12px;color:var(--s8);outline:0;resize:none;text-align:right;transition:border-color .2s,box-shadow .25s var(--ease)}
 .inp::placeholder{color:var(--s5)}
@@ -603,6 +661,11 @@ mark.hl.cur{background:#FFB020}
 .pbtn.sc{background:var(--s0);color:var(--p);font-weight:500}
 .pbtn.sc:hover{background:rgba(8,77,144,.06)}
 .pbtn:active{transform:scale(.98)}
+.pbtn:disabled,.wbtn:disabled{opacity:.4;cursor:default;transform:none!important}
+.pbtn.pr:disabled{background:var(--p);border-color:var(--p)}
+.wbtn:disabled{background:var(--p);box-shadow:none}
+.pbtn.dg{background:var(--err);border-color:var(--err);color:#fff;font-weight:700}
+.pbtn.dg:hover{background:#B42318;border-color:#B42318}
 .pop .inp{position:absolute;border-radius:6px}
 .mbox{left:49px;top:156px;width:336px;height:42px;border:1px solid var(--s4);border-radius:6px;padding:9px 12px;display:flex;align-items:center;gap:8px;transition:border-color .2s,box-shadow .25s var(--ease)}
 .mbox:focus-within{border-color:var(--p);box-shadow:0 0 0 3px var(--ring)}
@@ -698,18 +761,24 @@ mark.hl.cur{background:#FFB020}
     <!-- members / customers -->
     <section class="pg" id="p-customers">
       <h2 class="A ttl">مدیریت مشتریان</h2>
-      <button class="A ai sq" id="fbtn" style="left:20px;top:160px" aria-label="فیلتر"><img src="img/ui/filter.svg" width="16" height="16" alt=""></button>
-      <div class="A ai dd" data-dd="ops" data-ph="انجام عملیات" data-opts="ارسال اعلان به انتخاب‌شده‌ها|حذف انتخاب‌شده‌ها" data-na="1" style="left:72px;top:160px;width:329px"></div>
-      <label class="A ai srch" style="left:413px;right:20px;top:160px"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="cq" placeholder="جست و جو"></label>
+      <button class="A ai sq na" style="left:20px;top:160px" aria-label="خروجی"><img src="img/ui/download.svg" width="16" height="16" alt=""></button>
+      <button class="A ai sq" id="fbtn" style="left:72px;top:160px" aria-label="فیلتر"><img src="img/ui/filter.svg" width="16" height="16" alt=""></button>
+      <div class="A ai dd" data-dd="ops" data-ph="انجام عملیات" data-opts="انتخاب مشتری‌ها|ارسال اعلان به انتخاب‌شده‌ها|حذف انتخاب‌شده‌ها" style="left:124px;top:160px;width:329px"></div>
+      <label class="A ai srch" style="left:465px;right:20px;top:160px"><img src="img/ui/search.svg" width="15" height="15" alt=""><input id="cq" placeholder="جست و جو"></label>
       <div class="A fpan" id="fpan">
         <img class="A caret" src="img/ui/filter-caret.svg" width="18" height="10" alt="">
-        <div class="A dd fs" data-dd="lvl" data-ph="سطح مشتری" data-opts="همه|معمولی|وی‌آی‌پی|سی‌آی‌پی|جدید" data-arrow="arrow-down14" style="right:12px;top:16px;width:248px"></div>
-        <div class="A dd fs" data-dd="st" data-ph="وضعیت مشتری" data-opts="همه|فعال|غیرفعال" data-arrow="arrow-down14" style="right:280px;top:16px;width:248px"></div>
-        <button class="A btn pr" id="fApply" style="left:118px;top:16px;width:160px">اعمال</button>
-        <button class="A btn sc" id="fCancel" style="left:16px;top:16px;width:90px">انصراف</button>
+        <div class="A dd fs" data-dd="lvl" data-ph="سطح مشتری" data-opts="همه|معمولی|وی‌آی‌پی|سی‌آی‌پی|جدید" data-arrow="arrow-down14" style="right:12px;top:16px;width:230px"></div>
+        <div class="A dd fs" data-dd="st" data-ph="وضعیت مشتری" data-opts="همه|فعال|غیرفعال" data-arrow="arrow-down14" style="right:254px;top:16px;width:230px"></div>
+        <div class="A dd fs" data-dd="day" data-ph="آخرین خرید" data-opts="همه|امروز|۷ روز اخیر|۳۰ روز اخیر|۹۰ روز اخیر|بازه‌ی دلخواه" data-arrow="arrow-down14" style="right:496px;top:16px;width:230px"></div>
+        <button type="button" class="A dfl" id="dFrom" data-f="a" style="right:498px;top:16px;width:128px"><span>از تاریخ</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7F7F81" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></button>
+        <button type="button" class="A dfl" id="dTo" data-f="b" style="right:638px;top:16px;width:128px"><span>تا تاریخ</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7F7F81" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></button>
+        <div class="A cal" id="cal" style="top:64px"></div>
+        <button class="A btn pr" id="fApply" style="left:138px;top:16px;width:160px" disabled>اعمال</button>
+        <button class="A btn sc" id="fCancel" style="left:16px;top:16px;width:110px">انصراف</button>
       </div>
       <div class="A th" id="cth" style="left:20px;right:20px;top:224px"></div>
       <div class="A rows" id="ctbl" style="left:20px;right:20px;top:282px"></div>
+      <p class="A tcount" id="ccount"></p>
       <div class="A pager" data-pager></div>
     </section>
 
@@ -814,38 +883,38 @@ mark.hl.cur{background:#FFB020}
 </section>
 
 <!-- ================= POPUPS ================= -->
-<div class="ov" id="m-edit"><div class="scrim" data-x></div><div class="pop" style="height:353px">
+<div class="ov" id="m-edit"><div class="scrim" data-x></div><div class="pop" style="height:480px">
   <button class="x" data-x aria-label="بستن"><img src="img/ui/close24.svg" width="24" height="24" alt=""></button>
   <h3>ویرایش مشتری</h3>
   <input class="inp" id="eNick" placeholder="لقب مشتری را بنویسید" style="left:49px;top:109px;width:336px;height:42px">
   <div class="A dd ms" data-dd="elvl" data-ph="سطح مشتری" data-opts="معمولی|وی‌آی‌پی|سی‌آی‌پی|جدید" data-arrow="arrow-down14" style="left:49px;top:171px;width:336px"></div>
-  <button class="pbtn sc" data-x style="left:49px;top:273px;width:160px">انصراف</button>
-  <button class="pbtn pr" id="eOk" style="left:225px;top:273px;width:160px">تایید</button>
+  <button class="pbtn sc" data-x style="left:49px;top:400px;width:160px">انصراف</button>
+  <button class="pbtn pr" id="eOk" style="left:225px;top:400px;width:160px" disabled>تایید</button>
 </div></div>
 <div class="ov" id="m-del"><div class="scrim" data-x></div><div class="pop" style="height:327px">
   <button class="x" data-x aria-label="بستن"><img src="img/ui/close24.svg" width="24" height="24" alt=""></button>
   <img class="il" src="img/fig/illus-delete.png" alt="">
-  <p class="q" style="color:var(--s8)">آیا از حذف این مشتری اطمینان دارید؟</p>
-  <button class="pbtn sc" id="dOk" style="left:49px;top:247px;width:160px">حذف</button>
-  <button class="pbtn pr" data-x style="left:225px;top:247px;width:160px">انصراف</button>
+  <p class="q" style="color:var(--s8)" id="delQ">آیا از حذف این مشتری اطمینان دارید؟</p>
+  <button class="pbtn sc" data-x style="left:49px;top:247px;width:160px">انصراف</button>
+  <button class="pbtn dg" id="dOk" style="left:225px;top:247px;width:160px">حذف</button>
 </div></div>
 <div class="ov" id="m-cdel"><div class="scrim" data-x></div><div class="pop" style="height:327px">
   <button class="x" data-x aria-label="بستن"><img src="img/ui/close24.svg" width="24" height="24" alt=""></button>
   <img class="il" src="img/fig/illus-delete.png" alt="">
   <p class="q" style="color:var(--s8)" id="cdelQ">آیا از حذف این مکالمه اطمینان دارید؟</p>
-  <button class="pbtn sc dz" id="cdelOk" style="left:49px;top:247px;width:160px">حذف</button>
-  <button class="pbtn pr" data-x style="left:225px;top:247px;width:160px">انصراف</button>
+  <button class="pbtn sc" data-x style="left:49px;top:247px;width:160px">انصراف</button>
+  <button class="pbtn dg" id="cdelOk" style="left:225px;top:247px;width:160px">حذف</button>
 </div></div>
 <div class="ov" id="m-credit"><div class="scrim" data-x></div><div class="pop" style="height:531px">
   <button class="x" data-x aria-label="بستن"><img src="img/ui/close24.svg" width="24" height="24" alt=""></button>
   <h3>تغییر اعتبار</h3>
-  <div id="cSeg"><button class="A seg on" data-v="up" style="left:226px;top:91px;width:160px;height:46px">افزایش اعتبار</button><button class="A seg" data-v="down" style="left:50px;top:91px;width:160px;height:46px;background:var(--s0)">کاهش اعتبار</button></div>
+  <div id="cSeg"><button class="A seg on" data-v="up" style="left:226px;top:91px;width:160px;height:46px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>افزایش اعتبار</button><button class="A seg" data-v="down" style="left:50px;top:91px;width:160px;height:46px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>کاهش اعتبار</button></div>
   <label class="A flab" style="right:49px;top:175px">میزان مبلغ</label>
   <input class="inp" id="cAmt" inputmode="numeric" placeholder="مبلغ (تومان)" style="left:49px;top:212px;width:336px;height:42px">
   <label class="A flab" style="right:49px;top:274px">توضیح علت تغییر</label>
   <textarea class="inp" id="cWhy" placeholder="بنویسید ..." style="left:49px;top:311px;width:336px;height:83px"></textarea>
-  <button class="pbtn sc" data-x style="left:50px;top:451px;width:160px">حذف</button>
-  <button class="pbtn pr" id="cOk" style="left:226px;top:451px;width:160px">تغییر اعتبار</button>
+  <button class="pbtn sc" data-x style="left:50px;top:451px;width:160px">انصراف</button>
+  <button class="pbtn pr" id="cOk" style="left:226px;top:451px;width:160px" disabled>تغییر اعتبار</button>
 </div></div>
 <div class="ov" id="m-confirm"><div class="scrim" data-x></div><div class="pop" style="height:327px">
   <button class="x" data-x aria-label="بستن"><img src="img/ui/close24-b.svg" width="24" height="24" alt=""></button>
@@ -866,7 +935,7 @@ mark.hl.cur{background:#FFB020}
   <p class="A" style="right:49px;top:115px;font-size:14px;font-weight:500;color:var(--s7)">لطفاً پیام مورد نظر را در کادر زیر بنویسید.</p>
   <label class="A mbox"><input id="mTxt" placeholder="پیام خود را بنویسید"><span class="lg"><button class="na" type="button" aria-label="پیوست"><img src="img/ui/attach-circle24.svg" width="24" height="24" alt=""></button><button class="na" type="button" aria-label="ایموجی"><img src="img/ui/happyemoji24.svg" width="24" height="24" alt=""></button></span></label>
   <button class="pbtn sc" data-x style="left:49px;top:273px;width:100px;font-weight:400">انصراف</button>
-  <button class="pbtn pr" id="mOk" style="left:165px;top:273px;width:220px">ارسال</button>
+  <button class="pbtn pr" id="mOk" style="left:165px;top:273px;width:220px" disabled>ارسال</button>
 </div></div>
 <div class="ov" id="m-call"><div class="scrim" data-x></div><div class="pop" style="height:353px">
   <button class="x" data-x aria-label="بستن"><img src="img/ui/close24-b.svg" width="24" height="24" alt=""></button>
@@ -939,6 +1008,10 @@ function setDD(dd, v) {
   $(".dv>span", dd).outerHTML = v ? `<span>${v}</span>` : `<span class="ph">${dd.dataset.ph}</span>`;
   $$(".menu button", dd).forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === v)));
 }
+/* clear (x) button for every search box */
+const SX = '<button type="button" class="sx" aria-label="پاک کردن متن"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7F7F81" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+document.addEventListener("input", e => { const l = e.target.closest(".srch"); if (!l) return; if (!$(".sx", l)) l.insertAdjacentHTML("beforeend", SX); l.classList.toggle("has", !!e.target.value); });
+document.addEventListener("click", e => { const x = e.target.closest(".srch .sx"); if (!x) return; e.preventDefault(); const l = x.closest(".srch"), i = $("input", l); i.value = ""; l.classList.remove("has"); i.dispatchEvent(new Event("input", { bubbles: true })); i.focus(); });
 const closeDDs = () => { $$(".dd.open").forEach(d => { d.classList.remove("open"); d.firstElementChild.setAttribute("aria-expanded", "false"); }); $$(".rng.open").forEach(r => r.classList.remove("open")); };
 $$("[data-dd]").forEach(initDD);
 document.addEventListener("click", e => {
@@ -1017,8 +1090,8 @@ function closeModal() { $$(".ov.on").forEach(o => o.classList.remove("on")); }
 addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); closeDDs(); $("#nd").classList.remove("on"); filter(false); } });
 
 /* pager (750:110281) — one designed page */
-$$("[data-pager]").forEach(p => p.innerHTML = `<button class="na" style="left:0" aria-label="صفحه بعد">${I("pg-left", 24)}</button><button class="pn na" style="left:32px">20</button><span class="dots" style="left:63px">...</span>` +
-  [7, 6, 5, 4, 3, 2, 1].map((n, i) => `<button class="pn ${n === 1 ? "on" : "na"}" style="left:${84 + i * 28}px">${n}</button>`).join("") + `<button class="na" style="left:284px" aria-label="صفحه قبل">${I("pg-right", 24)}</button>`);
+$$("[data-pager]").forEach(p => p.innerHTML = `<button class="na pa" style="left:0" aria-label="صفحه بعد"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#084D90" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4 5.5 8l4 4"/></svg></button><button class="pn na" style="left:38px">20</button><span class="dots" style="left:76px">...</span>` +
+  [4, 3, 2, 1].map((n, i) => `<button class="pn ${n === 1 ? "on" : "na"}" style="left:${106 + i * 38}px">${n}</button>`).join("") + `<button class="pa off" style="left:258px" aria-label="صفحه قبل" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#9D9D9F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4l4 4-4 4"/></svg></button>`);
 
 /* ================= AUTH ================= */
 let phoneNo = "", isNew = false;
@@ -1084,12 +1157,15 @@ ENTER.login = () => {};
 ENTER.signup = () => setTimeout(() => sName.focus(), 80);
 
 /* ================= CUSTOMERS (747:17386) ================= */
+const PH = ["0912 418 2075", "0935 662 1048", "0901 274 5583", "0919 830 4612", "0938 157 2290", "0912 903 6741", "0921 546 3308", "0917 289 0154", "0930 761 4425", "0914 382 7716", "0936 105 9832", "0912 776 3054", "0939 248 6117", "0902 615 8840", "0918 054 2293"];
+const DAYS = [0, 5, 1, 12, 8, 21, 3, 30, 45, 9, 60, 2, 17, 75, 6];
 const CUST = [
   ["امیرحسین باقری", "معمولی", 1], ["علی طاهری", "وی‌آی‌پی", 0, 1], ["مهدی بابایی", "جدید", 1], ["محمدجواد کریمی", "سی‌آی‌پی", 0], ["امیرحسین باقری", "معمولی", 1],
-  ["علی طاهری", "وی‌آی‌پی", 0, 1], ["مهدی بابایی", "جدید", 1], ["محمدجواد کریمی", "سی‌آی‌پی", 0], ["امیرحسین باقری", "معمولی", 1],
-].map(([name, level, active, red], i) => ({ id: i, name, level, active: !!active, red: !!red, phone: "0912 345 6789", days: 5, sel: i < 3 }));
-let sortK = "", sortD = 1, fLvl = "", fSt = "", curCust = CUST[2];
-const SORT = I("sort", 16);
+  ["علی طاهری", "وی‌آی‌پی", 0, 1], ["مهدی بابایی", "جدید", 1], ["محمدجواد کریمی", "سی‌آی‌پی", 0], ["امیرحسین باقری", "معمولی", 1], ["سارا محمدی", "وی‌آی‌پی", 1], ["نرگس رحیمی", "جدید", 0],
+  ["رضا قاسمی", "معمولی", 1], ["زهرا احمدی", "سی‌آی‌پی", 1], ["حسین نوری", "معمولی", 0, 1], ["مریم صادقی", "جدید", 1],
+].map(([name, level, active, red], i) => ({ id: i, name, level, active: !!active, red: !!red, phone: PH[i], days: DAYS[i], sel: false }));
+let sortK = "", sortD = 1, fLvl = "", fSt = "", fDay = "", curCust = CUST[2];
+const SORT = '<svg class="srt" width="16" height="16" viewBox="0 0 16 16" fill="#7F7F81"><path class="su" d="M7.32 4.13 4.85 1.65a.5.5 0 0 0-.71 0L1.65 4.13a.5.5 0 0 0 .7.7L3.99 3.2V14a.5.5 0 0 0 1 0V3.2l1.62 1.63a.5.5 0 0 0 .71 0 .5.5 0 0 0 0-.7Z"/><path class="sd" d="M14.35 11.17a.5.5 0 0 0-.7 0l-1.64 1.63V2a.5.5 0 0 0-1 0v10.8l-1.62-1.63a.5.5 0 0 0-.71.7l2.47 2.48a.5.5 0 0 0 .71 0l2.48-2.48a.5.5 0 0 0 0-.7Z"/></svg>';
 // level colours from Figma 747:17385 (purple → case-study blue)
 const LVL_C = { "معمولی": "var(--p)", "وی‌آی‌پی": "#D92D20", "جدید": "#278E49", "سی‌آی‌پی": "#FC7A17" };
 const LDOT = '<svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="6" fill="currentColor" fill-opacity=".2"/><circle cx="6" cy="6" r="5" fill="currentColor" fill-opacity=".5"/><circle cx="6" cy="6" r="4" fill="currentColor"/></svg>';
@@ -1097,49 +1173,125 @@ const sl = (k, t, st, c = "") => `<span class="A sl ${c} ${sortK === k ? "on" + 
 const TIPS = [["view", "مشاهده", "eye16"], ["edit", "ویرایش", "edit16"], ["notify", "ارسال اعلان", "bell16"], ["credit", "تغییر اعتبار", "wallet16"], ["del", "حذف", "trash16"]];
 function renderCustomers() {
   const q = toEn($("#cq").value.trim()), qd = q.replace(/\D/g, "");
-  let rows = CUST.filter(c => (!q || c.name.includes(q) || qd && c.phone.replace(/\s/g, "").includes(qd)) && (!fLvl || fLvl === "همه" || c.level === fLvl) && (!fSt || fSt === "همه" || (fSt === "فعال") === c.active));
-  if (sortK) rows = [...rows].sort((a, b) => String(a[sortK]).localeCompare(String(b[sortK]), "fa") * sortD);
+  let rows = CUST.filter(c => (!q || c.name.includes(q) || qd && c.phone.replace(/\s/g, "").includes(qd)) && dayOK(c) && (!fLvl || fLvl === "همه" || c.level === fLvl) && (!fSt || fSt === "همه" || (fSt === "فعال") === c.active));
+  if (sortK) rows = [...rows].sort((a, b) => (sortK === "days" ? a.days - b.days : String(a[sortK]).localeCompare(String(b[sortK]), "fa")) * sortD);
   const all = rows.length && rows.every(r => r.sel);
   $("#cth").innerHTML = `<span class="A cb ${all ? "on" : ""}" data-all style="right:12.5px">${TICK}</span>` +
-    sl("name", "نام و نام‌خانوادگی", "right:34px") + sl("level", "سطح مشتری", "right:240.5px;width:160px", "c") + sl("phone", "شماره موبایل", "right:400.5px;width:160px", "c") +
-    sl("days", "آخرین خرید", "right:560.5px;width:160px", "c") + '<span class="A c" style="left:94.5px;width:204px">عملیات</span>';
+    sl("name", "نام و نام‌خانوادگی", "right:34px") + sl("level", "سطح مشتری", "right:21.6%;width:14.35%;padding-right:16px") + sl("phone", "شماره موبایل", "right:36%;width:14.35%;padding-right:16px") +
+    sl("days", "آخرین خرید", "right:50.35%;width:14.35%;padding-right:16px") + '<span class="A c" style="right:64.7%;left:0">عملیات</span>';
+  { const n = CUST.filter(c => c.sel).length, ob = $$('[data-dd="ops"] .menu button'); ob[1].textContent = n ? "ارسال اعلان به انتخاب‌شده‌ها" : "ارسال اعلان"; ob[2].textContent = n ? "حذف انتخاب‌شده‌ها" : "حذف"; ob[1].disabled = ob[2].disabled = !n; }
+  $("#ccount").innerHTML = anyF() || q ? `<b>${rows.length}</b> مشتری از <b>${CUST.length}</b> مشتری پیدا شد` : `نمایش <b>۱ تا ${CUST.length}</b> از <b>۲۸۷</b> مشتری`;
   $("#ctbl").innerHTML = rows.map(c => `<div class="row" data-id="${c.id}"><i class="A st ${c.active ? "ok" : ""}"></i>
     <span class="A cb ${c.sel ? "on" : ""}" data-sel style="right:12.5px">${TICK}</span>
     <span class="A nmb" style="right:43px"><img class="av ${c.red ? "r" : ""}" src="img/avatar.png" alt="">${c.name}</span>
-    <i class="A dv" style="right:240.5px"></i><i class="A dv" style="right:400.5px"></i><i class="A dv" style="right:560.5px"></i><i class="A dv" style="right:720.5px"></i>
-    <span class="A c lvl" style="right:240.5px;width:160px;color:${LVL_C[c.level] || "var(--p)"}">${LDOT}${c.level}</span>
-    <span class="A c" style="right:400.5px;width:160px;direction:ltr">${c.phone}</span>
-    <span class="A c" style="right:560.5px;width:160px">${c.days} روز پیش</span>
-    <span class="A ops" style="left:94.5px">${TIPS.map(([a, t, ic]) => `<button class="ib ${a === "del" ? "del" : ""}" data-a="${a}" aria-label="${t}">${I(ic, 16)}<span class="tip">${t}</span></button>`).join("")}</span></div>`).join("") || '<p class="empty">مشتری‌ای با این مشخصات پیدا نشد.</p>';
+    <i class="A dv" style="right:21.6%"></i><i class="A dv" style="right:36%"></i><i class="A dv" style="right:50.35%"></i><i class="A dv" style="right:64.7%"></i>
+    <span class="A lvl" style="right:21.6%;width:14.35%;padding-right:16px;color:${LVL_C[c.level] || "var(--p)"}">${c.level}</span>
+    <span class="A" style="right:36%;width:14.35%;padding-right:16px"><bdi dir="ltr">${c.phone}</bdi></span>
+    <span class="A" style="right:50.35%;width:14.35%;padding-right:16px">${c.days === 0 ? "امروز" : c.days === 1 ? "دیروز" : c.days + " روز پیش"}</span>
+    <span class="A ops" style="right:64.7%;left:0;justify-content:center">${TIPS.map(([a, t, ic]) => `<button class="ib ${a === "del" ? "del" : ""}" data-a="${a}" aria-label="${t}">${I(ic, 16)}<span class="tip">${t}</span></button>`).join("")}</span></div>`).join("") || '<p class="empty">مشتری‌ای با این مشخصات پیدا نشد.</p>';
 }
 $("#cq").addEventListener("input", renderCustomers);
 $("#cth").addEventListener("click", e => {
-  const s = e.target.closest("[data-sort]"); if (s) { sortD = sortK === s.dataset.sort ? -sortD : 1; sortK = s.dataset.sort; return renderCustomers(); }
+  const s = e.target.closest("[data-sort]"); if (s) { const k = s.dataset.sort; if (sortK !== k) { sortK = k; sortD = 1; } else if (sortD === 1) sortD = -1; else { sortK = ""; sortD = 1; } return renderCustomers(); }
   if (e.target.closest("[data-all]")) { const on = !e.target.closest("[data-all]").classList.contains("on"); CUST.forEach(c => c.sel = on); renderCustomers(); }
 });
 $("#ctbl").addEventListener("click", e => {
   const row = e.target.closest(".row[data-id]"); if (!row) return;
   const c = CUST.find(x => x.id === +row.dataset.id);
   if (e.target.closest("[data-sel]")) { c.sel = !c.sel; return renderCustomers(); }
-  const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
+  const a = e.target.closest("[data-a]")?.dataset.a;
   curCust = c;
+  if (!a) { if (e.target.closest(".ops")) return; if (selMC) { c.sel = !c.sel; return renderCustomers(); } return go("customer"); }
   if (a === "view") go("customer");
   else if (a === "edit") openEdit();
   else if (a === "credit") openCredit();
-  else if (a === "del") openModal("del");
+  else if (a === "del") { bulkDel = false; $("#delQ").textContent = "آیا از حذف این مشتری اطمینان دارید؟"; openModal("del"); }
   else toast();
 });
-function openEdit() { $("#eNick").value = ""; setDD($('[data-dd="elvl"]'), curCust.level); openModal("edit"); }
+let selMC = false, bulkDel = false;
+function setSelC(on) { selMC = on; if (!on) CUST.forEach(c => c.sel = false); $("#p-customers").classList.toggle("selm", on); $('[data-dd="ops"] .menu button').textContent = on ? "لغو انتخاب" : "انتخاب مشتری‌ها"; renderCustomers(); }
+$('[data-dd="ops"]').onpick = v => {
+  if (v === "انتخاب مشتری‌ها") return setSelC(!selMC);
+  const n = CUST.filter(c => c.sel).length;
+  if (!selMC || !n) { setSelC(true); return toast("اول مشتری‌ها را انتخاب کنید."); }
+  if (v.startsWith("حذف")) { bulkDel = true; $("#delQ").textContent = n > 1 ? "آیا از حذف " + n + " مشتری اطمینان دارید؟" : "آیا از حذف این مشتری اطمینان دارید؟"; return openModal("del"); }
+  toast("اعلان برای " + n + " مشتری ارسال شد"); setSelC(false);
+};
+function editState() { $("#eOk").disabled = !$("#eNick").value.trim() && $('[data-dd="elvl"]').value === curCust.level; }
+$("#eNick").addEventListener("input", editState);
+$('[data-dd="elvl"]').onpick = v => { setDD($('[data-dd="elvl"]'), v); editState(); };
+function openEdit() { $("#eNick").value = ""; setDD($('[data-dd="elvl"]'), curCust.level); editState(); openModal("edit"); }
 $("#eOk").onclick = () => { const v = $('[data-dd="elvl"]').value; if (v) curCust.level = v; closeModal(); renderCustomers(); toast("اطلاعات مشتری ویرایش شد"); };
 $("#dOk").onclick = () => {
+  if (bulkDel) { bulkDel = false; closeModal(); const ids = CUST.filter(c => c.sel).map(c => c.id); ids.forEach(id => $(`#ctbl .row[data-id="${id}"]`)?.classList.add("gone")); setTimeout(() => { for (let i = CUST.length - 1; i >= 0; i--) if (CUST[i].sel) CUST.splice(i, 1); setSelC(false); toast(ids.length + " مشتری حذف شد"); }, 320); return; }
   closeModal(); const row = $(`#ctbl .row[data-id="${curCust.id}"]`);
   const kill = () => { CUST.splice(CUST.indexOf(curCust), 1); renderCustomers(); toast("مشتری حذف شد"); };
   if (row && cur === "customers") { row.classList.add("gone"); setTimeout(kill, 320); } else { kill(); go("customers"); }
 };
-function filter(on) { $("#fpan").classList.toggle("on", on); $("#fbtn").classList.toggle("on", on); }
+function filter(on) { if (on) syncF(); $("#p-customers").classList.toggle("fopen", on); $("#fpan").classList.toggle("on", on); $("#fbtn").classList.toggle("on", on); }
 $("#fbtn").onclick = e => { e.stopPropagation(); filter(!$("#fpan").classList.contains("on")); };
-$("#fApply").onclick = () => { fLvl = $('[data-dd="lvl"]').value; fSt = $('[data-dd="st"]').value; renderCustomers(); filter(false); toast("فیلتر اعمال شد"); };
-$("#fCancel").onclick = () => { fLvl = fSt = ""; setDD($('[data-dd="lvl"]'), ""); setDD($('[data-dd="st"]'), ""); renderCustomers(); filter(false); };
+document.addEventListener("click", e => { if (!e.target.closest("#cal,.dfl")) closeCal(); if ($("#fpan").classList.contains("on") && !e.target.closest("#fpan,#fbtn")) filter(false); });
+const FDD = { lvl: "lvl", st: "st", day: "day" };
+/* Jalali helpers: the prototype's "today" is 1403/12/06 */
+const JM = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+const leapJ = y => [1, 5, 9, 13, 17, 22, 26, 30].includes(y % 33);
+const mLen = (y, m) => m <= 6 ? 31 : m <= 11 ? 30 : leapJ(y) ? 30 : 29;
+const jNum = (y, m, d) => { let n = d; for (let yy = 1390; yy < y; yy++) n += leapJ(yy) ? 366 : 365; for (let mm = 1; mm < m; mm++) n += mLen(y, mm); return n; };
+const jOf = n => { let y = 1390; while (n > (leapJ(y) ? 366 : 365)) { n -= leapJ(y) ? 366 : 365; y++; } let m = 1; while (n > mLen(y, m)) { n -= mLen(y, m); m++; } return [y, m, n]; };
+const TODAY = jNum(1403, 12, 6);
+const jTxt = n => jOf(n).map((v, i) => i ? String(v).padStart(2, "0") : v).join("/");
+const DAYF = { "امروز": 0, "۷ روز اخیر": 7, "۳۰ روز اخیر": 30, "۹۰ روز اخیر": 90 };
+function dayOK(c) {
+  if (!fDay) return true;
+  if (fDay.startsWith("r:")) { const [a, b] = fDay.slice(2).split("-").map(Number), n = TODAY - c.days; return n >= a && n <= b; }
+  return c.days <= DAYF[fDay];
+}
+let custA = 0, custB = 0, calFor = "a", calY = 1403, calM = 12;
+function showCust(on) { $("#fpan").classList.toggle("cust", on); if (!on) { custA = custB = 0; closeCal(); } paintDF(); }
+function paintDF() { [["#dFrom", custA, "از تاریخ"], ["#dTo", custB, "تا تاریخ"]].forEach(([id, n, ph]) => { $(id + " span").textContent = n ? jTxt(n) : ph; $(id).classList.toggle("v", !!n); }); }
+function setDay(v) { const d = $('[data-dd="day"]'), r = v && v.startsWith("r:"); setDD(d, r ? "بازه‌ی دلخواه" : v); if (r) { [custA, custB] = v.slice(2).split("-").map(Number); showCust(true); } else showCust(false); }
+const dayPend = () => { const v = $('[data-dd="day"]').value; return v === "بازه‌ی دلخواه" ? (custA && custB ? "r:" + custA + "-" + custB : "r:?") : nv(v); };
+function closeCal() { $("#cal").classList.remove("on"); $$(".dfl").forEach(x => x.classList.remove("on")); }
+function renderCal() {
+  const first = jNum(calY, calM, 1), wd = (first - TODAY + 2 + 7000) % 7, len = mLen(calY, calM);
+  const lo = calFor === "b" && custA ? custA : 0, hi = calFor === "a" && custB ? custB : TODAY;
+  let g = ["ش", "ی", "د", "س", "چ", "پ", "ج"].map(x => "<i>" + x + "</i>").join("") + "<span></span>".repeat(wd);
+  for (let d = 1; d <= len; d++) {
+    const n = first + d - 1, cls = [n === custA ? "a" : "", n === custB ? "b" : "", custA && custB && n > custA && n < custB ? "in" : "", n === TODAY ? "td" : ""].join(" ");
+    g += '<button type="button" data-n="' + n + '" class="' + cls + '" ' + (n > hi || n < lo ? "disabled" : "") + ">" + d + "</button>";
+  }
+  const nextOff = first + len > TODAY;
+  const arr = p => '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#535354" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + p + '"/></svg>';
+  $("#cal").innerHTML = '<div class="ch"><button type="button" data-mv="-1" aria-label="ماه قبل">' + arr("M6.5 4l4 4-4 4") + "</button><b>" + JM[calM - 1] + " " + calY + '</b><button type="button" data-mv="1" aria-label="ماه بعد" ' + (nextOff ? "disabled" : "") + ">" + arr("M9.5 4 5.5 8l4 4") + '</button></div><p class="hint">' + (calFor === "a" ? "تاریخ شروع" : "تاریخ پایان") + '</p><div class="gd">' + g + "</div>";
+}
+$$(".dfl").forEach(btn => btn.onclick = e => {
+  e.stopPropagation(); closeDDs();
+  const f = btn.dataset.f, open = $("#cal").classList.contains("on") && calFor === f;
+  closeCal(); if (open) return;
+  calFor = f; [calY, calM] = jOf((f === "a" ? custA : custB) || custA || custB || TODAY);
+  $("#cal").style.right = btn.style.right; renderCal(); $("#cal").classList.add("on"); btn.classList.add("on");
+});
+$("#cal").addEventListener("click", e => {
+  e.stopPropagation();
+  const mv = e.target.closest("[data-mv]"); if (mv && !mv.disabled) { calM += +mv.dataset.mv; if (calM < 1) { calM = 12; calY--; } if (calM > 12) { calM = 1; calY++; } return renderCal(); }
+  const b = e.target.closest("[data-n]"); if (!b || b.disabled) return;
+  if (calFor === "a") custA = +b.dataset.n; else custB = +b.dataset.n;
+  renderCal(); setTimeout(() => { const f = calFor; closeCal(); paintDF(); fState(); if (f === "a" && !custB) $("#dTo").click(); }, 150);
+});
+const nv = v => v === "همه" ? "" : v || "";
+const applied = () => ({ lvl: fLvl, st: fSt, day: fDay });
+const pendingF = () => ({ lvl: nv($('[data-dd="lvl"]').value), st: nv($('[data-dd="st"]').value), day: dayPend() });
+const anyF = () => !!(fLvl || fSt || fDay);
+function fState() {
+  const a = applied(), p = pendingF();
+  $("#fApply").disabled = p.day === "r:?" || Object.keys(a).every(k => a[k] === p[k]);
+  $("#fCancel").textContent = anyF() ? "حذف فیلترها" : "انصراف";
+}
+function syncF() { const a = applied(); setDD($('[data-dd="lvl"]'), a.lvl); setDD($('[data-dd="st"]'), a.st); setDay(a.day); closeCal(); fState(); }
+Object.keys(FDD).forEach(k => { const d = $(`[data-dd="${k}"]`); d.onpick = v => { if (k === "day") { if (v === "بازه‌ی دلخواه") { setDD(d, v); showCust(true); fState(); return $("#dFrom").click(); } setDay(nv(v)); } else setDD(d, v); fState(); }; });
+function applyF(p, msg) { fLvl = p.lvl; fSt = p.st; fDay = p.day; $("#fbtn").classList.toggle("act", anyF()); renderCustomers(); filter(false); toast(msg); }
+$("#fApply").onclick = () => applyF(pendingF(), "فیلتر اعمال شد");
+$("#fCancel").onclick = () => { if (anyF()) { applyF({ lvl: "", st: "", day: "" }, "فیلترها حذف شدند"); syncF(); } else { syncF(); filter(false); } };
 ENTER.customers = renderCustomers;
 
 /* ================= USER BOX (750:109321 / 747:21923) ================= */
@@ -1178,8 +1330,9 @@ document.addEventListener("click", e => {
   const p = e.target.closest("[data-p]"); if (!p) return;
   if (p.dataset.p === "edit") openEdit();
   if (p.dataset.p === "call") openModal("call");
-  if (p.dataset.p === "msg") { $("#mTxt").value = ""; openModal("msg"); }
+  if (p.dataset.p === "msg") { $("#mTxt").value = ""; $("#mOk").disabled = true; openModal("msg"); }
 });
+$("#mTxt").addEventListener("input", () => $("#mOk").disabled = !$("#mTxt").value.trim());
 $("#mOk").onclick = () => { if (!$("#mTxt").value.trim()) return $("#mTxt").focus(); closeModal(); toast("پیام برای مشتری ارسال شد"); };
 
 /* ================= CUSTOMER DETAILS (747:20379 / history 747:21190) ================= */
@@ -1250,23 +1403,24 @@ function renderWallet() {
       ${iconBox(228.5)}
     </div>
     <div class="A" style="left:27px;top:360px;width:264px;height:421px" data-seg>
-      <button class="A seg ${dir === "up" ? "on" : ""}" data-v="up" style="left:141px;top:0;width:123px">افزایش اعتبار</button>
-      <button class="A seg ${dir === "down" ? "on" : ""}" data-v="down" style="left:2px;top:0;width:123px">کاهش اعتبار</button>
+      <button class="A seg ${dir === "up" ? "on" : ""}" data-v="up" style="left:141px;top:0;width:123px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>افزایش اعتبار</button>
+      <button class="A seg ${dir === "down" ? "on" : ""}" data-v="down" style="left:2px;top:0;width:123px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>کاهش اعتبار</button>
       <label class="A flab" style="top:68px">میزان مبلغ</label>
       <input class="A inp" id="wAmt" inputmode="numeric" placeholder="مبلغ (تومان)" style="left:0;top:99px;width:264px;height:40px">
       <label class="A flab" style="top:169px">توضیح علت تغییر</label>
       <textarea class="A inp" id="wWhy" placeholder="بنویسید ..." style="left:0;top:200px;width:264px;height:69px"></textarea>
-      <button class="A wbtn" id="wOk" style="left:0;top:379px;width:264px;height:42px">تغییر اعتبار</button>
+      <button class="A wbtn" id="wOk" style="left:0;top:379px;width:264px;height:42px" disabled>تغییر اعتبار</button>
     </div>`;
 }
 $("#wq").addEventListener("input", renderTx);
 document.addEventListener("click", e => { const b = e.target.closest("[data-seg] .seg,#cSeg .seg"); if (!b) return; $$(".seg", b.parentNode).forEach(x => x.classList.toggle("on", x === b)); dir = b.dataset.v; });
-document.addEventListener("input", e => { if (e.target.matches("#wAmt,#cAmt")) { const v = toEn(e.target.value).replace(/\D/g, ""); e.target.value = v ? money(v) : ""; e.target.classList.remove("err"); } });
+document.addEventListener("input", e => { if (e.target.matches("#wAmt,#cAmt")) { const v = toEn(e.target.value).replace(/\D/g, ""); e.target.value = v ? money(v) : ""; e.target.classList.remove("err"); creditState(); } });
+function creditState() { [["#cAmt", "#cOk"], ["#wAmt", "#wOk"]].forEach(([i, b]) => { if ($(b)) $(b).disabled = !+toEn($(i)?.value || "").replace(/\D/g, ""); }); }
 let pending = null;
 function askCredit(amtEl, whyEl) {
   const v = +toEn(amtEl.value).replace(/\D/g, "");
   if (!v) { amtEl.classList.add("err"); amtEl.focus(); return toast("مبلغ را وارد کنید."); }
-  pending = { v, d: dir, reset: () => { amtEl.value = ""; whyEl.value = ""; } }; openModal("confirm");
+  pending = { v, d: dir, reset: () => { amtEl.value = ""; whyEl.value = ""; creditState(); } }; openModal("confirm");
 }
 document.addEventListener("click", e => { if (e.target.closest("#wOk")) askCredit($("#wAmt"), $("#wWhy")); });
 $("#cOk").onclick = () => askCredit($("#cAmt"), $("#cWhy"));
@@ -1277,7 +1431,7 @@ $("#qOk").onclick = () => {
   if ($("#bal")) $("#bal").textContent = money(balance);
   renderTx(); openModal("done");
 };
-function openCredit() { dir = "up"; $$("#cSeg .seg").forEach(b => b.classList.toggle("on", b.dataset.v === "up")); $("#cAmt").value = ""; $("#cWhy").value = ""; openModal("credit"); }
+function openCredit() { dir = "up"; $$("#cSeg .seg").forEach(b => b.classList.toggle("on", b.dataset.v === "up")); $("#cAmt").value = ""; $("#cWhy").value = ""; creditState(); openModal("credit"); }
 ENTER.wallet = () => { dir = "up"; $("#wq").value = ""; renderWallet(); renderTx(); };
 
 /* ================= CHAT (747:13262 / 747:13313) =================
