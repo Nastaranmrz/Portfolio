@@ -279,6 +279,9 @@ img{display:block;flex:none}
 .cb img{width:11px;height:8px;opacity:0;transform:scale(.5);transition:.2s var(--ease)}
 .cb.on{background:var(--p);border-color:var(--p)}
 .cb.on img{opacity:1;transform:none}
+.cb.mx{background:var(--p);border-color:var(--p);position:relative}
+.cb.mx img{opacity:0}
+.cb.mx::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#fff}
 .nmb{gap:6px}
 .av{width:30px;height:30px;border-radius:50%;border:2px solid var(--p);object-fit:cover}
 .av.r{border-color:var(--err)}
@@ -343,19 +346,49 @@ img{display:block;flex:none}
 .wbtn{border-radius:8px;background:var(--p);color:var(--s0);font-size:14px;font-weight:700;box-shadow:0 4px 5px rgba(0,0,0,.1);transition:background-color .2s}
 .wbtn:hover{background:#063E75}
 .chart{left:12px;top:365px;width:296px;height:475px}
+.mseg{right:0;left:auto;top:0;width:176px;height:28px;padding:3px;border-radius:7px;background:var(--s1);display:flex;gap:3px}
+.mseg button{flex:1;border-radius:5px;font-size:11px;font-weight:500;color:var(--s6);transition:background-color .2s,color .2s,box-shadow .2s}
+.mseg button.on{background:#fff;color:var(--p);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.csum{right:0;top:44px;display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.csum b{font-size:16px;font-weight:700;color:var(--s9);line-height:1.2}
+.csum span{font-size:10px;color:var(--s6)}
+.cmore{left:0;top:42px;height:24px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--p);transition:background-color .2s}
+.cmore:hover{background:rgba(8,77,144,.07)}
+.plot{left:0;top:84px;width:296px;height:362px}
+.plot .gl{position:absolute;left:24px;right:24px;height:1px;background:#ECEDEF}
+.plot .gl.base{background:#C9CCD1}
+.plot .yl{position:absolute;left:0;width:20px;margin-top:-7px;font-size:9px;line-height:14px;color:var(--s6);text-align:right}
+.plot .cols{position:absolute;left:24px;right:24px;top:0;bottom:0;display:flex}
+.plot .col{position:relative;flex:1;cursor:default}
+.plot .col .bv{position:absolute;left:50%;bottom:0;width:var(--w,6px);margin-left:calc(var(--w,6px) / -2);border-radius:20px 20px 0 0;background:#C8D9EA;box-shadow:inset 0 4px 5px rgba(0,0,0,.12);transition:height .5s var(--ease),background-color .2s}
+.plot .col:hover .bv{background:#9DBAD7}
+.plot .col .z{position:absolute;left:50%;bottom:-1px;width:var(--w,6px);margin-left:calc(var(--w,6px) / -2);height:3px;border-radius:2px;background:#D5D8DC}
+.plot .col .ml{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);font-size:9px;color:var(--s6);white-space:nowrap}
+.plot .col:hover .ml{color:var(--s9)}
+.plot.lg .yl{font-size:11px;width:28px}.plot.lg .gl,.plot.lg .cols{left:36px;right:36px}.plot.lg .col .ml{font-size:11px}
+.mpop .seg2{position:absolute;top:76px;height:34px;padding:3px;border-radius:8px;background:var(--s1);display:flex;gap:3px}
+.mpop .seg2 button{padding:0 14px;border-radius:6px;font-size:12px;font-weight:500;color:var(--s6);transition:background-color .2s,color .2s}
+.mpop .seg2 button.on{background:#fff;color:var(--p);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.mpop .csum{right:40px;top:128px}.mpop .csum b{font-size:22px}.mpop .csum span{font-size:12px}
+.mstats{left:40px;right:40px;top:520px;height:64px;display:flex;gap:12px}
+.mstats div{flex:1;border:1px solid var(--h4);border-radius:10px;padding:9px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.mstats span{font-size:11px;color:var(--s6)}
+.mstats b{font-size:15px;font-weight:700;color:var(--s9)}
+.ctip{position:absolute;z-index:6;pointer-events:none;background:#1F2329;color:#fff;border-radius:8px;padding:6px 10px;font-size:11px;line-height:1.7;white-space:nowrap;opacity:0;transform:translate(-50%,-4px);transition:opacity .15s,transform .15s}
+.ctip.on{opacity:1;transform:translate(-50%,0)}
+.ctip b{display:block;font-size:12px;font-weight:600}
 .chd{left:0;top:0;width:296px;height:28px;background:var(--s1);border:1px solid var(--h4);border-radius:4px}
 .chd .t{position:absolute;right:8px;top:0;font-size:12px;color:var(--s9);line-height:28px}
-.rng{position:absolute;left:7px;top:0;height:28px;display:flex;align-items:center;gap:4px;direction:ltr;font-size:10px;color:var(--s8);cursor:pointer}
-.rng b{font-weight:600}
+.rng{position:absolute;left:0;top:0;height:28px;padding:0 8px;border:1px solid var(--h4);border-radius:7px;display:flex;align-items:center;gap:5px;font-size:11px;color:var(--s8);cursor:pointer;transition:border-color .2s}
+.rng:hover,.rng.open{border-color:#C9CCD1}
+.rng b{font-weight:500}
 .rng span{display:flex;align-items:center;gap:3px}
-.rng .menu{position:absolute;left:0;top:30px;width:120px;background:#fff;border-radius:8px;padding:4px;box-shadow:0 0 10px rgba(0,0,0,.15);direction:rtl;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.2s var(--ease);z-index:5}
+.rng .menu{position:absolute;left:0;top:32px;width:120px;background:#fff;border-radius:8px;padding:4px;box-shadow:0 0 10px rgba(0,0,0,.15);direction:rtl;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.2s var(--ease);z-index:5}
 .rng.open .menu{opacity:1;visibility:visible;transform:none}
 .rng .menu button{display:block;width:100%;text-align:right;padding:3px 8px;border-radius:4px;font-size:11px}
 .rng .menu button:hover{background:var(--s1)}
-.ylab{left:0;top:75px;display:flex;flex-direction:column;gap:9px;font-size:6px;color:var(--s7);line-height:1.8;direction:ltr}
 .bar{position:absolute;width:8px;border-radius:20px;background:#C8D9EA;box-shadow:inset 0 4px 5px rgba(0,0,0,.12);transition:top .6s var(--ease),height .6s var(--ease),background-color .2s}
 .bar:hover{background:#9DBAD7}
-.mlab{position:absolute;top:470px;font-size:4px;color:var(--s7);line-height:1.8;transform:translateX(-50%);white-space:nowrap}
 
 /* wallet form */
 .seg{height:40px;border-radius:6px;padding:8px 30px;font-size:12px;color:var(--s8);border:1px solid var(--lil);white-space:nowrap;transition:background-color .2s}
@@ -905,6 +938,15 @@ mark.hl.cur{background:#FFB020}
   <button class="pbtn sc" data-x style="left:49px;top:247px;width:160px">انصراف</button>
   <button class="pbtn dg" id="cdelOk" style="left:225px;top:247px;width:160px">حذف</button>
 </div></div>
+<div class="ov" id="m-chart"><div class="scrim" data-x></div><div class="pop mpop" style="left:290px;width:860px;height:612px">
+  <button class="x" data-x aria-label="بستن"><img src="img/ui/close24.svg" width="24" height="24" alt=""></button>
+  <h3>نمودار فعالیت‌های مشتری</h3>
+  <div class="seg2" id="mMet" style="right:40px"><button data-m="orders">تعداد سفارش</button><button data-m="amount">مبلغ خرید</button></div>
+  <div class="seg2" id="mRng" style="left:40px"><button data-r="3 ماه اخیر">۳ ماه</button><button data-r="6 ماه اخیر">۶ ماه</button><button data-r="1 سال اخیر">۱ سال</button></div>
+  <div class="A csum" id="csumL"></div>
+  <div class="A plot lg" id="plotL" style="left:40px;right:40px;top:180px;height:300px;width:auto"></div>
+  <div class="A mstats" id="mStats"></div>
+</div></div>
 <div class="ov" id="m-credit"><div class="scrim" data-x></div><div class="pop" style="height:531px">
   <button class="x" data-x aria-label="بستن"><img src="img/ui/close24.svg" width="24" height="24" alt=""></button>
   <h3>تغییر اعتبار</h3>
@@ -1295,9 +1337,40 @@ $("#fCancel").onclick = () => { if (anyF()) { applyF({ lvl: "", st: "", day: "" 
 ENTER.customers = renderCustomers;
 
 /* ================= USER BOX (750:109321 / 747:21923) ================= */
-const BARS = [[0, 0, 378], [24, 140, 238], [48, 103, 275], [72, 198, 180], [96, 114, 264], [120, 64, 314], [144, 198, 180], [168, 140, 238], [192, 81, 297], [216, 115, 263], [240, 228, 150], [264, 185, 193]];
 const MONTHS = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
-const RANGES = { "1 سال اخیر": 1, "6 ماه اخیر": .72, "3 ماه اخیر": .48 };
+// monthly activity, Farvardin…Esfand 1403. Some months have no activity at all.
+const ACT = { orders: [[1, 0], [0, 0], [1, 1], [1, 0], [0, 0], [0, 0], [1, 0], [0, 0], [1, 1], [0, 0], [1, 0], [2, 0]], amount: [1.2, 0, 3.5, 0.8, 0, 0, 2.1, 0, 4.6, 0, 1.5, 6.3] };
+const RANGES = { "1 سال اخیر": 12, "6 ماه اخیر": 6, "3 ماه اخیر": 3 };
+let chMetric = "orders", chRange = "1 سال اخیر";
+const faN = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]).replace(".", "٫");
+function niceStep(max, ticks) { const raw = max / ticks, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
+function drawChart(plot, sum, metric, range, big) {
+  const n = RANGES[range], from = 12 - n, idx = Array.from({ length: n }, (_, k) => from + k);
+  const val = i => metric === "orders" ? ACT.orders[i][0] + ACT.orders[i][1] : ACT.amount[i];
+  const vals = idx.map(val), max = Math.max(...vals, 1);
+  const step = metric === "orders" ? Math.max(1, Math.ceil(max / 4)) : niceStep(max, 4), top = Math.ceil(max / step) * step, ticks = Math.round(top / step);
+  const H = plot.offsetHeight || (big ? 300 : 322), w = big ? 14 : 6;
+  const total = vals.reduce((a, b) => a + b, 0), active = vals.filter(v => v > 0).length;
+  sum.innerHTML = metric === "orders"
+    ? `<b>${faN(total)}</b><span>سفارش · ${faN(active)} ماه فعال از ${faN(n)} ماه</span>`
+    : `<b>${faN(+total.toFixed(1))}</b><span>میلیون تومان خرید در ${faN(n)} ماه اخیر</span>`;
+  let g = "";
+  for (let t = 0; t <= ticks; t++) { const y = H - (t / ticks) * H, v = +(t * step).toFixed(1); g += `<i class="gl ${t ? "" : "base"}" style="top:${y}px"></i><span class="yl" style="top:${y}px">${faN(v)}</span>`; }
+  const cols = idx.map((i, k) => { const v = vals[k], h = v / top * H; return `<div class="col" data-i="${i}" style="--w:${w}px">${v ? `<i class="bv" style="height:${h}px"></i>` : '<i class="z"></i>'}${big || n < 12 || k % 2 === 0 ? `<span class="ml">${MONTHS[i]}</span>` : ""}</div>`; }).join("");
+  plot.dataset.m = metric;
+  plot.innerHTML = g + `<div class="cols">${cols}</div><div class="ctip"></div>`;
+  return idx;
+}
+function renderChart() { drawChart($("#plot"), $("#csum"), chMetric, chRange, false); }
+let mMetric = "orders", mRange = "1 سال اخیر";
+function renderBig() {
+  $$("#mMet button").forEach(b => b.classList.toggle("on", b.dataset.m === mMetric));
+  $$("#mRng button").forEach(b => b.classList.toggle("on", b.dataset.r === mRange));
+  const idx = drawChart($("#plotL"), $("#csumL"), mMetric, mRange, true);
+  const P = idx.reduce((a, i) => a + ACT.orders[i][0], 0), Sv = idx.reduce((a, i) => a + ACT.orders[i][1], 0), A = idx.reduce((a, i) => a + ACT.amount[i], 0);
+  const best = idx.reduce((b, i) => ACT.amount[i] > ACT.amount[b] ? i : b, idx[0]);
+  $("#mStats").innerHTML = `<div><span>کل سفارش‌ها</span><b>${faN(P + Sv)}</b></div><div><span>محصول / خدمت</span><b>${faN(P)} / ${faN(Sv)}</b></div><div><span>مجموع خرید</span><b>${faN(+A.toFixed(1))} میلیون</b></div><div><span>پرخریدترین ماه</span><b>${ACT.amount[best] ? MONTHS[best] : "—"}</b></div>`;
+}
 const prof = (x, y) => `<div class="A prof" style="left:${x}px;top:${y}px"><img class="ring" src="img/ui/profile-ring64.svg" alt=""><img class="ph" src="img/avatar.png" alt=""><img class="sd" src="img/ui/status-dot10.svg" width="10" height="10" alt=""></div>`;
 const iconBox = y => `<div class="A ibox" style="top:${y}px;direction:ltr"><button class="cbtn" data-p="msg" aria-label="پیام">${I("messages16", 16)}</button><button class="cbtn call" data-p="call" aria-label="تماس">${I("call-btn34", 34)}</button><button class="cbtn na" aria-label="اعلان">${I("bell16-outline", 16)}</button><button class="cbtn e" data-p="edit" aria-label="ویرایش">${I("edit16", 16)}</button></div>`;
 function renderUserBox() {
@@ -1307,24 +1380,43 @@ function renderUserBox() {
         <div class="A icol" style="left:195px;width:63px"><span>کل سفارشات</span><b>10 عدد</b></div>
         <div class="A icol" style="left:91px;width:88px"><span>سفارش محصولات</span><b>8 عدد</b></div>
         <div class="A icol" style="left:0;width:75px"><span>سفارش خدمات</span><b>2 عدد</b></div>
-        ${I("info-divider", .5, 32, "position:absolute;left:187px;top:5px")}${I("info-divider", .5, 32, "position:absolute;left:83px;top:5px")}
+        <i class="A" style="left:187px;top:11px;width:1px;height:32px;background:#D5D8DC"></i><i class="A" style="left:83px;top:11px;width:1px;height:32px;background:#D5D8DC"></i>
       </div>
       ${iconBox(223.5)}
       <button class="A wbtn" data-go="wallet" style="left:21px;top:286px;width:255px;height:38px">مدیریت کیف ‌پول</button>
     </div>
     <div class="A chart">
-      <div class="A chd"><span class="t">نمودار فعالیت‌های مشتری</span>
-        <div class="rng" id="rng"><b id="rngV">1 سال اخیر</b><span>${I("arrow-down10", 10)}انتخاب بازه زمانی</span><div class="menu">${Object.keys(RANGES).map(k => `<button data-r="${k}">${k}</button>`).join("")}</div></div></div>
-      ${I("chart-grid", 272, 389, "position:absolute;left:24px;top:77px")}
-      <div class="A ylab">${Array.from({ length: 20 }, (_, i) => `<span>${2000 - i * 100}</span>`).join("")}</div>
-      ${BARS.map(([x, t, h], i) => `<i class="bar" data-i="${i}" title="${MONTHS[i]}" style="left:${24 + x}px;top:${88 + t}px;height:${h}px"></i><span class="mlab" style="left:${28 + x}px">${MONTHS[i]}</span>`).join("")}
+      <div class="rng" id="rng" aria-label="بازه زمانی"><b id="rngV">${chRange}</b>${I("arrow-down10", 10)}<div class="menu">${Object.keys(RANGES).map(k => `<button data-r="${k}">${k}</button>`).join("")}</div></div>
+      <div class="A mseg" id="mseg" role="tablist"><button class="${chMetric === "orders" ? "on" : ""}" data-m="orders">تعداد سفارش</button><button class="${chMetric === "amount" ? "on" : ""}" data-m="amount">مبلغ خرید</button></div>
+      <div class="A csum" id="csum"></div>
+      <button class="A cmore" id="cMoreBtn">جزئیات بیشتر<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="A plot" id="plot"></div>
     </div>`;
 }
 document.addEventListener("click", e => {
   const r = e.target.closest(".rng"); if (!r) return; e.stopPropagation();
   const b = e.target.closest("[data-r]");
-  if (b) { const k = RANGES[b.dataset.r]; $("#rngV").textContent = b.dataset.r; $$(".bar").forEach(el => { const [, t, h] = BARS[+el.dataset.i], nh = Math.round(h * (k === 1 ? 1 : k + (+el.dataset.i % 3) * .12)); el.style.height = nh + "px"; el.style.top = 88 + 378 - nh + "px"; }); r.classList.remove("open"); }
+  if (b) { chRange = b.dataset.r; $("#rngV").textContent = chRange; renderChart(); r.classList.remove("open"); }
   else r.classList.toggle("open");
+});
+document.addEventListener("click", e => {
+  if (e.target.closest("#cMoreBtn")) { mMetric = chMetric; mRange = chRange; openModal("chart"); return requestAnimationFrame(renderBig); }
+  const mm = e.target.closest("#mMet [data-m]"); if (mm) { mMetric = mm.dataset.m; return renderBig(); }
+  const mr = e.target.closest("#mRng [data-r]"); if (mr) { mRange = mr.dataset.r; return renderBig(); }
+});
+document.addEventListener("click", e => { const m = e.target.closest("#mseg [data-m]"); if (!m) return; chMetric = m.dataset.m; $$("#mseg button").forEach(b => b.classList.toggle("on", b === m)); renderChart(); });
+document.addEventListener("mouseover", e => {
+  const c = e.target.closest(".plot .col");
+  $$(".ctip.on").forEach(t => { if (!c || t.parentNode !== c.closest(".plot")) t.classList.remove("on"); });
+  if (!c) return;
+  const plot = c.closest(".plot"), tip = $(".ctip", plot), metric = plot.dataset.m;
+  const i = +c.dataset.i, [p, sv] = ACT.orders[i], a = ACT.amount[i], pl = plot.getBoundingClientRect(), cr = c.getBoundingClientRect(), k = pl.width / plot.offsetWidth;
+  const body = metric === "orders" ? (p + sv ? `${faN(p + sv)} سفارش${p && sv ? ` (${faN(p)} محصول، ${faN(sv)} خدمت)` : sv ? " خدمت" : " محصول"}` : "بدون فعالیت") : (a ? `${faN(a)} میلیون تومان` : "بدون خرید");
+  tip.innerHTML = `<b>${MONTHS[i]} ۱۴۰۳</b>${body}`;
+  const bt = c.firstElementChild.getBoundingClientRect().top;
+  tip.style.left = Math.min(Math.max((cr.left - pl.left + cr.width / 2) / k, 64), plot.offsetWidth - 64) + "px";
+  tip.style.top = Math.max((bt - pl.top) / k - 54, -44) + "px";
+  tip.classList.add("on");
 });
 document.addEventListener("click", e => {
   const p = e.target.closest("[data-p]"); if (!p) return;
@@ -1336,10 +1428,15 @@ $("#mTxt").addEventListener("input", () => $("#mOk").disabled = !$("#mTxt").valu
 $("#mOk").onclick = () => { if (!$("#mTxt").value.trim()) return $("#mTxt").focus(); closeModal(); toast("پیام برای مشتری ارسال شد"); };
 
 /* ================= CUSTOMER DETAILS (747:20379 / history 747:21190) ================= */
+const OI = (t, p, d) => ({ t, p, d });
 const ORD = {
-  cur: { products: ["گوشی موبایل", "هندزفری", "شارژر"], services: ["تعمیر گوشی موبایل", "تعویض قطعات", "درخواست اکانت اسپاتیفای"] },
-  hist: { products: ["گوشی موبایل", "هندزفری", "شارژر", "گوشی موبایل", "هندزفری", "شارژر"], services: ["تعمیر گوشی موبایل", "تعویض قطعات", "گوشی موبایل", "هندزفری", "شارژر"] },
+  cur: { products: [OI("گوشی موبایل", 18500000, "1403/12/05"), OI("هندزفری", 1250000, "1403/12/03"), OI("شارژر", 650000, "1403/12/06")],
+         services: [OI("تعمیر گوشی موبایل", 2400000, "1403/12/04"), OI("تعویض قطعات", 900000, "1403/12/02"), OI("درخواست اکانت اسپاتیفای", 350000, "1403/12/06")] },
+  hist: { products: [OI("گوشی موبایل", 16200000, "1403/09/14"), OI("هندزفری", 1100000, "1403/11/02"), OI("شارژر", 580000, "1403/03/21"), OI("قاب گوشی", 320000, "1403/07/08"), OI("کابل شارژ", 240000, "1403/01/27"), OI("پاوربانک", 1450000, "1403/12/01")],
+          services: [OI("تعمیر گوشی موبایل", 2100000, "1403/03/05"), OI("تعویض قطعات", 850000, "1403/09/18"), OI("نصب گلس", 180000, "1403/04/11"), OI("تعویض باتری", 1300000, "1403/11/25"), OI("درخواست اکانت اسپاتیفای", 350000, "1403/01/09")] },
 };
+let dSort = { k: "", d: 1 };
+const dsl = (k, t, st, c = "") => `<span class="A sl ${c} ${dSort.k === k ? "on" + (dSort.d < 0 ? " desc" : "") : ""}" data-ds="${k}" style="${st}">${t}${SORT}</span>`;
 let dTab = "cur", dKind = "products";
 const tools = (y, ops) => `<button class="A ai sq na" style="left:20px;top:${y}px" aria-label="خروجی">${I("download", 16)}</button><button class="A ai sq na" style="left:72px;top:${y}px" aria-label="فیلتر">${I("filter", 16)}</button>` +
   (ops ? `<div class="A ai dd" data-dd="dops" data-ph="انجام عملیات" data-opts="تایید همه|رد همه" data-na="1" style="left:124px;top:${y}px;width:252px"></div>` : "") +
@@ -1347,38 +1444,40 @@ const tools = (y, ops) => `<button class="A ai sq na" style="left:20px;top:${y}p
 function renderDetail(full) {
   const H = dTab === "hist";
   $$("#dTabs .tab").forEach(b => b.classList.toggle("on", b.dataset.t === dTab));
-  const n = k => `<span class="n">${ORD.cur[k].length}</span>`;
   $("#dChips").innerHTML = H
     ? `<button class="chip ${dKind === "products" ? "on" : ""}" data-k="products" style="right:0">خرید محصولات</button><button class="chip ${dKind === "services" ? "on" : ""}" data-k="services" style="right:147px">سفارش خدمات</button>`
-    : `<button class="chip ${dKind === "products" ? "on" : ""}" data-k="products" style="right:0">محصولات${n("products")}</button><button class="chip ${dKind === "services" ? "on" : ""}" data-k="services" style="right:147px">خدمات${n("services")}</button>`;
+    : `<button class="chip ${dKind === "products" ? "on" : ""}" data-k="products" style="right:0">محصولات</button><button class="chip ${dKind === "services" ? "on" : ""}" data-k="services" style="right:147px">خدمات</button>`;
   if (full) { const q = $("#dq")?.value || ""; $("#dTools").innerHTML = tools(284, !H); $$("#dTools [data-dd]").forEach(initDD); $("#dq").value = q; $("#dq").oninput = () => renderDetail(); }
   const title = dKind === "products" ? "عنوان سفارش" : "عنوان خدمت";
   const th = $("#dth"); th.style.top = (H ? 340 : 348) + "px"; th.classList.toggle("nb", H);
   th.innerHTML = H
-    ? `<span class="A sl" style="right:12px">${title}${SORT}</span><span class="A sl c" style="right:221px;width:174px">تاریخ خرید${I("sort12", 12)}</span><span class="A sl c" style="right:395px;width:174px">قیمت${I("sort12", 12)}</span><span class="A c" style="left:44px;width:116px">عملیات</span>`
-    : `<span class="A cb" style="right:12px">${TICK}</span><span class="A sl" style="right:42px">${title}${SORT}</span><span class="A sl c" style="right:221px;width:174px">قیمت${SORT}</span><span class="A sl c" style="right:395px;width:174px">تاریخ ثبت${SORT}</span><span class="A c" style="left:44px;width:116px">عملیات</span>`;
+    ? dsl("t", title, "right:12px") + dsl("d", "تاریخ خرید", "right:221px;width:174px", "c") + dsl("p", "قیمت", "right:395px;width:174px", "c") + '<span class="A c" style="left:44px;width:116px">عملیات</span>'
+    : `<span class="A cb" style="right:12px">${TICK}</span>` + dsl("t", title, "right:42px") + dsl("p", "قیمت", "right:221px;width:174px", "c") + dsl("d", "تاریخ ثبت", "right:395px;width:174px", "c") + '<span class="A c" style="left:44px;width:116px">عملیات</span>';
   $("#dtbl").style.top = (H ? 398 : 406) + "px";
-  const q = $("#dq").value.trim(), list = ORD[dTab][dKind].map((t, i) => [t, i]).filter(([t]) => !q || t.includes(q));
-  const price = sz => `<span class="pr-g" style="display:flex;align-items:center"><b${H ? ' style="font-weight:500"' : ""}>1.000.000</b><small${H ? ' style="font-size:12px;font-weight:400"' : ""}>تومان</small></span>`;
+  const q = $("#dq").value.trim();
+  let list = ORD[dTab][dKind].map((x, i) => [x, i]).filter(([x]) => !q || x.t.includes(q));
+  if (dSort.k) list.sort(([a], [b]) => (dSort.k === "p" ? a.p - b.p : String(a[dSort.k]).localeCompare(String(b[dSort.k]), "fa")) * dSort.d);
+  const price = v => `<span class="pr-g" style="display:flex;align-items:center"><b${H ? ' style="font-weight:500"' : ""}>${money(v)}</b><small${H ? ' style="font-size:12px;font-weight:400"' : ""}>تومان</small></span>`;
   const dv = '<i class="A dv" style="right:221px"></i><i class="A dv" style="right:395px"></i><i class="A dv" style="right:569px"></i>';
-  $("#dtbl").innerHTML = list.map(([t, i]) => H
-    ? `<div class="row">${dv}<span class="A" style="right:12px">${t}</span><span class="A c" style="right:221px;width:174px">1403/12/05</span><span class="A c" style="right:395px;width:174px">${price()}</span><span class="A c" style="left:44px;width:116px"><button class="ib na" aria-label="مشاهده">${I("eye16", 16)}<span class="tip">مشاهده</span></button></span></div>`
-    : `<div class="row" data-i="${i}"><span class="A cb" data-sel style="right:12px">${TICK}</span><span class="A" style="right:42px">${t}</span>${dv}<span class="A c" style="right:221px;width:174px">${price()}</span><span class="A c" style="right:395px;width:174px">1403/12/05</span>
+  $("#dtbl").innerHTML = list.map(([x, i]) => H
+    ? `<div class="row">${dv}<span class="A" style="right:12px">${x.t}</span><span class="A c" style="right:221px;width:174px">${x.d}</span><span class="A c" style="right:395px;width:174px">${price(x.p)}</span><span class="A c" style="left:44px;width:116px"><button class="ib na" aria-label="مشاهده">${I("eye16", 16)}<span class="tip">مشاهده</span></button></span></div>`
+    : `<div class="row" data-i="${i}"><span class="A cb" data-sel style="right:12px">${TICK}</span><span class="A" style="right:42px">${x.t}</span>${dv}<span class="A c" style="right:221px;width:174px">${price(x.p)}</span><span class="A c" style="right:395px;width:174px">${x.d}</span>
        <span class="A ops" style="left:44px;direction:ltr"><button class="ib del" data-o="no" aria-label="رد">${I("close16", 16)}<span class="tip">رد</span></button><button class="ib" data-o="ok" aria-label="تایید"><img src="img/ui/tick-green.svg" alt="" style="width:13px;height:9.4px;margin:3.3px 1.5px"><span class="tip">تایید</span></button><button class="ib na" aria-label="مشاهده">${I("eye16", 16)}<span class="tip">مشاهده</span></button></span></div>`).join("") || '<p class="empty">موردی پیدا نشد.</p>';
   $("#dPager").style.display = H ? "" : "none";
 }
-$("#dTabs").onclick = e => { const b = e.target.closest("[data-t]"); if (b && b.dataset.t !== dTab) { dTab = b.dataset.t; dKind = "products"; renderDetail(true); } };
-$("#dChips").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { dKind = b.dataset.k; renderDetail(); } };
-$("#dth").onclick = e => { const c = e.target.closest(".cb"); if (c) { const on = c.classList.toggle("on"); $$("#dtbl [data-sel]").forEach(x => x.classList.toggle("on", on)); } };
+$("#dTabs").onclick = e => { const b = e.target.closest("[data-t]"); if (b && b.dataset.t !== dTab) { dTab = b.dataset.t; dKind = "products"; dSort = { k: "", d: 1 }; renderDetail(true); } };
+$("#dChips").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { dKind = b.dataset.k; dSort = { k: "", d: 1 }; renderDetail(); } };
+function dHead() { const c = $("#dth .cb"); if (!c) return; const all = $$("#dtbl [data-sel]"), n = all.filter(x => x.classList.contains("on")).length; c.classList.toggle("on", !!all.length && n === all.length); c.classList.toggle("mx", n > 0 && n < all.length); }
+$("#dth").onclick = e => { const ds = e.target.closest("[data-ds]"); if (ds) { const k = ds.dataset.ds; if (dSort.k !== k) dSort = { k, d: 1 }; else if (dSort.d === 1) dSort.d = -1; else dSort = { k: "", d: 1 }; return renderDetail(); } const c = e.target.closest(".cb"); if (c) { const on = !c.classList.contains("on"); $$("#dtbl [data-sel]").forEach(x => x.classList.toggle("on", on)); dHead(); } };
 $("#dtbl").addEventListener("click", e => {
-  const s = e.target.closest("[data-sel]"); if (s) return s.classList.toggle("on");
+  const s = e.target.closest("[data-sel]"); if (s) { s.classList.toggle("on"); return dHead(); }
   const o = e.target.closest("[data-o]"); if (!o) return;
   const row = o.closest(".row"), i = +row.dataset.i;
   row.classList.add("gone");
   setTimeout(() => { ORD.cur[dKind].splice(i, 1); renderDetail(); toast(o.dataset.o === "ok" ? "سفارش تایید شد" : "سفارش رد شد"); }, 320);
 });
 const setTab = t => { dTab = t; dKind = "products"; renderDetail(true); };
-ENTER.customer = () => { dTab = "cur"; dKind = "products"; $("#dTools").innerHTML = ""; renderUserBox(); renderDetail(true); };
+ENTER.customer = () => { dTab = "cur"; dKind = "products"; dSort = { k: "", d: 1 }; $("#dTools").innerHTML = ""; renderUserBox(); renderChart(); renderDetail(true); };
 
 /* ================= WALLET (747:21822 …) ================= */
 let balance = 1000000, dir = "up";
@@ -1395,10 +1494,10 @@ function renderTx() {
 function renderWallet() {
   $("#wbox").innerHTML = `<div class="A cinfo" style="left:11.5px;top:12px;width:297px;height:306px">
       ${prof(115.5, 26.5)}<div class="A uname" style="top:104px">${curCust.name}</div>
-      <div class="A" style="left:41.5px;top:158.5px;width:233px;height:57px">
-        <div class="A icol" style="left:131px;width:102px"><span style="font-size:14px">موجودی فعلی</span><span class="pr-g" style="display:flex;align-items:center;font-size:12px;font-weight:500;color:var(--s9)"><b id="bal">${money(balance)}</b>تومان</span></div>
-        <div class="A icol" style="left:0;width:81px"><span style="font-size:14px">اعتبار کیف‌پول</span><b>1403/05/10</b></div>
-        ${I("info-divider", .5, 32, "position:absolute;left:106px;top:12px")}
+      <div class="A" style="left:19.5px;top:158.5px;width:258px;height:54px">
+        <div class="A icol" style="left:140px;width:118px"><span>موجودی فعلی</span><b><i id="bal" style="font-style:normal">${money(balance)}</i> تومان</b></div>
+        <div class="A icol" style="left:0;width:118px"><span>اعتبار کیف‌پول</span><b>1403/05/10</b></div>
+        <i class="A" style="left:129px;top:11px;width:1px;height:32px;background:#D5D8DC"></i>
       </div>
       ${iconBox(228.5)}
     </div>
