@@ -46,7 +46,6 @@
     <p class="reveal hero-bio">I’m Nastaran — a UI/UX designer with <strong>two and a half years</strong> of experience designing ERP platforms, dashboards and mobile apps. Currently at <strong>Zaman</strong>, I turn complex workflows into clear, simple interfaces, grounded in research and solid design principles — and I bring my designs to life as live products with code.</p>
     <div class="actions reveal">
       <a href="cv.pdf" class="btn btn-primary" target="_blank" rel="noopener">Download CV</a>
-      <a href="https://nastaranmrz.github.io/ERP" class="btn btn-secondary" target="_blank" rel="noopener">Vibe Coding Live Product <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </div>
 
@@ -61,9 +60,8 @@
 
   <!-- MORE PROJECTS (filled from projects.js) -->
   <section class="wrap" aria-labelledby="more-title" style="padding-top:0">
-    <div class="section-head"><h2 id="more-title" class="reveal">More projects</h2></div>
+    <div class="section-head"><h2 id="more-title" class="reveal">More projects</h2><button type="button" class="more-link reveal" id="moreToggle" aria-expanded="false" aria-controls="more"><span>View all</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <ul class="list" id="more"></ul>
-    <div style="margin-top:28px" class="reveal"><a class="link" href="https://nastaranmrz.github.io/ERP" target="_blank" rel="noopener">See my ERP design live, built with code <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </section>
 
   <!-- ABOUT -->
@@ -104,21 +102,42 @@
   });
 
   const P = window.PROJECTS;
-  document.getElementById("featured").innerHTML = P.filter(p => p.featured).map(p => `
-    <a class="card reveal" href="${projectUrl(p.id)}">
-      <div class="cover"><img src="${img(p.id, "card")}" alt="${esc(p.title)} — cover" loading="lazy"></div>
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.summary)}</p>
-    </a>`).join("");
+  document.getElementById("featured").innerHTML = P.filter(p => p.featured).map(p => {
+    const demo = p.demo || p.live;
+    return `<div class="card-wrap reveal">
+      <a class="card" href="${projectUrl(p.id)}">
+        <div class="cover"><img src="${img(p.id, "card")}" alt="${esc(p.title)} — cover" loading="lazy"></div>
+        <h3>${esc(p.title)}</h3>
+        <p>${md(p.summary)}</p>
+      </a>
+      ${demo ? `<a class="live-pill" href="${esc(demo)}" target="_blank" rel="noopener" aria-label="Open the live prototype of ${esc(p.title)}"><i></i>Live prototype ${ARROW}</a>` : ""}
+    </div>`;
+  }).join("");
 
   document.getElementById("more").innerHTML = P.filter(p => !p.featured).map(p => `
     <li class="reveal"><a class="row" href="${projectUrl(p.id)}">
       <img src="${img(p.id, "card")}" alt="" loading="lazy">
       <span class="small">${esc(p.year)}</span>
       <span class="t">${esc(p.title)}</span>
-      <span class="d">${esc(p.summary)}</span>
+      <span class="d">${md(p.summary)}</span>
       ${ARROW}
     </a></li>`).join("");
+
+  // "More projects": show the first 3 rows; the button reveals the rest
+  const moreList = document.getElementById("more"), moreBtn = document.getElementById("moreToggle"), SHOW = 3;
+  const extra = [...moreList.children].slice(SHOW);
+  const label = moreBtn.querySelector("span");
+  if (!extra.length) moreBtn.remove();
+  else {
+    label.textContent = `View all ${moreList.children.length}`;
+    extra.forEach(li => li.hidden = true);
+    moreBtn.addEventListener("click", () => {
+      const open = moreBtn.getAttribute("aria-expanded") === "true";
+      extra.forEach(li => { li.hidden = open; if (!open) li.classList.add("in"); });
+      moreBtn.setAttribute("aria-expanded", String(!open));
+      label.textContent = open ? `View all ${moreList.children.length}` : "Show less";
+    });
+  }
 
   initPage();
 </script>

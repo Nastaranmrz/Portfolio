@@ -1,6 +1,8 @@
 // Shared helpers: footer, header shadow, reveal animation.
 const ARROW = '<svg aria-hidden="true"><use href="#arrow"/></svg>';
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Text with **bold** parts (role and impact) — escaped first, then bold markers become <strong>
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 const img = (id, kind) => `images/projects/${id}-${kind}.jpg`;
 const projectUrl = id => `project.html?id=${encodeURIComponent(id)}`;
 

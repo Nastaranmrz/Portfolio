@@ -4,7 +4,26 @@
 window.STORIES = window.STORIES || {};
 window.STORIES["linkedin"] = {
   tools: "Figma, ChatGPT",
-  story: [{ type: "custom", title: "LinkedIn", render: "linkedin-cs" }],
+  story: [
+    { title: "Overview",
+      body: [
+        "LinkedIn messaging has small frictions that add up: important messages are hard to find, sent and seen status is unclear, and the chat feels cluttered. **I reviewed the flow and redesigned the message list and the chat screen.**",
+      ] },
+    { title: "My role",
+      body: [
+        "A self-initiated UX review:",
+      ],
+      list: [
+        "**I mapped the user journey** of finding a message and replying to it.",
+        "**I audited the current screens**, listing what works and what does not.",
+        "**I redesigned both screens**, with a reason for every change.",
+      ] },
+    { type: "custom", title: "LinkedIn", render: "linkedin-cs" },
+    { title: "Outcome",
+      body: [
+        "**A cleaner messaging experience**: starred messages pinned at the top, search, sent and seen status, and clearer message bubbles.",
+      ] },
+  ],
 };
 
 (function () {

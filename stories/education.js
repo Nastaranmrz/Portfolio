@@ -9,11 +9,22 @@ window.STORIES["education"] = {
       { value: "Before → After", label: "Login / sign-up and onboarding" },
     ] },
     { title: "Overview",
-      body: ["This application was originally developed to manage user registration for an educational program, but it suffered from a poor and ineffective user interface and experience. I was assigned to redesign the app with the goal of improving both its UI and UX."] },
-    { title: "Goal",
-      body: ["Create a visually appealing and user-friendly design that offers a smooth, pleasant, yet highly functional experience — making interaction both enjoyable and efficient."] },
-    { title: "Approach",
-      body: ["I applied minimal, user-centered design principles to simplify navigation and improve access to key features. These changes improved the overall experience and helped strengthen user trust and satisfaction with the brand."] },
+      body: [
+        "An app that handles registration for an event. The old version was confusing, so people struggled to sign up. **The goal: a sign-up and onboarding flow that is clear, friendly and quick to finish.**",
+      ] },
+    { title: "My role",
+      body: [
+        "I redesigned the app’s UI and UX:",
+      ],
+      list: [
+        "**I reviewed the old screens** and listed what made signing up hard.",
+        "**I simplified the login, sign-up and onboarding flow** with a minimal, user-centred approach.",
+        "**I designed the new UI**, shown below next to the old version.",
+      ] },
+    { title: "Outcome",
+      body: [
+        "**A clearer, friendlier sign-up flow that is easier to follow**, and a more polished look that builds trust in the brand.",
+      ] },
     { type: "custom", title: "Before → After", note: "The original screens next to the redesign. Click a screen to view it full size.", render: "education-before-after" },
   ],
 };

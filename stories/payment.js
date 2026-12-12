@@ -14,6 +14,15 @@ window.STORIES["payment"] = {
       { value: "1 page", label: "Payment page design" },
     ] },
     { type: "custom", title: "About the project", render: "pay-intro" },
+    { title: "My role",
+      body: [
+        "Client project for Dana, an online-course startup:",
+      ],
+      list: [
+        "**I analysed the existing payment page** and listed what had to change.",
+        "**I restructured it into an order summary and a payment section**, starting from a lo-fi wireframe.",
+        "**I designed the final UI and worked with the developers** until it was built correctly.",
+      ] },
     { type: "custom", title: "Client requirements", render: "pay-requirements" },
     { type: "custom", title: "Constraints & challenges", render: "pay-constraints" },
     { type: "steps", title: "Design process", items: [
@@ -59,6 +68,10 @@ window.STORIES["payment"] = {
     { type: "custom", title: "Before vs After", note: "The original payment page and the redesigned version. Click a screen to view it full size.", render: "pay-before-after" },
     { title: "Step 4 — Continuous collaboration with the dev team",
       body: ["Throughout the project there was continuous coordination with the development team so that the proposed features were implemented correctly. Challenges such as technical limitations were solved with creative solutions."] },
+    { title: "Outcome",
+      body: [
+        "**A clearer, simpler checkout**: everything about the order in one place, a stronger “Confirm and pay” button and a more polished, on-brand page, implemented together with the dev team.",
+      ] },
     { type: "custom", title: "Results & learnings", render: "pay-results" },
   ],
 };

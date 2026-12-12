@@ -9,11 +9,26 @@ window.STORIES["subscription-dashboard"] = {
       { value: "1", label: "Screen — manage active subscription" },
     ] },
     { title: "Overview",
-      body: ["This project involved designing a subscription sales dashboard for two user types — students and business owners. The interface was designed in a minimal, user-friendly style so users can scan the page at first glance and easily identify each section."] },
+      body: [
+        "A subscription sales dashboard for two user types: students and business owners. **The goal: users see their subscription status at a glance** and find each section without searching.",
+      ] },
+    { title: "My role",
+      body: [
+
+      ],
+      list: [
+        "**I designed the dashboard UI** in a minimal, easy-to-scan style for both user types.",
+        "**I designed clear active and expired states** for the subscription status card.",
+        "**I rebuilt the status card in code**, shown below.",
+      ] },
     { type: "media", title: "Manage active subscription", note: "The subscription page of the dashboard. Click to view it full size.", items: [
       { img: "images/cs/subscription-dashboard/dashboard.jpg", bg: "none" },
     ] },
     { type: "custom", title: "Subscription status at a glance", note: "Rebuilt here in code from the dashboard’s status card.", render: "subdash-status" },
+    { title: "Outcome",
+      body: [
+        "**A dashboard users can read at first glance**, with an unmistakable status for active and expired subscriptions.",
+      ] },
   ],
 };
 

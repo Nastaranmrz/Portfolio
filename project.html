@@ -50,7 +50,7 @@
 
   document.title = `${p.title} — Nastaran Mirzaei`;
 
-  const paras = arr => (arr || []).map(t => `<p>${esc(t)}</p>`).join("");
+  const paras = arr => (arr || []).map(t => `<p>${md(t)}</p>`).join("");
   let blockNo = 0;
   const block = (title, html) => `
     <div class="cs-block reveal">
@@ -59,7 +59,7 @@
     </div>`;
 
   // Case study built from real page parts (text, steps, lists) + individual design exports
-  const list = items => `<ul>${items.map(li => `<li>${esc(li)}</li>`).join("")}</ul>`;
+  const list = items => `<ul>${items.map(li => `<li>${md(li)}</li>`).join("")}</ul>`;
   const renderStory = b => {
     if (b.type === "stats") return `<div class="cs-stats reveal">${b.items.map(s => `<div><span class="num">${esc(s.value)}</span><span class="small">${esc(s.label)}</span></div>`).join("")}</div>`;
     if (b.type === "steps") return block(b.title,
@@ -104,7 +104,7 @@
           <span class="pill">${esc(p.industry)}</span>
         </div>
         <h1 class="reveal">${esc(p.title)}</h1>
-        <p class="lead reveal">${esc(p.summary)}</p>
+        <p class="lead reveal">${md(p.summary)}</p>
         ${links ? `<div class="cs-cta reveal">${links}</div>` : ""}
       </div>
       <div class="cover cs-cover reveal"><img src="${img(p.id, "card")}" alt="${esc(p.title)} — cover"></div>
@@ -171,7 +171,7 @@
         <div class="next-text">
           <span class="small">Next project</span>
           <h2>${esc(next.title)}</h2>
-          <p class="small">${esc(next.summary)}</p>
+          <p class="small">${md(next.summary)}</p>
           <span class="go">View case study ${ARROW}</span>
         </div>
         <div class="cover"><img src="${img(next.id, "card")}" alt="" loading="lazy"></div>

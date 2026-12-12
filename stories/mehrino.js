@@ -8,8 +8,21 @@ window.STORIES["mehrino"] = {
   tools: "Figma, ChatGPT, Google Form",
   story: [
     { type: "custom", title: "About the project", render: "mehrino-intro" },
+    { title: "My role",
+      body: [
+        "A concept project:",
+      ],
+      list: [
+        "**I ran a survey** to learn what makes donors trust an aid platform and how they prefer to give.",
+        "**I designed the case study and flows** based on what people said.",
+        "**I designed the final UI** of the app.",
+      ] },
     { type: "custom", title: "Case study", render: "mehrino-phases" },
     { type: "custom", title: "Final UI", render: "mehrino-final" },
+    { title: "Outcome",
+      body: [
+        "**A transparent aid app concept**, built so donors can trust where their help goes.",
+      ] },
   ],
 };
 

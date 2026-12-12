@@ -4,13 +4,14 @@ window.STORIES["marketplace"] = {
   live: "apps/marketplace/index.html",
   story: [
     { type: "stats", items: [
-      { value: "6", label: "Key app screens" },
-      { value: "2", label: "Sides served: vendors & users" },
+      { value: "Idea → MVP", label: "From a one-line idea to a dev-ready design" },
+      { value: "2", label: "Sides designed: customer app & vendor panel" },
+      { value: "3", label: "People on the core team" },
     ] },
     { title: "Overview",
       body: [
-        "This application was designed to facilitate service delivery by vendors, creating an efficient platform for interaction between vendors and users. With a focus on smooth user experience and quick access to services, it enables vendors to present their offerings in an effective and professional manner.",
-        "The user interface follows a minimal and user-centered design approach, allowing users to easily find the information they need at any stage of the process with just a quick glance.",
+        "Phone stores lose touch with their customers once a sale is done, and big marketplaces take a cut of every order. The idea: give each store **its own branded app** (its logo and colours, free to use) so its customers come back to it for everything after the purchase.",
+        "Customers install the app by scanning a QR code in the store. There they keep their **digital invoice and warranty**, book repairs, buy accessories and online subscriptions, and chat with the store. Each customer has a membership level (regular or VIP) with its own perks and discounts, plus a wallet for refunds.",
       ] },
     { type: "media", title: "Profile, home & update", note: "Completing the user profile, the home screen with offers and services, and the in-app update prompt.", items: [
       { img: "images/cs/marketplace/profile.jpg", label: "Profile", span: "third", bg: "none" },
@@ -22,7 +23,14 @@ window.STORIES["marketplace"] = {
       { img: "images/cs/marketplace/cards.jpg", label: "Membership Cards", span: "third", bg: "none" },
       { img: "images/cs/marketplace/store.jpg", label: "Store Front", span: "third", bg: "none" },
     ] },
-    { title: "Admin panel", body: ["To support efficient service management, a dedicated admin panel was also designed. It enables seamless monitoring, management, and updating of services in one central place."] },
-    { title: "Result", body: ["With its emphasis on intuitive UX and fast service access, the app helps vendors deliver their services more efficiently, while users enjoy a straightforward and purposeful interaction with the platform."] },
+    { title: "My role",
+      body: ["I was the product designer on a three-person team, with the CEO as product owner and a senior designer leading the project. The brief was only a raw idea, so:"],
+      list: [
+        "**I defined most of the requirements myself**: I analysed the brief, listed the needs and set a deadline for each stage.",
+        "**I designed the information architecture, user flows and wireframes**, and showed several alternatives in each review to weigh business value against technical effort.",
+        "**I designed the visual identity and the full UI**, then handed it off to the developers and supported them through the build.",
+        "**I prioritised the MVP scope**: what the app must have on day one, and what can wait.",
+      ] },
+    { title: "Outcome", body: ["**A complete, dev-ready MVP design for both sides of the product**: the customer app and the vendor panel. Development started on this design; the project was later paused for business reasons, so there are no launch numbers. The live prototype shows the designed flows."] },
   ],
 };

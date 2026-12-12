@@ -7,7 +7,20 @@ window.STORIES["doctor"] = {
       { value: "2 weeks", label: "Project duration (in progress)" },
       { value: "+2", label: "Screens" },
     ] },
-    { title: "About the project",
+    { title: "Overview",
+      body: [
+        "An app for finding a doctor and booking a visit. **Instead of rushing many screens, I built the design system first**, so every future screen can be made quickly and consistently.",
+      ] },
+    { title: "My role",
+      body: [
+        "A solo project:",
+      ],
+      list: [
+        "**I built the design system**: tokens for colour, type, spacing and radius, with a consistent naming system.",
+        "**I designed reusable components** with their states and variants, using Auto Layout.",
+        "**I designed light and dark mode** and checked how the UI behaves at different sizes.",
+      ] },
+    { title: "Why a design system first",
       body: [
         "This project set out to design an app for finding doctors and booking appointments. In this phase only one screen of the app has been fully published; the main focus has been on systematic UI design, building a design system and creating a structure the product can grow on.",
         "Before designing many screens, the aim was to lay a coherent foundation for the interface. That is why a large part of the work went into designing and structuring components, defining visual standards and building a reusable system.",
@@ -36,5 +49,9 @@ window.STORIES["doctor"] = {
       { img: "images/cs/doctor/doctor-list-dark.jpg", label: "Dark mode", span: "half", bg: "dark" },
       { img: "images/cs/doctor/doctor-list-light.jpg", label: "Light mode", span: "half", bg: "dark" },
     ] },
+    { title: "Outcome",
+      body: [
+        "**A scalable design system and a first fully finished screen** in light and dark mode, ready for the rest of the app to be built on.",
+      ] },
   ],
 };

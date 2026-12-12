@@ -9,13 +9,18 @@ window.STORIES["snapp"] = {
       { value: "2 weeks", label: "Project duration" },
       { value: "+20", label: "Screens" },
     ] },
-    { title: "About the project",
-      body: ["In this case study, we examine the challenges, issues and pain points that emerge from real user experiences. By analysing users’ feedback and behaviour, we aim to identify the core problems and propose appropriate, user-centred solutions. We then evaluate the impact of these solutions on the overall user experience and user trust."],
-      sub: [
-        { title: "Design challenge", body: [
-          "A significant number of users express frustration with the lack of transparency in Snapp’s pricing system during the ride request process. Users often report unexpected price changes, inconsistent fares for similar routes and times, and sudden price increases without clear explanations. This ambiguity leads to confusion, dissatisfaction and a decline in user trust toward the platform.",
-          "The main challenge is to design a pricing experience that feels transparent, predictable and fair, while clearly communicating the reasons behind price fluctuations to users at the right moment in their journey.",
-        ] },
+    { title: "Overview",
+      body: [
+        "Riders see the same route priced differently minute to minute, with no explanation, and stop trusting the app. **I designed a feature that explains how each fare is calculated**, so pricing feels fair and predictable.",
+      ] },
+    { title: "My role",
+      body: [
+        "A self-initiated UX case study:",
+      ],
+      list: [
+        "**I analysed real rider complaints** about Snapp’s fares.",
+        "**I mapped the user journey and the pain points** in the ride-request flow.",
+        "**I sketched and designed the solution**: a clear explanation of the fare, right where riders choose a ride.",
       ] },
     { type: "custom", title: "User problem comments", note: "What riders say about Snapp’s pricing.", render: "snapp-quotes" },
     { type: "custom", title: "User journey", note: "A morning commute, from waking up to requesting a ride.", render: "snapp-journey" },
@@ -30,7 +35,7 @@ window.STORIES["snapp"] = {
       { img: "images/cs/snapp/design-1.jpg", span: "half", bg: "none" },
       { img: "images/cs/snapp/design-2.jpg", span: "half", bg: "none" },
     ] },
-    { title: "Impact",
+    { title: "Outcome",
       list: [
         "Increasing user trust in the fares displayed on Snapp",
         "Improving pricing transparency by clearly communicating how fares are calculated",

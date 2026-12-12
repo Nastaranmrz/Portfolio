@@ -9,8 +9,16 @@ window.STORIES["admin-panel"] = {
     ] },
     { title: "Overview",
       body: [
-        "The admin panel of this application was designed with special attention to smooth user experience and visual appeal. Every user flow and process has been carefully crafted to ensure that interacting with the panel is simple, fast, and enjoyable.",
-        "Vendors can easily add, edit, or manage their services through the panel, and all updates are instantly and seamlessly reflected in the user-facing app. The panel’s clean and intuitive interface supports efficient service management, helping vendors optimize their operations with minimal complexity.",
+        "The vendor side of a white-label after-sales app for phone stores. A store owner needs one place to run their own app: services and products, customers and their membership levels, and chats. **Every change shows up straight away in the customer app.**",
+      ] },
+    { title: "My role",
+      body: [
+        "I designed the vendor panel alongside the customer app, on the same three-person team:",
+      ],
+      list: [
+        "**I mapped what a store owner needs day to day**: services, products, customers, membership levels and chats.",
+        "**I designed the information architecture and flows**, so each task takes as few steps as possible.",
+        "**I designed the full UI** in the same visual language as the customer app, and handed it off to the developers.",
       ] },
     { type: "media", title: "Customer management", note: "All customers in one table — service level, mobile number and last purchase, with quick view and edit actions.", items: [
       { img: "images/cs/admin-panel/customers.jpg", label: "Customer management", bg: "none" },
@@ -21,5 +29,9 @@ window.STORIES["admin-panel"] = {
     { type: "media", title: "Chat list", note: "Conversations between the vendor and their customers.", items: [
       { img: "images/cs/admin-panel/chat.jpg", label: "Chat list", bg: "none" },
     ] },
+    { title: "Outcome",
+      body: [
+        "**A complete, dev-ready design for the vendor side of the MVP.** As with the customer app, development started and the project was later paused for business reasons. The live prototype shows the main screens.",
+      ] },
   ],
 };
