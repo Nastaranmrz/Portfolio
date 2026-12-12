@@ -84,7 +84,7 @@ window.PROJECTS = [
     live: "https://nastaranmrz.github.io/ERP",
   },
   {
-    id: "job-search", featured: true, demo: "apps/karyar/index.html", designBg: "#0d0d0d",
+    id: "job-search", featured: true, // demo: "apps/karyar/index.html" — live prototype off for now; re-enable later designBg: "#0d0d0d",
     title: "Karyar — AI Job Search", year: "2026", platform: "Web app", industry: "Careers",
     summary: "An AI assistant that finds, filters and applies to jobs for you.",
     tags: ["AI", "Product design"],

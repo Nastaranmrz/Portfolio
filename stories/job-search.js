@@ -2,7 +2,7 @@
 window.STORIES = window.STORIES || {};
 window.STORIES["job-search"] = {
   tools: "Figma, Claude",
-  live: "apps/karyar/index.html",
+  // live: "apps/karyar/index.html", // off for now; re-enable later
   story: [
     { type: "stats", items: [
       { value: "2 weeks", label: "Project duration (in progress)" },
